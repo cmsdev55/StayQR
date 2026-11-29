@@ -345,7 +345,8 @@ export const QR_TYPES: QrTypeDef[] = [
     icon: ICON.x,
     fields: [socialField("X username", "osteriarossa")],
     defaults: { handle: "osteriarossa" },
-    encode: (v) => social("https://x.com/")(v.handle ?? ""),
+    // old twitter.com links still redirect to x.com, so keep them as typed
+    encode: (v) => (/^(https?:\/\/)?(www\.|mobile\.)?twitter\.com\//i.test((v.handle ?? "").trim()) ? withScheme((v.handle ?? "").trim()) : social("https://x.com/")(v.handle ?? "")),
     describe: (v) => (v.handle ? `X · @${v.handle.replace(/^@/, "")}` : "Add a username"),
     validate: (v) => req(v, "handle", "Add a username or link"),
   },

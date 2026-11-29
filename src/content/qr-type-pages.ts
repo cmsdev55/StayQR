@@ -556,6 +556,33 @@ export const QR_TYPE_PAGES: QrTypePage[] = [
       { q: "Are Facebook QR codes free?", a: "Yes. The free generator makes static codes with no sign-up, no watermark, unlimited scans and no expiry." },
     ],
     related: ["instagram", "whatsapp", "event", "url"],
+    inDepth: [
+      { type: "h2", id: "which-facebook-link", text: "Which Facebook link should the QR code open?" },
+      {
+        type: "table",
+        head: ["To open", "Enter or paste", "Best for"],
+        rows: [
+          ["Your page", "Your page username, e.g. **yourbusiness**, or facebook.com/yourbusiness", "Shop counters, receipts, packaging"],
+          ["A group", "The group link, facebook.com/groups/…", "Community noticeboards, clubs, parents' groups"],
+          ["An event", "The event link, facebook.com/events/…", "Posters and flyers for one date"],
+          ["One post", "The post link (Share, then Copy link)", "An offer, an announcement, a menu photo"],
+          ["A Messenger chat", "Your page's m.me/yourbusiness link, with the [URL QR code generator](/qr-code-generator/url)", "Customer questions and bookings"],
+        ],
+      },
+      {
+        type: "p",
+        text: "To find any of these links, open the page, group, event or post on Facebook, tap **Share** and choose **Copy link**, then paste it into the generator above. For a page, setting a username first gives you a short facebook.com/yourbusiness link that makes a cleaner, easier-to-scan code.",
+      },
+      { type: "h2", id: "facebook-qr-logged-out", text: "What people see when they scan" },
+      {
+        type: "p",
+        text: "If the Facebook app is installed, the link usually opens in it. If not, it opens in the browser, where Facebook may ask people to log in to see more than the first part of a page. Public pages work best. Private groups show a join request, and private profiles show very little, so check the link in a private browser window before you print.",
+      },
+      {
+        type: "p",
+        text: "Want people to message you instead? A [WhatsApp QR code](/qr-code-generator/whatsapp) or an m.me Messenger link opens a chat straight away, without needing to find your page first.",
+      },
+    ],
   },
 
   // ── youtube ──────────────────────────────────────────────────────────
@@ -690,6 +717,39 @@ export const QR_TYPE_PAGES: QrTypePage[] = [
       { q: "What if I change my custom URL?", a: "The static code will keep pointing at the old address. Make a new code, or use a dynamic code so you can change the link after printing." },
     ],
     related: ["vcard", "x", "email", "url"],
+    inDepth: [
+      { type: "h2", id: "linkedin-app-qr-code", text: "Where is my QR code in the LinkedIn app?" },
+      {
+        type: "p",
+        text: "LinkedIn has its own profile QR code in the mobile app. Tap the **QR code icon in the search bar** at the top of the home screen, and the **My code** tab shows yours; the **Scan** tab reads other people's. There's no QR option on the LinkedIn website, and the built-in code only opens personal profiles, in LinkedIn's own design.",
+      },
+      {
+        type: "table",
+        head: ["", "LinkedIn app code", "EndureQR generator"],
+        rows: [
+          ["Opens", "Your personal profile", "A profile, company page, post, event or newsletter"],
+          ["Made on", "Phone app only", "Phone or computer, no account needed"],
+          ["Design", "LinkedIn's layout", "Your colours, your logo, dot styles and a frame with text"],
+          ["Download", "Image saved from the app", "PNG, JPEG, SVG or PDF up to 4096 px, sharp for print"],
+          ["Change the link later", "No", "Yes, with a dynamic code"],
+        ],
+      },
+      { type: "h2", id: "which-linkedin-link", text: "Which LinkedIn link should the QR code open?" },
+      {
+        type: "table",
+        head: ["To open", "Enter or paste", "Best for"],
+        rows: [
+          ["Your profile", "Your username, or linkedin.com/in/yourname", "Business cards, CVs, name badges, slides"],
+          ["A company page", "Choose Company page above, or paste linkedin.com/company/yourcompany", "Office reception, brochures, job fairs"],
+          ["One post or article", "The post link (Share, then Copy link)", "A launch post, a case study, an event recap"],
+          ["An event or newsletter", "The event or newsletter link", "Invitations, posters, conference handouts"],
+        ],
+      },
+      {
+        type: "p",
+        text: "Set a custom public profile URL first (in LinkedIn, open your profile and choose **Edit public profile & URL**). A short linkedin.com/in/yourname makes a simpler code than the default name with random numbers, and it looks better printed under the code. For networking events, a [business card QR code](/guides/qr-code-business-card) can hold your full contact details as well.",
+      },
+    ],
   },
 
   // ── x ────────────────────────────────────────────────────────────────
@@ -729,6 +789,26 @@ export const QR_TYPE_PAGES: QrTypePage[] = [
       { q: "Is the X QR code generator free?", a: "Yes. There's no sign-up and no watermark, and you can add your logo, colours and a \"Scan me\" frame before downloading PNG, SVG, JPEG or PDF." },
     ],
     related: ["linkedin", "instagram", "tiktok", "url"],
+    inDepth: [
+      { type: "h2", id: "twitter-or-x-links", text: "Twitter or X: which link to use?" },
+      {
+        type: "p",
+        text: "Both work. Twitter is now called X, and old twitter.com links redirect to x.com, so a Twitter QR code printed years ago still opens the profile. For anything new, use x.com links: they're the current address and avoid an extra redirect. Type your handle in the generator above and it builds the x.com link for you.",
+      },
+      {
+        type: "table",
+        head: ["To open", "Enter or paste", "Best for"],
+        rows: [
+          ["Your profile", "Your handle, e.g. **@yourname**", "Business cards, slides, merch"],
+          ["One post", "The post link (Share, then Copy link), x.com/yourname/status/…", "An announcement, a launch, a pinned offer"],
+          ["A list or community", "The list or community link", "Events and meetups"],
+        ],
+      },
+      {
+        type: "p",
+        text: "If you change your handle, old links stop pointing at you and someone else can claim the name. If that might happen, use a [dynamic QR code](/dynamic-qr-code-generator) so you can update the link after printing.",
+      },
+    ],
   },
 
   // ── tiktok ───────────────────────────────────────────────────────────
@@ -767,6 +847,37 @@ export const QR_TYPE_PAGES: QrTypePage[] = [
       { q: "Do free TikTok QR codes have a watermark?", a: "No. EndureQR's free codes have no watermark, never expire and have unlimited scans." },
     ],
     related: ["instagram", "youtube", "x", "facebook"],
+    inDepth: [
+      { type: "h2", id: "tiktok-app-qr-code", text: "Where is my QR code in the TikTok app?" },
+      {
+        type: "p",
+        text: "TikTok makes a profile QR code in the app: go to your profile, open the menu and choose **My QR code** (on some versions it's under **Settings and privacy**). It opens your profile only, in TikTok's design, and you save it as an image from your phone. Menu names change between app versions.",
+      },
+      {
+        type: "table",
+        head: ["", "TikTok app code", "EndureQR generator"],
+        rows: [
+          ["Opens", "Your profile", "Your profile or one video"],
+          ["Design", "TikTok's styles", "Your colours, your logo, dot styles and a frame with text"],
+          ["Download", "Image saved from the app", "PNG, JPEG, SVG or PDF up to 4096 px"],
+          ["Made on", "Phone app only", "Phone or computer, no account needed"],
+          ["Change the link later", "No", "Yes, with a dynamic code"],
+        ],
+      },
+      { type: "h2", id: "which-tiktok-link", text: "Which TikTok link should the QR code open?" },
+      {
+        type: "table",
+        head: ["To open", "Enter or paste", "Best for"],
+        rows: [
+          ["Your profile", "Your username, e.g. **@yourname**", "Packaging, stickers, shop windows"],
+          ["One video", "The video link (Share, then Copy link)", "A product demo, a how-to, a recipe"],
+        ],
+      },
+      {
+        type: "p",
+        text: "A code made here is a normal link, so any phone camera can scan it, not just the TikTok app. Add a frame with text such as \"Follow us on TikTok\" so people know what they'll get; see [how to add text to a QR code](/guides/add-text-to-qr-code).",
+      },
+    ],
   },
 
   // ── paypal ───────────────────────────────────────────────────────────

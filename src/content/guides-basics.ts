@@ -184,7 +184,7 @@ export const GUIDES_BASICS: Guide[] = [
       "To scan a QR code, open your phone's camera, point it at the code and tap the link that appears. Steps for iPhone, Android, codes on a screen and laptops.",
     category: "Basics",
     published: "2026-10-26",
-    updated: "2026-11-23",
+    updated: "2026-11-29",
     readMinutes: 6,
     summary:
       "Most phones can scan a QR code with the built-in camera. Here is how to do it on iPhone and Android, how to read a code that is already on your screen, and what to do on a laptop.",
@@ -234,10 +234,10 @@ export const GUIDES_BASICS: Guide[] = [
         type: "p",
         text: "Older Android phones may need a scanner app. Choose a well-known one from the official app store, and avoid apps that ask for permissions a scanner should not need, such as access to your contacts.",
       },
-      { type: "h2", id: "scan-from-a-screenshot", text: "Can you scan a QR code from a screenshot or photo?" },
+      { type: "h2", id: "scan-from-a-screenshot", text: "How to scan a QR code on your phone screen (screenshot or photo)" },
       {
         type: "p",
-        text: "Yes. Open the image in Photos on an iPhone, or in Google Photos with Lens on Android, and the phone reads the code from the picture. You need this because a phone cannot point its camera at its own screen. This matters when someone sends you a code in a chat or email, or when a ticket or boarding pass arrives as an image.",
+        text: "To scan a QR code that is on your own phone screen, take a screenshot, then open it in Photos on an iPhone or in Google Photos with Lens on Android, and the phone reads the code from the picture. You need this because a phone cannot point its camera at its own screen. This matters when someone sends you a code in a chat or email, or when a ticket or boarding pass arrives as an image.",
       },
       {
         type: "ul",
@@ -316,6 +316,11 @@ export const GUIDES_BASICS: Guide[] = [
       },
     ],
     faq: [
+      {
+        q: "How do I scan a QR code on my screen?",
+        a: "If the code is on another screen, such as a laptop or TV, point your phone's camera at it. If it's on your own phone, take a screenshot and open it in Photos (iPhone) or Google Photos with Lens (Android). On a computer, paste the screenshot into a free online QR code scanner.",
+      },
+
       {
         q: "Do I need an app to scan a QR code?",
         a: "Usually not. Recent iPhones and most recent Android phones scan codes with the built-in camera. Older phones may need a scanner app from the official app store.",

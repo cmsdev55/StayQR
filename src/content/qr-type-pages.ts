@@ -64,6 +64,7 @@ export const QR_TYPE_PAGES: QrTypePage[] = [
     faq: [
       { q: "Do free URL QR codes expire?", a: "No. A static code stores the link inside the pattern itself, so there's nothing to switch off. It works for as long as the website it points to is online." },
       { q: "Is there a scan limit?", a: "No. Static codes from the free generator have unlimited scans." },
+      { q: "Does this QR code use a redirect?", a: "No. A free static code from this generator holds your link itself, with no redirect or short link in between, so phones open your website directly and nothing can switch it off. Only dynamic codes go through a short redirect link, which is what lets you change them later." },
       { q: "Can I change the link after printing?", a: "Not on a static code, because the link is part of the pattern. If you need to change it later, a dynamic code (Pro, $29 a year) lets you edit the destination after printing and keeps working even if you cancel." },
       { q: "Can I see how many people scanned my code?", a: "Static codes open the link directly, so they can't count scans. Dynamic codes include scan analytics by city, device and time." },
       { q: "Which file format should I download?", a: "SVG or PDF for print, because they stay sharp at any size. PNG or JPEG work well on websites, in emails and in documents." },

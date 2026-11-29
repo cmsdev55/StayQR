@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AD_SLOTS, AdSlot } from "@/components/ads/ad-slot";
 import { Breadcrumbs } from "@/components/content/breadcrumbs";
 import { GuideCards } from "@/components/content/guide-cards";
+import { MoreTools } from "@/components/content/more-tools";
 import { RichText } from "@/components/content/rich-text";
 import { JsonLd, SITE, breadcrumbLd, pageGraph, toolLd } from "@/components/content/json-ld";
 import { TypeGrid } from "@/components/content/type-grid";
@@ -77,6 +78,8 @@ export default function GeneratorHubPage() {
         <div className="mx-auto max-w-container px-4 sm:px-6">
           <SectionHeading id="types-title" eyebrow="Every type" title="Pick what your code *opens.*" intro="Each type has its own page with step-by-step instructions, printing tips and answers to common questions." />
           <TypeGrid className="mt-12" />
+          <h3 className="mt-16 font-display text-h3 font-semibold text-fg">More free tools</h3>
+          <MoreTools className="mt-6" />
         </div>
       </section>
 

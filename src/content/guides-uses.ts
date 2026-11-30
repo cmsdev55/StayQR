@@ -898,7 +898,7 @@ export const GUIDES_USES: Guide[] = [
       { type: "h2", id: "copy-a-public-link", text: "Step 2: Copy a link that works for everyone" },
       {
         type: "p",
-        text: "In Google Drive, the steps are:",
+        text: "In Google Drive, the steps are (the same sharing steps work for a [Google Doc, Sheet or Slides file](/guides/qr-code-for-google-doc)):",
       },
       {
         type: "ol",
@@ -1280,5 +1280,106 @@ export const GUIDES_USES: Guide[] = [
       },
     ],
     relatedTools: ["url", "wifi", "location"],
+  },
+  // ── 10. Google Docs, Sheets and Drive ───────────────────────────────
+  {
+    slug: "qr-code-for-google-doc",
+    title: "QR code for a Google Doc, Sheet or Drive file (free)",
+    h1: "How to make a QR code for a Google Doc, Sheet or Drive file",
+    description:
+      "Make a QR code for a Google Doc, Sheet, Slides or Drive file: set sharing to anyone with the link, copy it and make the code. Fix 'request access' errors.",
+    category: "Use cases",
+    published: "2026-11-30",
+    updated: "2026-11-30",
+    readMinutes: 6,
+    summary:
+      "A QR code can open any Google Doc, Sheet, Slides deck or Drive file. The code is the easy part; the sharing setting decides whether people see your file or a \"You need access\" page. Here's how to get both right.",
+    body: [
+      {
+        type: "p",
+        text: "To make a QR code for a Google Doc, open the document, click **Share**, set **General access** to **Anyone with the link** with the role **Viewer**, and click **Copy link**. Paste that link into a free [URL QR code generator](/qr-code-generator/url), download the code and scan it on a phone that isn't signed in to your Google account. The same steps work for Sheets, Slides, Forms and any file or folder in Google Drive.",
+      },
+      { type: "h2", id: "share-settings", text: "Step 1: Set the sharing so anyone can open it" },
+      {
+        type: "ol",
+        items: [
+          "Open the file in Google Docs, Sheets or Slides, or right-click it in Google Drive and choose **Share**.",
+          "Under **General access**, change **Restricted** to **Anyone with the link**.",
+          "Set the role on the right to **Viewer**, unless you really want strangers to edit or comment.",
+          "Click **Copy link**, then **Done**.",
+        ],
+      },
+      {
+        type: "tip",
+        text: "If people see \"You need access\" or a request-access page after scanning, the file is still set to Restricted. Changing the sharing setting fixes it straight away; the printed code doesn't change.",
+      },
+      { type: "h2", id: "make-the-code", text: "Step 2: Make the QR code" },
+      {
+        type: "ol",
+        items: [
+          "Open the free [QR code generator](/qr-code-generator/url) and paste the link.",
+          "Add a frame with text such as \"Scan for the timetable\" or \"Scan for the price list\", so people know what they'll get. See [how to add text to a QR code](/guides/add-text-to-qr-code).",
+          "Download SVG or PDF for print, or PNG for slides and screens.",
+          "Scan it with a phone in a private browser window, or one that's signed out of Google, to see what everyone else will see.",
+        ],
+      },
+      { type: "h2", id: "link-tricks", text: "Open the file the way you want" },
+      {
+        type: "p",
+        text: "Google Docs, Sheets and Slides links end in **/edit** followed by extra text. Change that ending before you make the code to control what people get:",
+      },
+      {
+        type: "table",
+        head: ["Change the end of the link to", "What people get", "Good for"],
+        rows: [
+          ["/preview", "A clean read-only view, without the editing toolbar", "Menus, timetables, notices"],
+          ["/copy", "A prompt to make their own copy (they need a Google account)", "Templates, worksheets, planners"],
+          ["/export?format=pdf (Docs and Sheets)", "A PDF download of the current version", "Handouts people want to keep"],
+          ["/present (Slides)", "The deck opens straight into full-screen presentation mode", "Talks, kiosks, screens"],
+        ],
+      },
+      {
+        type: "p",
+        text: "Test each changed link in a browser before making the code. Everything after **/edit**, such as ?usp=sharing, can be removed; that also makes the link shorter and the code simpler to scan.",
+      },
+      { type: "h2", id: "publish-to-web", text: "Sharing a Doc publicly without a Google sign-in" },
+      {
+        type: "p",
+        text: "Some phones open Google links in the Docs or Sheets app and ask people to sign in. For a public notice, a menu or a price list, **Publish to the web** avoids that: in Docs, Sheets or Slides, open **File**, then **Share**, then **Publish to web**, and click **Publish**. You get a separate link to a plain web page that anyone can open, which updates when you edit the file. Use that link for the QR code.",
+      },
+      { type: "h2", id: "work-and-school-accounts", text: "Work and school accounts" },
+      {
+        type: "p",
+        text: "If your Google account belongs to a company or school, the administrator may only allow sharing inside the organisation. In that case \"Anyone with the link\" won't appear, and the code will only work for colleagues or students who are signed in. Ask your administrator, or move the file to a personal account if it's meant for the public.",
+      },
+      { type: "h2", id: "static-or-dynamic", text: "Will the code keep working?" },
+      {
+        type: "p",
+        text: "A Google Docs link never changes while the file exists, even as you edit it, so a free static code keeps working. It stops if you delete the file, move it out of a shared drive you don't own, or set sharing back to Restricted. If you'll replace the file with a new one each term or season, use a [dynamic QR code](/dynamic-qr-code-generator) and point the printed code at the new file. For PDFs, see [how to make a QR code for a PDF](/guides/qr-code-for-pdf); for sign-up forms, see [Google Form QR codes](/guides/google-form-qr-code).",
+      },
+    ],
+    faq: [
+      {
+        q: "Why does my Google Doc QR code say I need access?",
+        a: "The file's General access is still Restricted. Open Share, change it to Anyone with the link with the Viewer role, and the same QR code will open the file.",
+      },
+      {
+        q: "Can I make a QR code for a Google Drive folder?",
+        a: "Yes. Share the folder with Anyone with the link, copy its link and turn it into a QR code. People see the list of files and can open or download them.",
+      },
+      {
+        q: "Do people need a Google account to open it?",
+        a: "Not to view a file shared with Anyone with the link. Some phones open the Docs or Sheets app and ask to sign in; using Publish to web, or the /preview link, gives a plain page instead.",
+      },
+      {
+        q: "Will the QR code update when I edit the Doc?",
+        a: "Yes. The link points to the live document, so people always see the latest version without a new code.",
+      },
+      {
+        q: "Can I stop people editing my file from the QR code?",
+        a: "Yes. Set the sharing role to Viewer. Anyone who scans can read the file but not change it.",
+      },
+    ],
+    relatedTools: ["url", "text", "event"],
   },
 ];

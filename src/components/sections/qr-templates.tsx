@@ -79,6 +79,8 @@ function wrap(text: string, chars: number, lines = 2) {
 }
 
 const shortUrl = (u: string) => {
+  const upi = u.match(/^upi:\/\/pay\?(?:.*&)?pa=([^&]+)/i);
+  if (upi) return `UPI: ${decodeURIComponent(upi[1])}`;
   const s = u.replace(/^https?:\/\//i, "").replace(/\/$/, "");
   return s.length > 44 ? s.slice(0, 42) + "…" : s;
 };
@@ -320,7 +322,7 @@ export function QrTemplates() {
                 tpl === "review"
                   ? "On Google, find it under “Ask for reviews” in your Business Profile."
                   : tpl === "pay"
-                    ? "A PayPal.me, Stripe, Square or bank payment link."
+                    ? "A PayPal.me, Stripe, Square or bank payment link, or a UPI link (upi://…) from our UPI QR code generator."
                     : "Your online menu, ordering page or a PDF link.",
             })}
             {exampleLink && <p className="rounded-sm border border-line bg-bg-raised px-3 py-2 text-[13px] text-fg">Replace the example link with your own before printing.</p>}

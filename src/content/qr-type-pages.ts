@@ -915,7 +915,78 @@ export const QR_TYPE_PAGES: QrTypePage[] = [
       { q: "Does the payer need the PayPal app?", a: "No. The link opens in the PayPal app if it's installed, or in the browser if not." },
       { q: "Are PayPal QR codes free to make?", a: "Yes. The code is free, never expires and has unlimited scans. Any PayPal fees are set by PayPal." },
     ],
-    related: ["url", "whatsapp", "sms"],
+    related: ["upi", "url", "whatsapp", "sms"],
+  },
+
+  // ── upi ──────────────────────────────────────────────────────────────
+  {
+    slug: "upi",
+    title: "UPI QR Code Generator: Free, With Amount and Note",
+    description:
+      "Free UPI QR code generator: enter your UPI ID to get a payment QR code that works with GPay, PhonePe, Paytm and BHIM. Add an amount and note. No sign-up.",
+    h1: "UPI QR code generator",
+    intro:
+      "Make a free UPI QR code for your UPI ID. People scan it with any UPI app, such as Google Pay, PhonePe, Paytm, BHIM or their bank's app, and the payment screen opens with your UPI ID and name filled in. You can also set a fixed amount and a note, such as an order or table number. The code is made in your browser and never expires.",
+    steps: [
+      { title: "Enter your UPI ID", body: "Type the UPI ID you receive money on, such as yourname@okaxis or 9876543210@ybl. You'll find it in your UPI app's profile." },
+      { title: "Add your name", body: "Use the name on your bank account. Payers see the bank's verified name on their screen, so a matching name builds trust." },
+      { title: "Set an amount (optional)", body: "Leave the amount empty for a code customers can pay any amount with, or set a fixed price for one product, fee or ticket." },
+      { title: "Test and print", body: "Scan the code with your own UPI app to check the name, but stop before entering your PIN. Then download PNG, SVG or PDF." },
+    ],
+    useCases: [
+      { title: "Shops and stalls", body: "A counter or stall sign customers scan to pay any amount, with no card machine." },
+      { title: "Fixed-price items", body: "A code with the amount already set for a ticket, a class fee or a set menu." },
+      { title: "Invoices and bills", body: "Print a code on an invoice so clients can pay the exact amount in one scan." },
+      { title: "Donations and collections", body: "Temple, school and community collections, or splitting the cost of an event." },
+    ],
+    tips: [
+      "Print your name under the code, so customers can check it matches the name their UPI app shows before they pay.",
+      "Check your sign every day. Scammers sometimes stick their own QR code over a shop's code; a laminated sign behind the counter is harder to tamper with.",
+      "Leave the amount empty for a counter sign. Set an amount only when the price is always the same.",
+      "Test with your own UPI app before printing, and stop at the PIN screen. You should see your name and, if set, the amount.",
+      "Print at least 3 cm (1.2 in) wide for a counter, and larger on a wall sign. Our printable scan-to-pay template is already sized for this.",
+    ],
+    faq: [
+      { q: "Which apps can scan a UPI QR code?", a: "Any UPI app: Google Pay, PhonePe, Paytm, BHIM, Amazon Pay and the apps from most Indian banks. The code uses the standard UPI payment format, so it isn't tied to one app." },
+      { q: "Is this UPI QR code free?", a: "Yes. It's free with no sign-up, no fees and no expiry. EndureQR never handles the money: payments go straight from the payer's bank to yours through UPI." },
+      { q: "Can I set a fixed amount?", a: "Yes. Enter an amount and the payment screen opens with it filled in. Leave it empty and the payer types the amount." },
+      { q: "Does a UPI QR code expire?", a: "No. A static code holds your UPI ID itself, so it keeps working as long as that UPI ID is active. If you change banks or UPI ID, make a new code." },
+      { q: "Is it safe to share my UPI QR code?", a: "Yes, it only lets people send you money, the same as sharing your UPI ID. You never need to scan a code or enter your PIN to receive money; anyone asking you to do that is attempting a scam." },
+      { q: "Should a business use this or a merchant QR from the bank?", a: "For small sellers this works well. Larger businesses often use a merchant QR from their bank or payment provider, which adds settlement reports and a verified business name." },
+    ],
+    related: ["paypal", "whatsapp", "url"],
+    inDepth: [
+      { type: "h2", id: "what-is-in-a-upi-qr-code", text: "What's inside a UPI QR code?" },
+      {
+        type: "p",
+        text: "A UPI QR code holds a short payment link in the standard UPI format, for example **upi://pay?pa=yourname@okaxis&pn=Your%20Name&cu=INR**. When someone scans it, their UPI app reads the link and opens the payment screen with those details filled in. Nothing passes through EndureQR: the code only tells the payer's app where to send the money.",
+      },
+      {
+        type: "table",
+        head: ["Part", "What it means", "Example"],
+        rows: [
+          ["pa", "Payee address: your UPI ID", "yourname@okaxis"],
+          ["pn", "Payee name shown to the payer", "Your%20Name"],
+          ["am", "Amount in rupees (optional)", "250.00"],
+          ["cu", "Currency, always INR for UPI", "INR"],
+          ["tn", "Transaction note (optional)", "Table%204"],
+        ],
+      },
+      { type: "h2", id: "upi-qr-safety", text: "Staying safe with UPI QR codes" },
+      {
+        type: "ul",
+        items: [
+          "**You never scan to receive money.** Scanning a QR code and entering your PIN always sends money. If a buyer asks you to scan their code to receive a payment, it's a scam.",
+          "**Payers should check the name.** The UPI app shows the name registered with the bank before the PIN screen. Print your name under the code so customers can compare.",
+          "**Watch for stickers.** A fake code stuck over yours sends payments to someone else. Check your sign each day, and keep it behind glass or at the counter. More in [are QR codes safe?](/guides/are-qr-codes-safe)",
+        ],
+      },
+      { type: "h2", id: "print-a-upi-sign", text: "Print a scan-to-pay sign" },
+      {
+        type: "p",
+        text: "Our free [printable QR code templates](/qr-code-templates) include a scan-to-pay sign with your name under the code. Paste your UPI link from the generator above (it starts with upi://), or download this code as SVG and place it in your own design. For other countries, the [PayPal QR code generator](/qr-code-generator/paypal) works the same way with a PayPal.Me link.",
+      },
+    ],
   },
 ];
 

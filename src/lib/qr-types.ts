@@ -8,7 +8,7 @@ import { SITE_URL } from "@/lib/site";
 
 export type QrTypeSlug =
   | "url" | "text" | "wifi" | "vcard" | "email" | "sms" | "phone" | "whatsapp" | "location" | "event"
-  | "instagram" | "facebook" | "youtube" | "linkedin" | "x" | "tiktok" | "paypal";
+  | "instagram" | "facebook" | "youtube" | "linkedin" | "x" | "tiktok" | "paypal" | "upi";
 
 export type FieldKind = "text" | "textarea" | "url" | "email" | "tel" | "number" | "select" | "datetime-local" | "toggle";
 
@@ -48,6 +48,8 @@ export type QrTypeDef = {
 const withScheme = (u: string) => (/^[a-z][a-z0-9+.-]*:/i.test(u.trim()) ? u.trim() : u.trim() ? `https://${u.trim()}` : "");
 const looksLikeUrl = (u: string) => /^(https?:\/\/)?[\w-]+(\.[\w-]+)+(\/\S*)?$/i.test(u.trim());
 const digits = (s: string) => s.replace(/[^\d+]/g, "");
+/** A UPI ID (VPA): handle@psp, e.g. name@okaxis or 9876543210@ybl */
+const UPI_ID = /^[a-zA-Z0-9._-]{2,256}@[a-zA-Z][a-zA-Z0-9]{1,64}$/;
 const wifiEscape = (s: string) => s.replace(/([\\;,:"])/g, "\\$1");
 const vEscape = (s: string) => s.replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/([,;])/g, "\\$1");
 const req = (v: Values, k: string, msg: string) => (v[k]?.trim() ? null : msg);
@@ -379,6 +381,37 @@ export const QR_TYPES: QrTypeDef[] = [
     },
     describe: (v) => (v.user ? `PayPal · ${v.user}${v.amount ? ` · ${v.amount} ${v.currency}` : ""}` : "Add a username"),
     validate: (v) => req(v, "user", "Add your PayPal.Me username") ?? (v.amount && Number(v.amount) <= 0 ? "The amount must be more than 0." : null),
+  },
+  {
+    slug: "upi",
+    name: "UPI",
+    group: "More",
+    icon: ICON.pay,
+    fields: [
+      { name: "pa", label: "UPI ID", kind: "text", required: true, placeholder: "yourname@okaxis", hint: "Your UPI ID (VPA), shown in your UPI app's profile." },
+      { name: "pn", label: "Payee name", kind: "text", placeholder: "Osteria Rossa", half: true, hint: "Use the name on your bank account." },
+      { name: "am", label: "Amount in ₹ (optional)", kind: "number", placeholder: "250", half: true },
+      { name: "tn", label: "Note (optional)", kind: "text", placeholder: "Table 4", maxLength: 50 },
+    ],
+    // "@bank" is not a real UPI handle, so the preview code can't send money anywhere
+    defaults: { pa: "yourname@bank", pn: "Osteria Rossa", am: "", tn: "" },
+    encode: (v) => {
+      const pa = (v.pa ?? "").trim().replace(/^upi:\/\/pay\?pa=/i, "");
+      if (!UPI_ID.test(pa)) return "";
+      const am = Number(v.am);
+      return [
+        `upi://pay?pa=${pa}`,
+        v.pn?.trim() && `pn=${encodeURIComponent(v.pn.trim())}`,
+        v.am && am > 0 && `am=${am.toFixed(2)}`,
+        "cu=INR",
+        v.tn?.trim() && `tn=${encodeURIComponent(v.tn.trim())}`,
+      ].filter(Boolean).join("&");
+    },
+    describe: (v) => (v.pa ? `UPI · ${v.pa}${v.am ? ` · ₹${v.am}` : ""}` : "Add a UPI ID"),
+    validate: (v) =>
+      req(v, "pa", "Add your UPI ID") ??
+      (!UPI_ID.test((v.pa ?? "").trim()) ? "A UPI ID looks like name@bank, for example yourname@okaxis." : null) ??
+      (v.am && !(Number(v.am) > 0) ? "The amount must be more than 0." : null),
   },
 ];
 

@@ -5,7 +5,6 @@ import { Pausable } from "@/components/motion/pausable";
 import { SOCIAL } from "@/content/company";
 import { COMPETITORS } from "@/content/competitors";
 import { INDUSTRIES } from "@/content/industries";
-import { QR_TYPES } from "@/lib/qr-types";
 
 const COLUMNS = [
   {
@@ -25,15 +24,23 @@ const COLUMNS = [
     links: [
       { href: "/qr-code-generator", label: "QR code generator" },
       { href: "/qr-code-with-logo", label: "QR code with logo" },
-      { href: "/qr-code-generator-no-watermark", label: "No-watermark QR codes" },
-      { href: "/qr-code-generator-no-expiration", label: "QR codes that never expire" },
-      { href: "/qr-code-generator-no-sign-up", label: "No sign-up QR codes" },
-      ...QR_TYPES.filter((t) => ["url", "wifi", "vcard", "whatsapp", "instagram"].includes(t.slug)).map((t) => ({ href: `/qr-code-generator/${t.slug}`, label: `${t.name} QR code` })),
       { href: "/qr-code-scanner", label: "QR code scanner" },
-      { href: "/sample-qr-codes", label: "Sample QR codes" },
       { href: "/qr-code-templates", label: "Printable QR templates" },
       { href: "/qr-code-size-calculator", label: "QR size calculator" },
       { href: "/whatsapp-link-generator", label: "WhatsApp link generator" },
+      { href: "/sample-qr-codes", label: "Sample QR codes" },
+    ],
+  },
+  {
+    title: "QR codes",
+    links: [
+      { href: "/qr-code-generator/url", label: "Link QR code" },
+      { href: "/qr-code-generator/wifi", label: "WiFi QR code" },
+      { href: "/qr-code-generator/vcard", label: "Contact card QR code" },
+      { href: "/qr-code-generator/whatsapp", label: "WhatsApp QR code" },
+      { href: "/qr-code-generator-no-watermark", label: "No-watermark QR codes" },
+      { href: "/qr-code-generator-no-expiration", label: "QR codes that never expire" },
+      { href: "/qr-code-generator-no-sign-up", label: "No sign-up QR codes" },
     ],
   },
   {
@@ -43,14 +50,6 @@ const COLUMNS = [
   {
     title: "Alternatives",
     links: COMPETITORS.map((c) => ({ href: `/alternatives/${c.slug}`, label: `vs ${c.short}` })),
-  },
-  {
-    title: "Account",
-    links: [
-      { href: "/login", label: "Log in" },
-      { href: "/signup", label: "Sign up free" },
-      { href: "/dashboard", label: "Dashboard" },
-    ],
   },
 ];
 
@@ -129,6 +128,8 @@ export function SiteFooter() {
             <Link href="/contact" className="transition-colors hover:text-fg">Contact</Link>
             <Link href="/terms" className="transition-colors hover:text-fg">Terms</Link>
             <Link href="/privacy" className="transition-colors hover:text-fg">Privacy</Link>
+            <Link href="/login" className="transition-colors hover:text-fg">Log in</Link>
+            <Link href="/signup" className="transition-colors hover:text-fg">Sign up free</Link>
             <PrivacySettingsLink className="transition-colors hover:text-fg" />
           </p>
           <p className="flex items-center gap-2">

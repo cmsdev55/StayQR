@@ -71,6 +71,21 @@ export const QR_TYPE_PAGES: QrTypePage[] = [
       { q: "Will adding a logo stop the code from scanning?", a: "Not if the logo is kept small and centred. QR codes have built-in error correction, but always scan the final design before you print it." },
     ],
     related: ["text", "youtube", "instagram", "paypal"],
+    inDepth: [
+      { type: "h2", id: "pdf-or-document", text: "QR code for a PDF, document or file" },
+      {
+        type: "p",
+        text: "A QR code can't hold a file, only a link to it. Put the file online somewhere anyone can open it, copy that link and paste it above as a URL code. The step-by-step guides cover the details: [PDF to QR code](/guides/qr-code-for-pdf) (Google Drive, Dropbox or your own website) and [QR code for a Google Doc, Sheet or Drive file](/guides/qr-code-for-google-doc) (sharing settings, so people don't see \"You need access\").",
+      },
+      {
+        type: "ul",
+        items: [
+          "**Check the link in a private window** before you print. If it asks you to sign in or request access, the people scanning will see the same.",
+          "**Keep the address when you update the file.** Replacing the file under the same link keeps a printed code working; uploading a new copy with a new link breaks it.",
+          "**If the file will move,** use a [dynamic QR code](/dynamic-qr-code-generator) so you can point the printed code at the new link later.",
+        ],
+      },
+    ],
   },
 
   // ── text ─────────────────────────────────────────────────────────────

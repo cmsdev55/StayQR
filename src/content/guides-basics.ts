@@ -407,7 +407,7 @@ export const GUIDES_BASICS: Guide[] = [
         type: "table",
         head: ["What you want", "Type to choose"],
         rows: [
-          ["Open a website, online menu or hosted PDF", "URL"],
+          ["Open a website, online menu or [hosted PDF](/guides/qr-code-for-pdf)", "URL"],
           ["Let guests join your WiFi", "WiFi"],
           ["Share your contact details", "vCard"],
           ["Start a message or call", "SMS, Email, WhatsApp or Phone"],

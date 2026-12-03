@@ -413,7 +413,7 @@ const GUIDES_CORE: Guide[] = [
           "**SVG and PDF are best for print.** They are vector formats, so they stay perfectly sharp at any size, from a sticker to a banner. Most print shops prefer them.",
           "**PNG is the best raster option.** It keeps hard edges with no compression blur. Export at **300 DPI at the final print size**: multiply the width in inches by 300. A 2 inch code needs at least 600 by 600 pixels.",
           "**JPEG works, but check it.** JPEG compression can soften edges and add faint noise around modules. Use a high quality setting and inspect a test print.",
-          "**Never stretch a small image.** Enlarging a low resolution PNG makes fuzzy modules. Download again at the right size or use a vector file.",
+          "**Never stretch a small image.** Enlarging a low resolution PNG makes fuzzy modules. Download again at the right size or use a vector file. See [why QR codes come out blurry](/guides/blurry-qr-code).",
         ],
       },
       {
@@ -422,7 +422,7 @@ const GUIDES_CORE: Guide[] = [
       },
       {
         type: "p",
-        text: "The [EndureQR free generator](/qr-code-generator) downloads PNG, SVG, JPEG and PDF with [no watermark](/qr-code-generator-no-watermark), so you can hand your printer a vector file straight away. For a web link, start with the [URL QR code generator](/qr-code-generator/url).",
+        text: "The [EndureQR free generator](/qr-code-generator) downloads PNG, SVG, JPEG and PDF with [no watermark](/qr-code-generator-no-watermark), so you can hand your printer a vector file straight away. For a web link, start with the [URL QR code generator](/qr-code-generator/url). For paper, inks, stickers and a print-shop checklist, see [QR codes in print](/guides/qr-codes-in-print).",
       },
       { type: "h2", id: "printing-checklist", text: "A quick checklist before you print" },
       {

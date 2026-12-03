@@ -302,7 +302,7 @@ export const GUIDES_BASICS: Guide[] = [
           "**Hold still.** Give the camera a second or two to focus.",
           "**Find better light.** Move out of your own shadow, or turn on the torch.",
           "**Avoid glare.** Tilt the phone slightly if light reflects off glossy paper, glass or a screen.",
-          "**Clean the lens.** A smudged lens blurs small codes.",
+          "**Clean the lens.** A smudged lens blurs small codes. If the code itself looks fuzzy, see [why QR codes come out blurry](/guides/blurry-qr-code).",
           "**Try another method.** If the camera fails, try the Code Scanner, Google Lens or a second phone.",
         ],
       },
@@ -625,7 +625,7 @@ export const GUIDES_BASICS: Guide[] = [
         items: [
           "**Too small for the distance.** A code should be about one tenth as wide as the distance people scan from. A code read from 1 metre needs to be about 10 cm wide, and nothing should be much smaller than 2 cm. Fix: print it larger, or put it where people can get closer. See [QR code size for printing](/guides/qr-code-size-for-printing).",
           "**Too much data.** Long web addresses with tracking parameters, contact cards with every field filled and long passages of text all push the code to a higher version with more, smaller modules. Fix: shorten the link, trim the fields or move the text onto a web page. A dynamic code also helps, because it stores only a short redirect link.",
-          "**A low-resolution file.** A small PNG stretched to a large size prints with fuzzy edges. Fix: use an SVG or PDF, or a PNG with about 300 pixels per inch of final width.",
+          "**A low-resolution file.** A small PNG stretched to a large size prints with fuzzy edges. Fix: use an SVG or PDF, or a PNG with about 300 pixels per inch of final width. Our guide to [blurry QR codes](/guides/blurry-qr-code) shows how much blur a code survives.",
         ],
       },
       { type: "h2", id: "check-the-print-and-surface", text: "Can glare, curves or wear stop a QR code scanning?" },

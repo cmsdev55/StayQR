@@ -1382,4 +1382,285 @@ export const GUIDES_USES: Guide[] = [
     ],
     relatedTools: ["url", "text", "event"],
   },
+
+  // ── 11. Blurry / blurred QR codes ───────────────────────────────────
+  {
+    slug: "blurry-qr-code",
+    title: "Blurry or blurred QR code? Why it happens and how to fix it",
+    h1: "Blurry QR code: why it happens, how to fix it and when it still scans",
+    description:
+      "Why QR codes come out blurry, how much blur a code survives (we tested it) and how to fix a blurred QR code for print. Plus how to blur one in a photo.",
+    category: "Basics",
+    published: "2026-12-03",
+    updated: "2026-12-03",
+    readMinutes: 7,
+    summary:
+      "A blurry QR code usually still scans until the blur reaches about half the width of one of its little squares. Past that point, no amount of error correction saves it. Here's what causes blur, how to fix it for good, and how to blur a code you don't want scanned.",
+    body: [
+      {
+        type: "p",
+        text: "A QR code looks blurred when the edges of its squares (called **modules**) are soft instead of sharp. The usual causes are a small image stretched to a bigger size, a print made at too low a resolution, ink spreading on absorbent paper, or a phone camera that can't focus. The fix is almost never to sharpen the blurry image: make the code again as an **SVG or PDF**, or as a PNG big enough for the print size, and print it at 100%. If you only have a blurry photo of a code, try our free [QR code scanner](/qr-code-scanner), which reads codes from images in your browser.",
+      },
+      { type: "h2", id: "how-much-blur", text: "How much blur can a QR code take? We tested it" },
+      {
+        type: "p",
+        text: "We made a standard QR code, blurred it in steps and tried to decode each version with jsQR, the open-source decoder our scanner uses. We measured blur against the width of one module, because that's what matters: the same blur ruins a code with tiny modules and barely touches one with big modules.",
+      },
+      {
+        type: "figure",
+        src: "/guides/blurry-qr-code-test.webp",
+        alt: "The same QR code four times: sharp, blurred by 0.3 module, blurred by 0.5 module and blurred by 0.7 module. The first three scan, the last one fails.",
+        width: 1600,
+        height: 488,
+        caption: "Our test, 3 Dec 2026: the code still decoded with a blur of half a module and failed at 0.7. Each code here holds this page's address.",
+      },
+      {
+        type: "table",
+        head: ["Test (decoded with jsQR)", "Result"],
+        rows: [
+          ["Gaussian blur up to 0.5 module wide", "Scans, at error correction L, M and H alike"],
+          ["Gaussian blur of 0.6 module or more", "Fails, at every error correction level"],
+          ["Same size, 42-character link vs 121-character link", "The longer link survived only about half as much blur (σ 3 px vs 6 px), because its modules were smaller"],
+          ["Small JPEG at 3 pixels per module, quality down to 2%", "Still scans: heavy compression looks ugly but kept the pattern"],
+          ["Tiny PNG (1–2 pixels per module) enlarged with smoothing", "Still scans on screen, but prints with soft, fuzzy edges"],
+        ],
+      },
+      {
+        type: "p",
+        text: "Two lessons come out of this. First, **error correction doesn't help with blur.** It repairs a missing or damaged patch, such as a logo or a scratch, but blur softens every module at once, so a code at level H failed at exactly the same point as one at level L. (More on what it does cover in our guide to [QR code error correction](/guides/qr-code-error-correction).) Second, **shorter content gives you more room.** Fewer characters mean fewer, bigger modules at the same printed size, so the code tolerates more blur, more distance and a worse camera.",
+      },
+      {
+        type: "tip",
+        text: "Our test used a perfect digital image. A real phone adds its own blur from focus, movement and low light, so in practice you have less margin than this. Aim for a code that looks crisp, not one that just about scans.",
+      },
+      { type: "h2", id: "causes", text: "Why your QR code is blurry" },
+      {
+        type: "table",
+        head: ["Where it blurs", "Common cause", "Fix"],
+        rows: [
+          ["The file", "A small PNG or a screenshot stretched to fit a poster or slide", "Download it again as SVG or PDF, or as a PNG at the final size"],
+          ["The file", "Resizing with smoothing (the default in most editors)", "Scale by a whole number with \"nearest neighbour\", or use a vector file"],
+          ["The print", "Printed at under 300 dpi, or \"fit to page\" enlarged a small image", "Export at 300 dpi for the printed size and print at 100%"],
+          ["The print", "Ink spreads on absorbent paper, so dark squares bleed into light ones", "Use coated or smoother paper, or print the code bigger"],
+          ["The print", "Rich black (four inks) slightly out of line on the press", "Ask for 100% black only (K) for the code"],
+          ["The camera", "The phone is too close to focus, or the lens is dirty", "Step back to 15–30 cm, wipe the lens, tap the code to focus"],
+          ["The camera", "Low light or a shaky hand", "Add light, hold steady, or use the camera's zoom instead of moving closer"],
+          ["The screen", "A code on a monitor photographed at an angle, or shown very small", "Make it bigger on screen, or take a screenshot and scan that"],
+        ],
+      },
+      { type: "h2", id: "fix-for-print", text: "How to fix a blurry QR code for print" },
+      {
+        type: "ol",
+        items: [
+          "Go back to the link or text the code holds. If you still have it, make a fresh code in the free [QR code generator](/qr-code-generator) instead of repairing the old image.",
+          "Download **SVG** (or PDF) for anything printed. A vector code stays sharp at any size, from a business card to a banner.",
+          "If you must use a PNG, size it for the print: about 300 pixels per inch (118 per cm) of printed width. A 5 cm code needs a PNG of about 600 × 600 px. Our [QR code size calculator](/qr-code-size-calculator) works out the pixels for you.",
+          "Check the printed size is big enough for the scanning distance. As a rule of thumb, a code should be at least a tenth as wide as the distance people scan from. See [QR code size for printing](/guides/qr-code-size-for-printing).",
+          "Keep the content short. A shorter link makes bigger modules, which is the best insurance against blur on cheap paper or old phones.",
+          "Print one test copy at 100% and scan it with two different phones before you print the rest.",
+        ],
+      },
+      { type: "h2", id: "unblur", text: "Can you unblur a QR code from a photo?" },
+      {
+        type: "p",
+        text: "Sometimes. If the blur is mild, crop the photo tightly around the code, raise the contrast or switch it to black and white, and try our [QR code scanner](/qr-code-scanner) or your phone's camera again. Our test above shows why a black-and-white threshold helps: a code blurred by half a module still decoded after it was turned back into pure black and white, but one blurred by 0.7 module did not.",
+      },
+      {
+        type: "p",
+        text: "Be careful with AI \"unblur\" and upscaling tools. They can't recover detail that was never captured; they guess it. A QR code has checksums, so a wrongly guessed code usually just fails to scan instead of opening the wrong link, but if it does open something, check the address before you trust it. The reliable fix is always to get the original link and make a new code.",
+      },
+      { type: "h2", id: "blur-a-qr-code", text: "How to blur a QR code in a photo (so nobody can scan it)" },
+      {
+        type: "p",
+        text: "People blur QR codes before posting photos of boarding passes, tickets, parcels, WiFi signs and screens, because the code can hold a booking reference, an address or a password. Our test shows the risk: **a light blur often still scans.** A code blurred by half a module decoded perfectly.",
+      },
+      {
+        type: "ul",
+        items: [
+          "**Cover it completely** with a solid box in any photo editor or the markup tool on your phone. This is the only method that's always safe.",
+          "If you prefer blur, use a strong one: make the code look like a grey smudge with no visible squares or corner markers. Then scan your edited image to check it no longer reads.",
+          "Pixelation is only safe with big blocks, each several times wider than the code's squares. Small blocks can leave the pattern readable.",
+          "Crop or cover the code before you post it. Blurring it afterwards in a story or reel doesn't remove the original from the people who already saw it.",
+        ],
+      },
+      { type: "h2", id: "static-dynamic", text: "A sharp code that points to the wrong place is worse than a blurry one" },
+      {
+        type: "p",
+        text: "If you're reprinting anyway, think about what the code links to. A **static** code holds your link itself and never expires. A **dynamic** code holds a short link you can change later, which saves a reprint if the page moves. Some services switch dynamic codes off when a plan ends, so check that first: our [test of 20 free QR code generators](/guides/free-qr-code-generators-tested) shows which ones do. EndureQR's [dynamic codes](/dynamic-qr-code-generator) keep working even if you cancel.",
+      },
+    ],
+    faq: [
+      {
+        q: "Why is my QR code blurry?",
+        a: "Usually because a small image was enlarged, the print resolution was too low, ink spread on absorbent paper, or the phone was too close to focus. Make the code again as an SVG or PDF, or as a PNG at about 300 pixels per inch of printed width, and print it at 100%.",
+      },
+      {
+        q: "Will a blurry QR code still scan?",
+        a: "Often, yes. In our test a code still decoded with blur up to half the width of one module and failed from about 0.6 module. A phone camera adds its own blur, so a code that is only just readable on screen may fail in real use.",
+      },
+      {
+        q: "Does a higher error correction level fix blur?",
+        a: "No. Error correction repairs a missing or damaged part of the code, such as a logo or a scratch. Blur affects every module at once, so in our test level H failed at the same blur as level L. Bigger modules (a shorter link or a larger print) help far more.",
+      },
+      {
+        q: "How do I unblur a QR code?",
+        a: "If you know the link, make a new code instead. If you only have a photo, crop it around the code, raise the contrast or make it black and white, and try a scanner such as our free online QR scanner. AI upscalers guess detail and are unreliable.",
+      },
+      {
+        q: "How do I blur a QR code so it can't be scanned?",
+        a: "Cover it with a solid box; that is always safe. A light blur often still scans, so if you blur it, make it heavy enough that no squares or corner markers are visible, then test that your edited photo no longer scans.",
+      },
+      {
+        q: "What resolution should a QR code be for printing?",
+        a: "Use SVG or PDF, which have no fixed resolution. For a PNG, aim for about 300 pixels per inch (118 per cm) of printed width: a 5 cm code needs about 600 × 600 pixels.",
+      },
+    ],
+    relatedTools: ["url", "text", "wifi"],
+  },
+
+  // ── 12. QR codes in print ───────────────────────────────────────────
+  {
+    slug: "qr-codes-in-print",
+    title: "QR codes in print: formats, sizes, paper and stickers",
+    h1: "QR codes in print: how to print a QR code that always scans",
+    description:
+      "How to print QR codes: the right file format, size, colours, paper, stickers, 3D prints and a print-shop checklist, so your code scans first time.",
+    category: "Printing",
+    published: "2026-12-03",
+    updated: "2026-12-03",
+    readMinutes: 8,
+    summary:
+      "Printing a QR code is simple until it isn't: a fuzzy PNG, a code trimmed into its margin or a glossy finish that glares can stop it scanning. This is the checklist we use, from file format to stickers, signs and 3D prints.",
+    body: [
+      {
+        type: "p",
+        text: "To print a QR code that scans reliably, use a **vector file (SVG or PDF)**, print it **dark on a light background** at **100% scale**, make it at least **2 cm (0.8 in) wide** for close-up items and about a tenth of the scanning distance for signs, keep a **blank margin of four modules** around it, and **scan a test print** on two phones before printing the full run. The rest of this guide explains each step and the special cases: stickers, curved packaging, fabric and 3D printing.",
+      },
+      { type: "h2", id: "file-format", text: "1. Choose the right file format" },
+      {
+        type: "table",
+        head: ["Format", "Use it for", "Watch out for"],
+        rows: [
+          ["SVG", "Print design (Canva, Illustrator, InDesign, Affinity), signs, packaging", "Some office apps import SVG poorly; use PDF there"],
+          ["PDF", "Sending to a print shop, Word and PowerPoint layouts", "Don't let the app rasterise it at low resolution"],
+          ["EPS", "Older print workflows that ask for it", "Convert from SVG or PDF; most shops now accept PDF"],
+          ["PNG", "Quick prints from a home printer", "Needs about 300 pixels per inch (118 per cm) of printed width"],
+          ["JPEG", "Avoid for print", "Compression softens edges and adds noise around the squares"],
+        ],
+      },
+      {
+        type: "p",
+        text: "The free [QR code generator](/qr-code-generator) downloads SVG, PDF, PNG and JPEG. If an old file looks soft or fuzzy, our guide to [blurry QR codes](/guides/blurry-qr-code) explains why, and why you should remake it rather than sharpen it.",
+      },
+      { type: "h2", id: "size", text: "2. Get the size right" },
+      {
+        type: "ul",
+        items: [
+          "**Close-up items** (business cards, labels, receipts, packaging): at least 2 cm (0.8 in) wide, including only the code, not the margin.",
+          "**Posters and signs**: about one tenth of the scanning distance. A sign read from 2 m needs a code about 20 cm wide.",
+          "**Long links need bigger codes.** More characters make more, smaller squares. Our [QR code size calculator](/qr-code-size-calculator) counts the real squares in your code and gives the minimum print size for your distance.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Our full table of sizes by distance is in [QR code size for printing](/guides/qr-code-size-for-printing).",
+      },
+      { type: "h2", id: "quiet-zone", text: "3. Keep the quiet zone" },
+      {
+        type: "p",
+        text: "The QR code standard, [ISO/IEC 18004](https://www.qrcode.com/en/about/standards.html), asks for a blank border at least **four modules wide** on every side. Scanners use it to find where the code starts. Most print problems with the quiet zone happen at the last step: a designer crops the white border to save space, a guillotine trims into it, or a sticker, staple or fold lands on it. Leave the margin in the layout and tell the printer it's part of the code.",
+      },
+      { type: "h2", id: "colour", text: "4. Colours and inks" },
+      {
+        type: "ul",
+        items: [
+          "**Dark code, light background.** Black on white is safest. Dark colours on light ones work too, as long as the contrast is strong. Light codes on dark backgrounds fail on some older scanner apps.",
+          "**Use 100% black (K) for the code**, not rich black made of four inks. On a press, four plates are never perfectly aligned, and small squares come out with coloured, fuzzy edges.",
+          "**Avoid metallic and fluorescent inks** for the code itself. They reflect light unevenly, which confuses cameras.",
+          "**Logos and colours are fine** if they leave enough contrast. See [QR code design best practices](/guides/qr-code-design-best-practices) and [QR code with logo](/qr-code-with-logo).",
+        ],
+      },
+      { type: "h2", id: "paper", text: "5. Paper, finishes and materials" },
+      {
+        type: "table",
+        head: ["Material", "What to know"],
+        rows: [
+          ["Uncoated paper", "Ink spreads a little, so squares grow. Print the code a bit larger and keep the link short"],
+          ["Matte or silk coated paper", "The safest choice: sharp edges and no glare"],
+          ["Gloss paper or gloss laminate", "Can reflect lights straight into the camera. Matte or soft-touch laminate is better for signs and menus"],
+          ["Card for table tents", "160–300 gsm stays upright and survives wiping. Our [printable templates](/qr-code-templates) include a folding table tent"],
+          ["Clear or coloured plastic", "Print a solid white layer under the code so it doesn't take the colour of whatever is behind it"],
+        ],
+      },
+      { type: "h2", id: "stickers", text: "6. QR code stickers" },
+      {
+        type: "ul",
+        items: [
+          "Include the quiet zone inside the sticker. A die-cut sticker trimmed tight to the code often fails.",
+          "For outdoor stickers, use vinyl with a UV-resistant laminate, or the code fades and the contrast goes.",
+          "On bottles, cups and tubes, keep the code small enough that it sits on a gentle part of the curve. If it visibly wraps around the surface, make it smaller or move it to a flatter spot, and test it on the real object.",
+          "For shop windows, print on the inside face with a white backing, so the code reads from outside with no reflection behind it.",
+          "Public stickers can be covered by fake ones, a scam called quishing. Check your codes regularly; see [are QR codes safe?](/guides/are-qr-codes-safe)",
+        ],
+      },
+      { type: "h2", id: "3d-print", text: "7. 3D printing, engraving and embroidery" },
+      {
+        type: "p",
+        text: "A QR code can be 3D printed, laser engraved or stitched, but each one makes edges softer than ink, so give it bigger squares. As a starting point, aim for squares at least 1–2 mm wide, use a short link to keep the code at 21 × 21 or 25 × 25 squares, and make test pieces before the final one.",
+      },
+      {
+        type: "ul",
+        items: [
+          "**3D printing**: change filament colour for the top layers (dark squares on a light base) rather than relying on raised squares of the same colour, which only show up in raking light. A finer nozzle or layer height gives sharper corners.",
+          "**Laser engraving**: test on the real material. Engraved wood or anodised metal often comes out light on dark, which some scanners struggle with; fill or invert if needed.",
+          "**Embroidery and patches**: thread can't make sharp square corners, so keep the code as large and simple as possible and test a sew-out.",
+        ],
+      },
+      { type: "h2", id: "checklist", text: "8. The print-shop checklist" },
+      {
+        type: "ol",
+        items: [
+          "Send SVG or PDF, not a screenshot or a JPEG.",
+          "Tell the printer the white border is part of the code and must not be trimmed or printed over.",
+          "Ask for the code in 100% black, not rich black.",
+          "Check the code's printed width against the distance people will scan from.",
+          "Ask for a proof at actual size and scan it with an iPhone and an Android phone.",
+          "Scan the first copies off the press, in the lighting where they'll be used.",
+          "Keep the link or the page behind it working for as long as the print is in use.",
+        ],
+      },
+      { type: "h2", id: "static-or-dynamic", text: "Static or dynamic for print?" },
+      {
+        type: "p",
+        text: "Print can't be edited, so decide what the code holds before you send it. A **static** code stores the link itself and never expires, which is ideal when the page won't move. A **dynamic** code stores a short link you can point somewhere new after printing, which suits menus, catalogues and packaging with a long shelf life. Make sure the service keeps dynamic codes running: our [test of 20 free QR code generators](/guides/free-qr-code-generators-tested) found many that switch them off when a plan ends, while EndureQR's [dynamic codes](/dynamic-qr-code-generator) keep working even if you cancel. More in [static vs dynamic QR codes](/guides/static-vs-dynamic-qr-codes).",
+      },
+    ],
+    faq: [
+      {
+        q: "What file format is best for printing a QR code?",
+        a: "SVG or PDF. Both are vector formats, so the code stays sharp at any size. Use a PNG only if it has about 300 pixels per inch of printed width, and avoid JPEG.",
+      },
+      {
+        q: "What is the minimum size to print a QR code?",
+        a: "About 2 cm (0.8 in) wide for items scanned up close, such as business cards and labels. For signs, make the code about a tenth of the scanning distance, and bigger if it holds a long link. Our size calculator gives the exact minimum for your code.",
+      },
+      {
+        q: "Can I print a QR code in colour?",
+        a: "Yes, as long as the code is dark on a light background with strong contrast. Print the dark squares in 100% black or one dark ink rather than a four-colour mix, and avoid metallic or fluorescent inks for the code.",
+      },
+      {
+        q: "Why won't my printed QR code scan?",
+        a: "The usual causes are a code printed too small, a cropped or covered white border, low contrast, glare from a glossy finish, or a blurry low-resolution file. Our guide to QR codes not scanning covers each fix.",
+      },
+      {
+        q: "Can you 3D print a QR code?",
+        a: "Yes. Use two filament colours so the squares contrast with the base, keep the link short so the squares are large (at least 1–2 mm), and test a small piece first. Raised squares in a single colour are hard for cameras to read.",
+      },
+      {
+        q: "Should I use a static or dynamic QR code for print?",
+        a: "Use static if the link will never change; it never expires. Use dynamic if you may need to change the destination after printing, and choose a service whose codes keep working if you stop paying.",
+      },
+    ],
+    relatedTools: ["url", "wifi", "vcard"],
+  },
 ];

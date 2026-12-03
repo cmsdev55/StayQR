@@ -60,7 +60,7 @@ const BODY: GuideBlock[] = [
       "**Contrast.** The code itself is always printed dark on white, which every phone can read. Your colour goes on the heading and the trim.",
       "**Quiet zone.** The white border around each code is part of it. Don't trim into it when cutting cards, and keep stickers and tape off it.",
       "**Paper and finish.** Use thick paper or card (160 to 300 gsm) for table tents and cards. Matte or a soft-touch laminate works best; glossy laminate can reflect lights and stop a scan.",
-      "**Test.** Scan every design from the distance people will stand at, in the lighting where it will hang.",
+      "**Test.** Scan every design from the distance people will stand at, in the lighting where it will hang. More tips for stickers, packaging and print shops in [QR codes in print](/guides/qr-codes-in-print).",
     ],
   },
   { type: "h2", id: "scan-to-pay-safety", text: "Keep scan-to-pay signs safe" },

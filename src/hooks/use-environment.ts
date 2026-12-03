@@ -22,11 +22,20 @@ export type DeviceTier = "high" | "low" | "none";
  * "low": phones/tablets (fewer cubes, no post, DPR ≤ 1.5).
  * "none": no WebGL, very weak device or Save-Data → static image only.
  */
+let cachedTier: DeviceTier | null = null;
+
 export function detectTier(): DeviceTier {
   if (typeof window === "undefined") return "none";
   // Testing override (screenshots, QA): ?tier=high|low|none
   const forced = new URLSearchParams(location.search).get("tier");
   if (forced === "high" || forced === "low" || forced === "none") return forced;
+  // Several sections ask on the same page; probing WebGL means creating a real GPU context, so do it once.
+  if (cachedTier) return cachedTier;
+  cachedTier = probeTier();
+  return cachedTier;
+}
+
+function probeTier(): DeviceTier {
   const nav = navigator as Navigator & {
     deviceMemory?: number;
     connection?: { saveData?: boolean; effectiveType?: string };
@@ -36,7 +45,10 @@ export function detectTier(): DeviceTier {
   if ((nav.hardwareConcurrency ?? 8) <= 2 || (nav.deviceMemory ?? 8) <= 2) return "none";
   try {
     const c = document.createElement("canvas");
-    if (!(c.getContext("webgl2") || c.getContext("webgl"))) return "none";
+    const gl = (c.getContext("webgl2") || c.getContext("webgl")) as WebGLRenderingContext | null;
+    if (!gl) return "none";
+    // free the probe's GPU context straight away instead of waiting for garbage collection
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
   } catch {
     return "none";
   }

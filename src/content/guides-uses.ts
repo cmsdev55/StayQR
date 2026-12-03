@@ -1663,4 +1663,249 @@ export const GUIDES_USES: Guide[] = [
     ],
     relatedTools: ["url", "wifi", "vcard"],
   },
+
+  // ── 13. Scan on Android ─────────────────────────────────────────────
+  {
+    slug: "scan-qr-code-android",
+    title: "How to scan a QR code on Android (Samsung, Pixel & more)",
+    h1: "How to scan a QR code on Android: Samsung, Pixel, Xiaomi and more",
+    description:
+      "Scan a QR code on any Android phone with the camera, Google Lens, Quick Settings or Circle to Search. Steps for Samsung, Pixel, Xiaomi, screenshots and WiFi.",
+    category: "Basics",
+    published: "2026-12-03",
+    updated: "2026-12-03",
+    readMinutes: 6,
+    summary:
+      "Almost every Android phone can scan a QR code without an extra app. The menu names differ by brand, so here are the steps for Samsung, Google Pixel, Xiaomi and others, plus how to scan a code that's already on your screen.",
+    body: [
+      {
+        type: "p",
+        text: "To scan a QR code on Android, open the **Camera** app, point the back camera at the code and tap the link that pops up. If nothing appears, turn on QR scanning in the camera settings, or use the **Scan QR code** tile in Quick Settings (swipe down from the top of the screen) or **Google Lens**. To scan a code that's on your own screen, take a screenshot and open it with Lens in Google Photos, or use **Circle to Search** on phones that have it.",
+      },
+      { type: "h2", id: "by-brand", text: "Where the QR scanner is on each Android brand" },
+      {
+        type: "table",
+        head: ["Phone", "Fastest way", "If it doesn't work"],
+        rows: [
+          ["Samsung Galaxy", "Camera app in Photo mode, or the **Scan QR code** button in the Quick panel", "Camera > Settings (gear) > turn on **Scan QR codes**. Older models: Bixby Vision"],
+          ["Google Pixel", "Camera app (Lens suggestions), or the **Scan QR code** tile in Quick Settings", "Open Google Lens from the Google app or the home-screen search bar"],
+          ["Xiaomi, Redmi, POCO", "The camera, or the pre-installed **Scanner** app (often in a Tools folder)", "Google Lens"],
+          ["OnePlus, OPPO, realme, vivo, Motorola", "Camera app or Google Lens", "Look in camera settings for a QR or Google Lens option"],
+          ["Any Android with Google", "**Circle to Search**: hold the home button or navigation bar, then circle the code", "Take a screenshot and open it in Google Photos > Lens"],
+        ],
+      },
+      {
+        type: "p",
+        text: "Menu names change between software versions, so treat these as a guide and look for similar words on your phone. Samsung's own [support page](https://www.samsung.com/uk/support/mobile-devices/how-to-scan-qr-code-on-your-galaxy-phone-or-tablet) lists the camera setting and Quick panel button.",
+      },
+      { type: "h2", id: "camera", text: "Scan with the Camera app" },
+      {
+        type: "ol",
+        items: [
+          "Open the **Camera** app and use the back camera in normal Photo mode.",
+          "Point it at the code so the whole square and its white border fit on screen, about 15–30 cm away.",
+          "Hold still for a second. A link, a pop-up or a small Lens icon appears.",
+          "Read the address before you tap it, then tap to open.",
+        ],
+      },
+      {
+        type: "tip",
+        text: "On Samsung phones, scanning is sometimes switched off by default. Open Camera, tap the settings gear and turn on **Scan QR codes**. On other phones, look for a similar switch, or a Google Lens button in the camera's modes.",
+      },
+      { type: "h2", id: "quick-settings", text: "Use the Scan QR code tile in Quick Settings" },
+      {
+        type: "ol",
+        items: [
+          "Swipe down from the top of the screen once or twice to open Quick Settings (Samsung calls it the Quick panel).",
+          "Tap **Scan QR code**. A full-screen scanner opens.",
+          "If the tile isn't there, tap the pencil or edit icon and drag **Scan QR code** into your tiles.",
+        ],
+      },
+      {
+        type: "p",
+        text: "The tile is handy because it works from the lock screen on many phones and always opens straight into a scanner, with no camera modes to tap through.",
+      },
+      { type: "h2", id: "screenshot", text: "Scan a QR code from a screenshot or photo on Android" },
+      {
+        type: "p",
+        text: "Your camera can't point at its own screen, so for a code in a chat, email, ticket or web page, use one of these:",
+      },
+      {
+        type: "ul",
+        items: [
+          "**Circle to Search**: on phones that support it, [press and hold the home button or the navigation handle](https://support.google.com/websearch/answer/14508957) and circle the code. No screenshot needed.",
+          "**Google Photos**: take a screenshot, open it in Google Photos and tap **Lens**.",
+          "**Google Lens**: open Lens from the Google app and pick the image from your gallery.",
+          "**Samsung Gallery**: open the image and tap the Bixby Vision or scan icon if your model shows one.",
+          "**On a computer**: drop the image into our free [QR code scanner](/qr-code-scanner), which reads it in your browser without uploading it.",
+        ],
+      },
+      { type: "h2", id: "wifi", text: "Join WiFi by scanning a QR code on Android" },
+      {
+        type: "p",
+        text: "Point the camera or Quick Settings scanner at a WiFi QR code and tap **Connect** or **Join**. Recent Android versions also have a QR icon next to **Add network** in the WiFi settings, which scans a code and joins straight away. Android can show your own network as a QR code too: in Settings, open your WiFi network and tap **Share**, as described in [Google's Android help](https://support.google.com/android/answer/9075847). To make a printable WiFi code for guests, use the free [WiFi QR code generator](/qr-code-generator/wifi), and see our [WiFi QR code guide](/guides/wifi-qr-code).",
+      },
+      { type: "h2", id: "not-working", text: "Android QR scanner not working? Try this" },
+      {
+        type: "table",
+        head: ["Problem", "Fix"],
+        rows: [
+          ["Camera shows nothing when pointed at the code", "Turn on QR scanning in camera settings, or use the Quick Settings tile or Google Lens"],
+          ["The code is too close or too small", "Move back until the whole code is in frame; use 2× zoom instead of moving closer"],
+          ["It's dark or the screen glares", "Turn on the torch in the scanner, or tilt the phone slightly to lose the reflection"],
+          ["Blurry or damaged code", "Clean the lens. If the print itself is fuzzy, see [blurry QR codes](/guides/blurry-qr-code)"],
+          ["It scans but the page doesn't open", "The link may be broken or the service switched it off; see [QR code not scanning](/guides/qr-code-not-scanning)"],
+        ],
+      },
+      { type: "h2", id: "apps", text: "Do you need a QR scanner app on Android?" },
+      {
+        type: "p",
+        text: "Usually not. Phones from the last few years scan with the camera, Lens or the Quick Settings tile. If yours really has none, install Google Lens or a well-known scanner from the Play Store, and avoid scanner apps that ask for contacts, location or other permissions a scanner doesn't need. Some free scanner apps are full of ads or open links through their own tracking pages.",
+      },
+      { type: "h2", id: "safety", text: "Check before you tap" },
+      {
+        type: "p",
+        text: "Android shows the address before it opens it. Check that it's the website you expect, especially for payment and login pages, and be wary of stickers placed over a real code. Our guide [are QR codes safe?](/guides/are-qr-codes-safe) explains the common scams. For iPhone steps, see [how to scan a QR code on iPhone](/guides/scan-qr-code-iphone).",
+      },
+    ],
+    faq: [
+      {
+        q: "How do I scan a QR code on my Android phone?",
+        a: "Open the Camera app, point it at the code and tap the link that appears. If nothing happens, use the Scan QR code tile in Quick Settings, Google Lens, or turn on QR scanning in the camera settings.",
+      },
+      {
+        q: "How do I scan a QR code on a Samsung phone?",
+        a: "Open Camera in Photo mode and point it at the code, or tap Scan QR code in the Quick panel. If it doesn't react, open Camera, tap the settings gear and turn on Scan QR codes.",
+      },
+      {
+        q: "How do I scan a QR code from a screenshot on Android?",
+        a: "Open the screenshot in Google Photos and tap Lens, or use Circle to Search to circle the code on screen. You can also drop the image into an online scanner such as ours.",
+      },
+      {
+        q: "Does Android have a built-in QR scanner?",
+        a: "Yes, on most phones from the last few years: in the Camera app, in Google Lens, and as a Scan QR code tile in Quick Settings. Very old phones may need Google Lens installed.",
+      },
+      {
+        q: "How do I connect to WiFi with a QR code on Android?",
+        a: "Scan the WiFi QR code with the camera or the Quick Settings scanner and tap Connect. Recent versions also have a QR icon next to Add network in the WiFi settings.",
+      },
+    ],
+    relatedTools: ["wifi", "url", "vcard"],
+  },
+
+  // ── 14. Scan on iPhone ──────────────────────────────────────────────
+  {
+    slug: "scan-qr-code-iphone",
+    title: "How to scan a QR code on iPhone (camera, photo & screenshot)",
+    h1: "How to scan a QR code on iPhone: camera, Control Centre, photos and screenshots",
+    description:
+      "Scan a QR code on iPhone with the Camera app or Control Centre, or from a photo or screenshot with Live Text. Plus quick fixes when your iPhone won't scan.",
+    category: "Basics",
+    published: "2026-12-03",
+    updated: "2026-12-03",
+    readMinutes: 5,
+    summary:
+      "An iPhone scans QR codes with the Camera app, no app needed. Here's how, plus the faster Control Centre scanner, how to read a code from a photo or screenshot, and what to check when nothing happens.",
+    body: [
+      {
+        type: "p",
+        text: "To scan a QR code on an iPhone, open the **Camera** app, point the back camera at the code and tap the yellow link or banner that appears. If nothing happens, check that **Scan QR Codes** is switched on in **Settings > Camera**. For a code in a photo or screenshot, open the image in **Photos**, then press and hold the code or tap the **Live Text** button. The same steps work on an iPad. Apple's own instructions are in its guide to [scanning a QR code with iPhone](https://support.apple.com/en-us/102680).",
+      },
+      { type: "h2", id: "camera", text: "Scan with the iPhone Camera app" },
+      {
+        type: "ol",
+        items: [
+          "Open **Camera** from the Home Screen, the Lock Screen or Control Centre.",
+          "Use the back camera in Photo mode and point it at the code. You don't need to press the shutter.",
+          "Keep the whole code and its white border in view, about 15–30 cm away.",
+          "A yellow QR button or a banner with the address appears. Read the address, then tap it.",
+        ],
+      },
+      {
+        type: "tip",
+        text: "If the camera ignores QR codes, go to **Settings > Camera** and switch on **Scan QR Codes**. Then step back a little: the iPhone needs to see the code's corners and its blank border.",
+      },
+      { type: "h2", id: "code-scanner", text: "Use the code scanner in Control Centre" },
+      {
+        type: "p",
+        text: "iOS also has a dedicated scanner, called **Code Scanner** or **Scan Code** depending on your iOS version. It opens a full-screen scanner with a torch button, which helps with small codes and dim rooms.",
+      },
+      {
+        type: "ol",
+        items: [
+          "Swipe down from the top-right corner to open Control Centre and look for the scanner icon (a QR code in a viewfinder).",
+          "If it isn't there on recent iOS, touch and hold an empty part of Control Centre, tap **Add a Control** and choose the code scanner.",
+          "On older iOS, go to **Settings > Control Centre** and add **Code Scanner** from the list.",
+        ],
+      },
+      { type: "h2", id: "photo-screenshot", text: "Scan a QR code from a photo or screenshot on iPhone" },
+      {
+        type: "p",
+        text: "A phone can't point its camera at its own screen, so when a code arrives in a message, email or ticket, use the photo instead:",
+      },
+      {
+        type: "ol",
+        items: [
+          "Take a screenshot (or save the image) so it's in your **Photos** library.",
+          "Open it in Photos. On recent iOS, the iPhone detects the code automatically.",
+          "Press and hold the code, or tap the **Live Text** button in the corner of the photo, then tap the link that appears.",
+        ],
+      },
+      {
+        type: "p",
+        text: "If no Live Text button appears, check that **Live Text** is on under **Settings > General > Language & Region**. Older iPhones without Live Text can use Google Lens from the Google app, or you can drop the image into our free [online QR code scanner](/qr-code-scanner) on any computer.",
+      },
+      { type: "h2", id: "wifi-contacts", text: "WiFi, contacts and events" },
+      {
+        type: "ul",
+        items: [
+          "**WiFi QR code**: scan it with the Camera and tap **Join Network**. The iPhone joins without you typing the password. Make one for guests with the [WiFi QR code generator](/qr-code-generator/wifi).",
+          "**Contact (vCard) QR code**: the iPhone offers to add the contact. Check the fields before saving. See [vCard QR codes](/qr-code-generator/vcard).",
+          "**Calendar event**: the iPhone offers to add the event to Calendar.",
+          "**Email, SMS or phone**: the iPhone opens a ready-to-send draft or the dialler; nothing is sent until you tap send or call.",
+        ],
+      },
+      { type: "h2", id: "not-working", text: "iPhone not scanning QR codes? Check these" },
+      {
+        type: "table",
+        head: ["Problem", "Fix"],
+        rows: [
+          ["Nothing appears in the Camera", "Settings > Camera > Scan QR Codes on; use Photo mode and the back camera"],
+          ["Code too close, small or far", "Fit the whole code in frame; use the zoom instead of moving closer"],
+          ["Dark room or glare", "Use the Control Centre scanner and its torch, or tilt the phone to lose reflections"],
+          ["Code in a screenshot", "Open it in Photos and use Live Text, as above"],
+          ["Fuzzy or damaged print", "Clean the lens; if the code itself is blurred, see [blurry QR codes](/guides/blurry-qr-code)"],
+          ["It scans but the page is dead", "The link or the QR service may have stopped; see [do QR codes expire?](/guides/do-qr-codes-expire)"],
+        ],
+      },
+      { type: "h2", id: "safety", text: "Check the address before you tap" },
+      {
+        type: "p",
+        text: "The iPhone shows the address in the yellow button before opening it. Make sure it's the site you expect, especially for payments and logins, and watch out for stickers placed over real codes. More in [are QR codes safe?](/guides/are-qr-codes-safe) For Samsung, Pixel and other phones, see [how to scan a QR code on Android](/guides/scan-qr-code-android).",
+      },
+    ],
+    faq: [
+      {
+        q: "How do I scan a QR code with my iPhone?",
+        a: "Open the Camera app, point the back camera at the code and tap the yellow link that appears. No app is needed. If nothing happens, turn on Scan QR Codes in Settings > Camera.",
+      },
+      {
+        q: "How do I scan a QR code from a photo or screenshot on iPhone?",
+        a: "Open the image in Photos, then press and hold the code or tap the Live Text button, and tap the link. Live Text must be on in Settings > General > Language & Region.",
+      },
+      {
+        q: "Why won't my iPhone scan a QR code?",
+        a: "Check that Scan QR Codes is on in Settings > Camera, use the back camera in Photo mode, step back so the whole code fits, and add light. If it still fails, the code may be blurry, damaged or too small.",
+      },
+      {
+        q: "Where is the QR scanner on iPhone?",
+        a: "It's built into the Camera app. There's also a dedicated code scanner you can add to Control Centre, which opens straight into a full-screen scanner with a torch.",
+      },
+      {
+        q: "Can an iPad scan QR codes?",
+        a: "Yes. The iPad's Camera app and Control Centre scanner work the same way as on an iPhone.",
+      },
+    ],
+    relatedTools: ["wifi", "url", "vcard"],
+  },
 ];

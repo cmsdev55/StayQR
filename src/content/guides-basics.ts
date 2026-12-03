@@ -4,13 +4,13 @@ export const GUIDES_BASICS: Guide[] = [
   // ── 1. What is a QR code? ───────────────────────────────────────────
   {
     slug: "what-is-a-qr-code",
-    title: "What is a QR code? How it works, explained simply",
+    title: "What is a QR code (Quick Response code)? How it works",
     h1: "What is a QR code? How the pattern works and what it can hold",
     description:
       "A QR code is a square barcode that stores links, text or data in a grid of modules. Learn how it works, its parts, versions and error correction levels.",
     category: "Basics",
     published: "2026-10-26",
-    updated: "2026-11-02",
+    updated: "2026-12-03",
     readMinutes: 7,
     summary:
       "QR codes look like random noise, but every square has a job. Here is how the pattern stores data, how a phone reads it and why a damaged code can still scan.",
@@ -120,6 +120,22 @@ export const GUIDES_BASICS: Guide[] = [
         type: "tip",
         text: "Error correction has to cover real-world damage as well as design choices. If a logo uses up most of the recovery budget, a scratch or a reflection can be enough to stop the code scanning. Keep logos small and leave some headroom.",
       },
+      { type: "h2", id: "what-does-qr-stand-for", text: "What does QR code stand for?" },
+      {
+        type: "p",
+        text: "**QR stands for Quick Response.** A QR code is a Quick Response code: a barcode designed to be read quickly, from any angle, by a camera instead of a laser scanner. The full name is rarely used today, but \"QR code\", \"QR-code\" and \"Quick Response code\" all mean the same thing. \"QR Code\" is a registered trademark of Denso Wave, the company that invented it.",
+      },
+      {
+        type: "table",
+        head: ["Term", "Meaning"],
+        rows: [
+          ["QR", "Quick Response"],
+          ["QR code", "A two-dimensional (matrix) barcode, standardised as ISO/IEC 18004"],
+          ["Module", "One of the small black or white squares that make up the code"],
+          ["Static QR code", "Holds the link or text itself; never expires"],
+          ["Dynamic QR code", "Holds a short link that a service redirects, so the destination can change. See [static vs dynamic QR codes](/guides/static-vs-dynamic-qr-codes)"],
+        ],
+      },
       { type: "h2", id: "history-of-the-qr-code", text: "Who invented the QR code?" },
       {
         type: "p",
@@ -214,12 +230,12 @@ export const GUIDES_BASICS: Guide[] = [
       },
       {
         type: "p",
-        text: "The same steps work on an iPad. Its camera reads codes in the same way, and the Code Scanner is available in Control Centre on recent versions.",
+        text: "The same steps work on an iPad. Its camera reads codes in the same way, and the Code Scanner is available in Control Centre on recent versions. More detail, including scanning from photos and fixes, in [how to scan a QR code on iPhone](/guides/scan-qr-code-iphone).",
       },
       { type: "h2", id: "scan-on-android", text: "How to scan a QR code on Android" },
       {
         type: "p",
-        text: "Android phones vary by maker and software version, so menu names differ. Most recent phones offer at least one of the options below.",
+        text: "Android phones vary by maker and software version, so menu names differ. Most recent phones offer at least one of the options below. For brand-by-brand steps (Samsung, Pixel, Xiaomi and more), see [how to scan a QR code on Android](/guides/scan-qr-code-android).",
       },
       {
         type: "ul",

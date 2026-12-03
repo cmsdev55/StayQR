@@ -368,8 +368,7 @@ export function NeverDiesStage({ theirs, ours }: { theirs: string[]; ours: strin
           </div>
 
           <p className="sr-only">
-            With some dynamic QR services, cancelling pauses printed codes or freezes them so they can no longer be
-            edited. When you cancel EndureQR, your codes keep redirecting to their last destination.
+            When you cancel EndureQR, your codes keep redirecting to their last destination.
           </p>
 
           {/* The two printed codes */}

@@ -3,6 +3,7 @@ import { COMPETITORS } from "@/content/competitors";
 import { FEATURE_PAGES } from "@/content/feature-pages";
 import { INDUSTRIES } from "@/content/industries";
 import { GUIDES } from "@/content/guides";
+import { QR_TYPES } from "@/lib/qr-types";
 import { QR_TYPE_PAGES } from "@/content/qr-type-pages";
 import { LIFETIME, PRO } from "@/content/plans";
 import { SITE_URL } from "@/lib/site";
@@ -16,7 +17,7 @@ const plain = (s: string) => s.replace(/\*/g, "");
 export function GET() {
   const body = `# EndureQR
 
-> EndureQR makes QR codes that keep working. The free generator creates static QR codes (links, WiFi, contact cards, WhatsApp and 13 more types) with no sign-up, no watermark and no expiry. Dynamic codes can be edited after printing and come with scan analytics and iPhone/Android smart redirects; a free account includes one, paid plans make them unlimited, and dynamic codes keep redirecting even after you cancel.
+> EndureQR makes QR codes that keep working. The free generator creates static QR codes (links, WiFi, contact cards, WhatsApp and ${QR_TYPES.length - 4} more types) with no sign-up, no watermark and no expiry. Dynamic codes can be edited after printing and come with scan analytics and iPhone/Android smart redirects; a free account includes one, paid plans make them unlimited, and dynamic codes keep redirecting even after you cancel.
 
 Pricing: free static codes and one free dynamic code; Pro $${PRO.monthly}/month or $${PRO.yearly}/year; Lifetime $${LIFETIME} once. Contact: ${COMPANY.email.hello}.
 
@@ -36,11 +37,12 @@ ${FEATURE_PAGES.map((p) => `- [${plain(p.h1)}](${SITE_URL}/${p.slug}): ${p.descr
 
 ## Guides
 
+- [All QR code guides](${SITE_URL}/guides): every guide, grouped by topic
 ${GUIDES.map((g) => `- [${g.h1}](${SITE_URL}/guides/${g.slug}): ${g.description}`).join("\n")}
 
 ## By industry
 
-${INDUSTRIES.map((i) => `- [QR codes for ${i.name.toLowerCase()}](${SITE_URL}/industries/${i.slug}): ${i.headline}`).join("\n")}
+${INDUSTRIES.map((i) => `- [QR codes for ${i.name.toLowerCase()}](${SITE_URL}/industries/${i.slug}): ${i.metaDescription}`).join("\n")}
 
 ## Compared with other QR services
 

@@ -1,5 +1,5 @@
 import type { GuideBlock } from "@/content/guides";
-import type { QrTypeSlug } from "@/lib/qr-types";
+import { QR_TYPES, type QrTypeSlug } from "@/lib/qr-types";
 
 /**
  * Landing pages for features EndureQR already has (from the SEO audit's content gaps).
@@ -731,7 +731,7 @@ export const FEATURE_PAGES: FeaturePage[] = [
       },
     ],
     steps: [
-      { title: "Pick a type", body: "Choose from 17 types, including website links, WiFi, contact cards, WhatsApp, email and social profiles." },
+      { title: "Pick a type", body: `Choose from ${QR_TYPES.length} types, including website links, WiFi, contact cards, WhatsApp, email and social profiles.` },
       { title: "Enter your content", body: "Fill in the link or details. The preview updates as you type, and nothing you enter leaves your browser." },
       { title: "Make it yours", body: "Add your own logo, brand colours and a frame with your own text, such as \"Scan for the menu\"." },
       { title: "Download", body: "Save SVG or PDF for print, or PNG or JPEG for screens and documents, with no watermark on any of them." },
@@ -857,7 +857,7 @@ export const FEATURE_PAGES: FeaturePage[] = [
       },
     ],
     steps: [
-      { title: "Pick a type", body: "Choose a website link, WiFi network, contact card, text, email or one of 12 other types." },
+      { title: "Pick a type", body: `Choose a website link, WiFi network, contact card, text, email or one of ${QR_TYPES.length - 5} other types.` },
       { title: "Enter content that lasts", body: "For links, use a page on your own website that you plan to keep, rather than a temporary or shortened address." },
       { title: "Style and test", body: "Add your logo, colours and a frame, then scan the preview and check it opens the right thing." },
       { title: "Download and print", body: "Save SVG or PDF for print, or PNG or JPEG for screens. The file is yours to keep and reprint." },
@@ -1008,7 +1008,7 @@ export const FEATURE_PAGES: FeaturePage[] = [
       },
     ],
     steps: [
-      { title: "Pick a type", body: "Website link, WiFi, contact card, WhatsApp, email, text or one of 11 other types." },
+      { title: "Pick a type", body: `Website link, WiFi, contact card, WhatsApp, email, text or one of ${QR_TYPES.length - 6} other types.` },
       { title: "Enter your content", body: "The preview updates as you type. Scan it with your phone to check it opens the right thing." },
       { title: "Style it", body: "Choose colours and dot styles, upload your logo and add a frame with your own text." },
       { title: "Download", body: "Save PNG, JPEG, SVG or PDF at up to 4096 px. No account, no email, no watermark." },
@@ -1032,7 +1032,7 @@ export const FEATURE_PAGES: FeaturePage[] = [
         type: "table",
         head: ["Feature", "Without an account", "With a free account"],
         rows: [
-          ["Static QR codes, all 17 types", "Unlimited", "Unlimited"],
+          [`Static QR codes, all ${QR_TYPES.length} types`, "Unlimited", "Unlimited"],
           ["PNG, JPEG, SVG and PDF up to 4096 px", "Yes", "Yes"],
           ["Logo, colours, dot styles and frames", "Yes", "Yes"],
           ["Watermark", "None", "None"],

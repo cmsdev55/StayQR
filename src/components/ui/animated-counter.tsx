@@ -8,7 +8,8 @@ import { cn } from "@/lib/utils";
  * Odometer (DESIGN.md §7): every digit is a vertical 0–9 strip, and lower digits carry into
  * higher ones like a mechanical counter, so values roll rather than flicker.
  * Plays from `from` the first time it scrolls into view, then tweens between later values.
- * The real value is always in the DOM as text for screen readers and crawlers.
+ * The real value is always in the DOM as text for screen readers and crawlers; the rolling
+ * digits are drawn with CSS (::before + data-d) so the 0–9 strips never appear in the page text.
  */
 export function AnimatedCounter({
   value,
@@ -135,10 +136,10 @@ export function AnimatedCounter({
                 className="relative inline-block h-[1.1em] overflow-hidden text-center transition-[max-width,opacity] duration-base ease-stay"
                 style={{ maxWidth: hidden ? 0 : "1em", opacity: hidden ? 0 : 1 }}
               >
-                <span className="invisible block h-[1.1em]">0</span>
+                <span data-d="0" className="invisible block h-[1.1em] before:content-[attr(data-d)]" />
                 <span className="absolute inset-x-0 top-0 flex flex-col" style={{ transform: `translateY(${(-pos * 1.1).toFixed(4)}em)` }}>
                   {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((d, i) => (
-                    <span key={i} className="block h-[1.1em]">{d}</span>
+                    <span key={i} data-d={d} className="block h-[1.1em] before:content-[attr(data-d)]" />
                   ))}
                 </span>
               </span>

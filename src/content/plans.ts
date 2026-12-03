@@ -1,4 +1,5 @@
 /** EndureQR plans and limits (enforced in src/lib/server: 500-row bulk create, 12-month scan retention on Pro). */
+import { QR_TYPES } from "@/lib/qr-types";
 export type Billing = "monthly" | "yearly";
 
 export const PRO = {
@@ -13,7 +14,7 @@ export const FREE_DYNAMIC_CODES = 1;
 export const YEARLY_SAVING = Math.round((1 - PRO.yearly / (PRO.monthly * 12)) * 100); // 39%
 
 export const PLAN_FEATURES = {
-  free: ["Unlimited static QR codes, 17 types", "1 dynamic code: edit it after printing, see its scans", "Your logo and a call-to-action frame", "PNG, SVG, JPEG and PDF up to 4096 px", "No watermark, no sign-up for static codes"],
+  free: [`Unlimited static QR codes, ${QR_TYPES.length} types`, "1 dynamic code: edit it after printing, see its scans", "Your logo and a call-to-action frame", "PNG, SVG, JPEG and PDF up to 4096 px", "No watermark, no sign-up for static codes"],
   pro: [
     "Unlimited dynamic QR codes",
     "Unlimited scans, no caps",

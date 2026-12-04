@@ -105,6 +105,10 @@ export function SiteFooter() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="https://whatisnew.today/badge/endureqr.svg?theme=dark" alt="EndureQR on What’s New Today" width={172} height={40} />
               </a>
+              <a href="https://twelve.tools" target="_blank">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="https://twelve.tools/badge1-light.svg" alt="Featured on Twelve Tools" width={148} height={40} />
+              </a>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:col-span-5 lg:grid-cols-5">

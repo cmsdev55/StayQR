@@ -930,7 +930,74 @@ export const QR_TYPE_PAGES: QrTypePage[] = [
       { q: "Does the payer need the PayPal app?", a: "No. The link opens in the PayPal app if it's installed, or in the browser if not." },
       { q: "Are PayPal QR codes free to make?", a: "Yes. The code is free, never expires and has unlimited scans. Any PayPal fees are set by PayPal." },
     ],
-    related: ["upi", "url", "whatsapp", "sms"],
+    related: ["venmo", "upi", "url", "whatsapp"],
+  },
+
+  // ── venmo ────────────────────────────────────────────────────────────
+  {
+    slug: "venmo",
+    title: "Venmo QR Code Generator: Free, Printable, No Sign-Up",
+    description:
+      "Make a Venmo QR code that opens your profile so people can pay you. Add colours and a frame, then print it for stalls, tips and events. Free, no sign-up.",
+    h1: "Venmo QR code generator",
+    intro:
+      "A Venmo QR code holds your Venmo profile link (venmo.com/u/your-username). Anyone who scans it with their phone camera lands on your profile, taps Pay and sends the amount. The payment happens entirely in Venmo: EndureQR never sees it or takes a cut. Make the code here when you want a print-ready version with your colours, a frame and an SVG or PDF file.",
+    steps: [
+      { title: "Find your Venmo username", body: "Open the Venmo app and tap the Me tab. Your username is shown under your name, after the @. Business profiles have their own username." },
+      { title: "Enter it above", body: "Type the username without the @, or paste your venmo.com/u/ profile link. The code updates as you type." },
+      { title: "Style and test", body: "Add colours and a \"Pay with Venmo\" frame, then scan the preview with your phone. It should open your own Venmo profile with your name and photo." },
+      { title: "Download and print", body: "Save SVG or PDF for signs and table cards, or PNG for screens and social posts." },
+    ],
+    useCases: [
+      { title: "Market stalls and pop-ups", body: "A code on the table lets customers pay without cash or a card reader." },
+      { title: "Tips", body: "Tip jars, buskers, hairdressers, delivery and event staff." },
+      { title: "Group costs", body: "Club fees, a shared dinner, a team gift or a carpool, collected with one code." },
+      { title: "Fundraisers and school events", body: "Bake sales, raffles and sports clubs, alongside a cash box." },
+    ],
+    tips: [
+      "Print your Venmo username and name in text next to the code, so payers can check they've reached the right profile before paying.",
+      "Check signs on public display regularly. A sticker over your code would send payments to someone else.",
+      "Print at least 3 cm (1.2 in) wide for a table and larger on a wall. Our free size calculator gives the exact size for any scanning distance.",
+      "If you change your Venmo username, the old code stops reaching you. Make and print a new one.",
+      "Selling goods or services? Venmo expects you to use a business profile for that, which has its own username and fees.",
+    ],
+    faq: [
+      { q: "What is a Venmo QR code?", a: "It's a QR code that opens a Venmo profile. Scan it with a phone camera or the Venmo app, and the profile opens so you can tap Pay and send money." },
+      { q: "How do I find my own Venmo QR code?", a: "In the Venmo app, go to the Me tab, tap the QR code button on your profile picture and choose Venmo me. You can share that image, or make a print-ready version here from your username." },
+      { q: "Can I set an amount in a Venmo QR code?", a: "Not reliably. Venmo's own QR code opens your profile and the payer types the amount, and Venmo doesn't document a link that pre-fills one. Print the price next to the code instead." },
+      { q: "Does EndureQR process the payment?", a: "No. The code only opens your Venmo profile. The payment happens in Venmo, and EndureQR never sees it or takes a cut." },
+      { q: "Does a Venmo QR code expire?", a: "No. It's a static code that holds your profile link, so it keeps working as long as your Venmo username stays the same." },
+      { q: "Can people outside the US pay with Venmo?", a: "No. Venmo works only in the US. For international payers, add a PayPal QR code next to it." },
+    ],
+    related: ["paypal", "upi", "url"],
+    inDepth: [
+      { type: "h2", id: "venmo-code-vs-this", text: "Venmo's own QR code or this one?" },
+      {
+        type: "p",
+        text: "Both open the same profile. Venmo's code, under **Me > QR code > Venmo me** in the app, is the quickest to show on your phone screen. Venmo's help centre says it can be scanned with the Venmo app or a phone camera ([Personal QR codes on Venmo](https://help.venmo.com/cs/articles/personal-qr-codes-on-venmo-faq-vhel316)). A code made here holds your **venmo.com/u/** profile link, and adds what a printed sign needs:",
+      },
+      {
+        type: "table",
+        head: ["", "Venmo app code", "Code made here"],
+        rows: [
+          ["Opens your Venmo profile", "Yes", "Yes"],
+          ["Scans with a phone camera", "Yes", "Yes"],
+          ["Files", "Image from the app", "PNG, SVG, JPEG or PDF"],
+          ["Your colours, logo and a frame", "No", "Yes"],
+          ["Printable sign with your name under the code", "No", "Yes, with our [QR code templates](/qr-code-templates)"],
+          ["Pre-filled amount", "No", "No"],
+        ],
+      },
+      { type: "h2", id: "venmo-business", text: "Personal or business profile?" },
+      {
+        type: "p",
+        text: "Friends paying you back, or tips, can go to a personal profile. If you sell goods or services, Venmo asks you to use a business profile, which you can add from your existing account. Business profiles have their own username, so make the code from that username. Venmo lists its fee for QR code and direct payments to business profiles as 1.9% + 10¢ ([Venmo business profiles](https://venmo.com/business/profiles)); fees can change, so check that page.",
+      },
+      {
+        type: "p",
+        text: "Whichever you use, print your name and username under the code and check public signs for stickers. More in [are QR codes safe?](/guides/are-qr-codes-safe)",
+      },
+    ],
   },
 
   // ── upi ──────────────────────────────────────────────────────────────

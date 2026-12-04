@@ -8,7 +8,7 @@ import { SITE_URL } from "@/lib/site";
 
 export type QrTypeSlug =
   | "url" | "text" | "wifi" | "vcard" | "email" | "sms" | "phone" | "whatsapp" | "location" | "event"
-  | "instagram" | "facebook" | "youtube" | "linkedin" | "x" | "tiktok" | "paypal" | "upi";
+  | "instagram" | "facebook" | "youtube" | "linkedin" | "x" | "tiktok" | "paypal" | "venmo" | "upi";
 
 export type FieldKind = "text" | "textarea" | "url" | "email" | "tel" | "number" | "select" | "datetime-local" | "toggle";
 
@@ -48,6 +48,10 @@ export type QrTypeDef = {
 const withScheme = (u: string) => (/^[a-z][a-z0-9+.-]*:/i.test(u.trim()) ? u.trim() : u.trim() ? `https://${u.trim()}` : "");
 const looksLikeUrl = (u: string) => /^(https?:\/\/)?[\w-]+(\.[\w-]+)+(\/\S*)?$/i.test(u.trim());
 const digits = (s: string) => s.replace(/[^\d+]/g, "");
+const VENMO_USER = /^[A-Za-z0-9_-]{5,}$/;
+/** Accepts "name", "@name" or a pasted venmo.com/u/name link and returns the bare username. */
+const venmoUser = (raw = "") =>
+  raw.trim().replace(/^(https?:\/\/)?(www\.|account\.)?venmo\.com\/(u\/)?/i, "").replace(/^@/, "").replace(/[/?#].*$/, "");
 /** A UPI ID (VPA): handle@psp, e.g. name@okaxis or 9876543210@ybl */
 const UPI_ID = /^[a-zA-Z0-9._-]{2,256}@[a-zA-Z][a-zA-Z0-9]{1,64}$/;
 const wifiEscape = (s: string) => s.replace(/([\\;,:"])/g, "\\$1");
@@ -381,6 +385,27 @@ export const QR_TYPES: QrTypeDef[] = [
     },
     describe: (v) => (v.user ? `PayPal · ${v.user}${v.amount ? ` · ${v.amount} ${v.currency}` : ""}` : "Add a username"),
     validate: (v) => req(v, "user", "Add your PayPal.Me username") ?? (v.amount && Number(v.amount) <= 0 ? "The amount must be more than 0." : null),
+  },
+  {
+    slug: "venmo",
+    name: "Venmo",
+    group: "More",
+    icon: ICON.pay,
+    fields: [
+      { name: "user", label: "Venmo username", kind: "text", required: true, placeholder: "your-username", hint: "In the Venmo app, tap the Me tab: your username is under your name, after the @." },
+    ],
+    // 32 characters: longer than Venmo's 30-character limit, so the preview can't point at a real account
+    defaults: { user: "replace-with-your-venmo-username" },
+    encode: (v) => {
+      const u = venmoUser(v.user);
+      return VENMO_USER.test(u) ? `https://venmo.com/u/${u}` : "";
+    },
+    describe: (v) => (v.user ? `Venmo · @${venmoUser(v.user)}` : "Add a username"),
+    validate: (v) =>
+      req(v, "user", "Add your Venmo username") ??
+      (!VENMO_USER.test(venmoUser(v.user))
+        ? "A Venmo username has at least 5 letters, numbers, hyphens or underscores. Leave out the @."
+        : null),
   },
   {
     slug: "upi",

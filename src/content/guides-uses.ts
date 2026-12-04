@@ -1541,7 +1541,7 @@ export const GUIDES_USES: Guide[] = [
         type: "table",
         head: ["Format", "Use it for", "Watch out for"],
         rows: [
-          ["SVG", "Print design (Canva, Illustrator, InDesign, Affinity), signs, packaging", "Some office apps import SVG poorly; use PDF there"],
+          ["SVG", "Print design ([Canva](/guides/qr-code-in-canva), Illustrator, InDesign, Affinity), signs, packaging", "Some office apps import SVG poorly; use PDF there"],
           ["PDF", "Sending to a print shop, Word and PowerPoint layouts", "Don't let the app rasterise it at low resolution"],
           ["EPS", "Older print workflows that ask for it", "Convert from SVG or PDF; most shops now accept PDF"],
           ["PNG", "Quick prints from a home printer", "Needs about 300 pixels per inch (118 per cm) of printed width"],
@@ -1907,5 +1907,167 @@ export const GUIDES_USES: Guide[] = [
       },
     ],
     relatedTools: ["wifi", "url", "vcard"],
+  },
+  {
+    slug: "qr-code-in-canva",
+    title: "How to make a QR code in Canva (static, dynamic & WiFi)",
+    h1: "How to make a QR code in Canva, and when to use a generator instead",
+    description:
+      "Make a QR code in Canva with its static or dynamic tool, step by step. Plus how to put WiFi or contact QR codes in a Canva design and print them so they scan.",
+    category: "Design",
+    published: "2026-12-04",
+    updated: "2026-12-04",
+    readMinutes: 6,
+    summary:
+      "Canva has two built-in QR code tools, one static and one dynamic, and both take a web link. Here's how to use each, what the free plan includes, how to bring in WiFi, contact or WhatsApp codes that Canva can't make, and how to size and export the design so the code scans.",
+    body: [
+      {
+        type: "p",
+        text: "To make a QR code in Canva, open your design, select **Apps** in the left panel and search for **QR code**. Choose **Static QR codes**, paste the web address into the URL field, optionally change the colours and margin, and select **Save**. The code drops into your design and you can resize it like any other element. You can also go to **Elements**, search \"QR code\" and pick **Create static** or **Create dynamic** from the banner. These steps follow Canva's own guide, [Create and manage QR codes in Canva](https://www.canva.com/help/create-qr-code/).",
+      },
+      { type: "h2", id: "static", text: "Make a static QR code in Canva" },
+      {
+        type: "ol",
+        items: [
+          "Open or create a design in the Canva editor.",
+          "Select **Apps** in the left panel and search for **QR code**. Both **Static QR codes** and **Dynamic QR codes** appear; choose the static one.",
+          "Paste the full web address into the **URL** field, including https://.",
+          "Optionally set the background colour, foreground colour and margin. Keep a dark code on a light background.",
+          "Select **Save**. Drag a corner handle to resize the code; don't stretch it from a side.",
+        ],
+      },
+      {
+        type: "p",
+        text: "A static code stores your link inside the pattern itself. It has no Canva logo, works the same on every Canva plan and keeps working as long as the link does. The catch is that you can't change the link afterwards: a new link means a new code and a reprint. More on that in [static vs dynamic QR codes](/guides/static-vs-dynamic-qr-codes).",
+      },
+      { type: "h2", id: "dynamic", text: "Make a dynamic QR code in Canva" },
+      {
+        type: "ol",
+        items: [
+          "In the editor, select **Apps**, search **QR code** and choose **Dynamic QR codes** (or use **Create dynamic** from Elements).",
+          "Pick a pattern, then paste the web address into the **URL** field.",
+          "Give the code a name so you can find it later, then select **Save**.",
+          "To change the link later, select the code, select **Edit**, update the URL and select **Save**. The printed code doesn't change.",
+        ],
+      },
+      {
+        type: "p",
+        text: "A dynamic code points to a short link on Canva's servers, which then forwards to your page. That's what makes the destination editable, but some features depend on your plan:",
+      },
+      {
+        type: "table",
+        head: ["Feature", "Static QR codes", "Dynamic QR codes"],
+        rows: [
+          ["Change the link after printing", "No", "Yes, on any plan"],
+          ["Canva logo on the code", "No", "Yes on Free and Pro; removable on Business, Enterprise and Nonprofit"],
+          ["Patterns and corner styles", "No", "Yes"],
+          ["Upload your own logo", "No", "Business, Enterprise and Nonprofit"],
+          ["Scan statistics (Insights)", "No", "Business, Enterprise and Nonprofit"],
+          ["Expiry date", "No", "Business, Enterprise and Nonprofit"],
+        ],
+      },
+      {
+        type: "tip",
+        text: "If a dynamic code has an expiry date and no \"URL after expiry\", Canva sends scanners to its own QR code error page once it expires. Deleting a dynamic code also stops it: Canva says it can restore codes created on or after 1 October 2026 if you contact support within 60 days.",
+      },
+      { type: "h2", id: "limits", text: "What Canva's QR code tools can't do" },
+      {
+        type: "ul",
+        items: [
+          "**Only web links.** Both tools take a URL. There's no option for a WiFi login, a contact card, an SMS, an email, a WhatsApp chat or a payment code.",
+          "**Logo and branding on the free plan.** Dynamic codes carry the Canva logo unless you're on Business or above, and you can't add your own logo below that plan either.",
+          "**No scan counts on Free or Pro.** Insights is limited to Business, Enterprise and Nonprofit.",
+          "**An account is required.** Canva's free plan is enough for static codes, but you have to sign up. In our test of [20 free QR code generators](/guides/free-qr-code-generators-tested), Canva was one of the sites that wouldn't hand over a code without an account.",
+        ],
+      },
+      { type: "h2", id: "upload", text: "Add a WiFi, contact or WhatsApp QR code to a Canva design" },
+      {
+        type: "p",
+        text: "For anything other than a link, make the code in a generator and upload it to Canva as an image. Canva treats it like any other graphic, so you can place it on a flyer, menu or business card.",
+      },
+      {
+        type: "ol",
+        items: [
+          "Make the code with a free generator, for example the [WiFi QR code generator](/qr-code-generator/wifi), [contact (vCard) QR code](/qr-code-generator/vcard) or [WhatsApp QR code](/qr-code-generator/whatsapp). EndureQR needs no sign-up and adds no watermark.",
+          "Download it as **SVG**. An SVG is a vector file, so it stays sharp at any size. If a tool only gives PNG, download the largest size it offers.",
+          "In Canva, select **Uploads**, then **Upload files**, and choose the file.",
+          "Drag it onto the page and resize it from a corner handle only. Don't crop it: the blank border around the code is part of it.",
+          "Scan it from the Canva preview with your phone before you share or print.",
+        ],
+      },
+      {
+        type: "p",
+        text: "The same route works when you want your own logo in the middle of a code without a Business plan: make a [QR code with your logo](/qr-code-with-logo), download the SVG and upload it.",
+      },
+      { type: "h2", id: "design", text: "Design tips so a Canva QR code scans" },
+      {
+        type: "table",
+        head: ["Do", "Why"],
+        rows: [
+          ["Print it at least 2 × 2 cm, and bigger for anything read from a distance", "Canva's own minimum is 2 cm. A good rule is width = scanning distance ÷ 10; see [QR code size for printing](/guides/qr-code-size-for-printing)"],
+          ["Leave a blank margin around the code", "Scanners need a quiet zone of about four modules (the small squares) on every side"],
+          ["Use a dark code on a light, plain background", "Light-on-dark, low contrast and transparency fail on many phones"],
+          ["Keep photos, text and shapes off the code", "Anything overlapping the pattern breaks it; put a solid white box behind it on busy designs"],
+          ["Keep the link short", "Fewer characters means bigger squares at the same size, which scan more easily"],
+          ["Resize from a corner only", "Stretching a code out of square distorts the pattern"],
+        ],
+      },
+      {
+        type: "p",
+        text: "For more on colours, frames and logos, see [QR code design best practices](/guides/qr-code-design-best-practices).",
+      },
+      { type: "h2", id: "export", text: "Download and print the design" },
+      {
+        type: "ul",
+        items: [
+          "**For a print shop**, use Canva's **PDF Print** download. It keeps text and vector graphics, including an uploaded SVG code, sharp at full size.",
+          "**For screens and social posts**, PNG is fine. Avoid heavily compressed JPGs for small codes.",
+          "**Test the file you actually send.** Open the downloaded PDF or PNG, scan the code on screen, then print one copy at true size and scan it from where people will stand. If it fails, our [QR code not scanning](/guides/qr-code-not-scanning) checklist covers the usual causes.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Printing on stickers, card or fabric? The [QR codes in print](/guides/qr-codes-in-print) guide covers paper, finishes and a checklist for the print shop. For ready-made layouts such as table tents and WiFi cards, try our free [QR code templates](/qr-code-templates).",
+      },
+      { type: "h2", id: "canva-or-generator", text: "Canva or a QR code generator?" },
+      {
+        type: "table",
+        head: ["You need", "Best option"],
+        rows: [
+          ["A fixed link on a poster or flyer you're designing in Canva", "Canva's static QR code"],
+          ["A link you might change later, and you're happy with the Canva logo", "Canva's dynamic QR code"],
+          ["WiFi, contact card, WhatsApp, email, SMS or payment", "A generator, then upload the SVG to Canva"],
+          ["Your own logo or brand colours without a Business plan", "A generator, then upload the SVG"],
+          ["An editable code with scan counts on a small budget", "A dynamic QR code from a generator; check what happens when the plan ends ([do QR codes expire?](/guides/do-qr-codes-expire))"],
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Can you make a QR code in Canva for free?",
+        a: "Yes. Static QR codes work the same on every Canva plan, including Free, and carry no Canva logo. Dynamic codes are also available on Free, but they show the Canva logo, and scan statistics and custom logos need a Business, Enterprise or Nonprofit plan.",
+      },
+      {
+        q: "Where is the QR code generator in Canva?",
+        a: "In the editor, select Apps in the left panel and search for QR code, then choose Static QR codes or Dynamic QR codes. You can also search \"QR code\" under Elements and pick Create static or Create dynamic.",
+      },
+      {
+        q: "Do Canva QR codes expire?",
+        a: "Static Canva QR codes don't expire: the link is stored in the code, so it works as long as the web page does. Dynamic codes run through Canva and stop if they're deleted or reach an expiry date you set.",
+      },
+      {
+        q: "Can I edit a QR code in Canva after printing?",
+        a: "Only a dynamic one. Select the code, select Edit, change the URL and save; the printed code then opens the new link. A static code's link is fixed, so a new link means a new code.",
+      },
+      {
+        q: "Can I make a WiFi QR code in Canva?",
+        a: "Not with Canva's built-in tools, which only take web links. Make the WiFi code in a free generator, download it as SVG, and upload it to Canva under Uploads.",
+      },
+      {
+        q: "What size should a QR code be in Canva?",
+        a: "At least 2 × 2 cm when printed, which is Canva's own minimum. For posters and signs read from further away, make the code about one tenth of the scanning distance.",
+      },
+    ],
+    relatedTools: ["url", "wifi", "vcard"],
   },
 ];

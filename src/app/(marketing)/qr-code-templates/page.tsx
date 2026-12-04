@@ -34,7 +34,7 @@ const BODY: GuideBlock[] = [
   },
   {
     type: "p",
-    text: "The codes are made in your browser and are static, so they never expire and have no scan limit. Nothing you type is sent to EndureQR, including your WiFi password. Need an SVG for Canva, Word or a designer? Press **Download SVG** and you get the whole sheet as a vector file that stays sharp at any size.",
+    text: "The codes are made in your browser and are static, so they never expire and have no scan limit. Nothing you type is sent to EndureQR, including your WiFi password. Need an SVG for [Canva](/guides/qr-code-in-canva), Word or a designer? Press **Download SVG** and you get the whole sheet as a vector file that stays sharp at any size.",
   },
   { type: "h2", id: "templates", text: "Which template to use" },
   {

@@ -676,7 +676,7 @@ export const QR_TYPE_PAGES: QrTypePage[] = [
       },
       {
         type: "p",
-        text: "To get a link, tap **Share** under the video, Short or playlist and choose **Copy link**, then paste it into the box above, which accepts full links as well as handles.",
+        text: "To get a link, tap **Share** under the video, Short or playlist and choose **Copy link**, then paste it into the box above, which accepts full links as well as handles. Planning a prank instead? The [Rick Roll QR code generator](/qr-code-generator/rick-roll) comes with the video link already filled in.",
       },
       { type: "h3", text: "A QR code that asks people to subscribe" },
       {
@@ -699,7 +699,7 @@ export const QR_TYPE_PAGES: QrTypePage[] = [
   // ── linkedin ─────────────────────────────────────────────────────────
   {
     slug: "linkedin",
-    title: "LinkedIn QR Code Generator: Free Profile QR Codes",
+    title: "LinkedIn QR Code Generator: Free Profile & Company QR Codes",
     description:
       "Create a LinkedIn QR code for your profile or company page, so people you meet can connect in one scan. Free, no sign-up, no watermark, never expires.",
     h1: "LinkedIn QR code generator",

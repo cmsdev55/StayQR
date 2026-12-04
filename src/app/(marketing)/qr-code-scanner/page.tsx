@@ -11,7 +11,7 @@ import type { GuideBlock } from "@/content/guides";
 
 const TITLE = "QR Code Scanner From Image: Free Online, No App";
 const DESCRIPTION =
-  "Scan a QR code from an image or screenshot, free and online. Drop or paste the picture to read links, WiFi and contacts. Nothing is uploaded, no app needed.";
+  "Scan a QR code from a picture, screenshot or photo in your browser. Upload or paste the image; nothing leaves your device. Works on iPhone, Android and PC.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -35,10 +35,31 @@ const BODY: GuideBlock[] = [
     type: "p",
     text: "Everything happens in your browser. The image is read on your device and never uploaded, so it's safe to scan screenshots that contain private details, such as a WiFi password.",
   },
-  { type: "h2", id: "scan-without-an-app", text: "Can you scan a QR code from a photo on your phone?" },
+  { type: "h2", id: "from-picture-iphone", text: "How to scan a QR code from a picture on iPhone" },
+  {
+    type: "ol",
+    items: [
+      "Open the photo or screenshot in the **Photos** app.",
+      "Touch and hold the QR code, or tap the **Live Text** button in the corner of the photo.",
+      "Tap the link or the action that appears, such as joining a WiFi network.",
+    ],
+  },
   {
     type: "p",
-    text: "Yes, and often without any app. On most iPhones, open the photo and touch and hold the code to see its link. On Android, open the image in Google Photos and tap **Lens**. For a code on paper or another screen, the phone's camera app is quickest. Our guide on [how to scan a QR code](/guides/how-to-scan-a-qr-code) covers iPhone, Android and laptops step by step.",
+    text: "If nothing appears, the photo may be too small or blurry: use the scanner on this page instead, which also works in Safari. More options, including the camera, Control Centre and screenshots, are in our guide on how to [scan a QR code on iPhone](/guides/scan-qr-code-iphone).",
+  },
+  { type: "h2", id: "from-picture-android", text: "How to scan a QR code from a picture on Android" },
+  {
+    type: "ol",
+    items: [
+      "Open the image in **Google Photos** (or your phone's Gallery app).",
+      "Tap **Lens** at the bottom of the screen. On some phones it's under the share or more menu.",
+      "Tap the link that Lens finds in the code.",
+    ],
+  },
+  {
+    type: "p",
+    text: "Samsung, Pixel, Xiaomi and other phones each have their own shortcuts, such as Circle to Search for a code on screen. Our guide on how to [scan a QR code on Android](/guides/scan-qr-code-android) covers them all. For a code on paper or another screen, the camera app is quickest; see [how to scan a QR code](/guides/how-to-scan-a-qr-code) for laptops too.",
   },
   { type: "h2", id: "will-it-keep-working", text: "Will this QR code keep working?" },
   {
@@ -79,6 +100,10 @@ const FAQ = [
   {
     q: "Can I scan a QR code without an app?",
     a: "Yes. This page works in any browser, and most phone cameras read QR codes directly. On iPhone you can also touch and hold a code in a photo; on Android, use Lens in Google Photos.",
+  },
+  {
+    q: "How do I scan a QR code from a picture in my gallery?",
+    a: "Drop the picture into the scanner on this page, or open it in your phone's photo app: on iPhone, touch and hold the code in Photos; on Android, open it in Google Photos and tap Lens. Both show the link before opening it.",
   },
   {
     q: "Is this QR code scanner free and private?",

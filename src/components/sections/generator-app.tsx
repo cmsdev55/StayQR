@@ -33,11 +33,24 @@ const LOGO_MAX_BYTES = 1_000_000;
  * The free generator: 17 static content types, styles, colours, logo, frames, and PNG/SVG/JPEG/PDF
  * export at up to 4096px. Everything runs in the browser; nothing is uploaded.
  */
-export function GeneratorApp({ placeholder, initialType = "url", collapseTypes = false }: { placeholder: string[]; initialType?: QrTypeSlug; collapseTypes?: boolean }) {
+export function GeneratorApp({
+  placeholder,
+  initialType = "url",
+  collapseTypes = false,
+  initialValues,
+}: {
+  placeholder: string[];
+  initialType?: QrTypeSlug;
+  collapseTypes?: boolean;
+  /** Pre-filled field values for the initial type (e.g. the Rick Roll page opens the YouTube type with the video link). */
+  initialValues?: Values;
+}) {
   const [type, setType] = useState<QrTypeSlug>(initialType);
   // type pages (WiFi, vCard…) open with the picker folded, so the first field sits near the top on phones
   const [showTypes, setShowTypes] = useState(!collapseTypes);
-  const [values, setValues] = useState<Record<string, Values>>(() => Object.fromEntries(QR_TYPES.map((t) => [t.slug, { ...t.defaults }])));
+  const [values, setValues] = useState<Record<string, Values>>(() =>
+    Object.fromEntries(QR_TYPES.map((t) => [t.slug, { ...t.defaults, ...(t.slug === initialType ? initialValues : undefined) }])),
+  );
   const [design, setDesign] = useState<QrDesign>({ ...DEFAULT_DESIGN, frame: "none", frameLabel: "Scan me", quietZone: 4 });
   const [format, setFormat] = useState<ExportFormat>("png");
   const [size, setSize] = useState(1024);

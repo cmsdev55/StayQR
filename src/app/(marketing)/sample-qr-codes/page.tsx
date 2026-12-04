@@ -6,13 +6,14 @@ import { APP_ID, JsonLd, breadcrumbLd, pageGraph, webPageLd } from "@/components
 import { QrSvg } from "@/components/qr/qr-svg";
 import { CtaBand } from "@/components/sections/cta-band";
 import { Faq } from "@/components/sections/faq";
+import { RandomQr } from "@/components/sections/random-qr";
 import { SectionHeading } from "@/components/ui/section-heading";
 import type { GuideBlock } from "@/content/guides";
 import { qrMatrix } from "@/lib/qr";
 
-const TITLE = "Sample QR Codes: Free Test Codes for Every Type";
+const TITLE = "Sample & Random QR Codes: Free Test Codes for Every Type";
 const DESCRIPTION =
-  "Free sample QR codes to test a scanner, app or printer: website link, WiFi, contact card, email, phone, SMS, location, event and text. Safe example data only.";
+  "Free sample QR codes to test a scanner, app or print job, plus a random QR code button. Link, WiFi, vCard and more. No sign-up, nothing to install.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -87,6 +88,20 @@ const BODY: GuideBlock[] = [
       "**Testing design choices.** Compare a plain code with your own design, made in the [free QR code generator](/qr-code-generator), to check colours and a logo don't stop it scanning.",
     ],
   },
+  { type: "h2", id: "random-uses", text: "What a random QR code is for" },
+  {
+    type: "ul",
+    items: [
+      "**Design mock-ups and templates.** Drop a random code into a flyer, menu or packaging design as a placeholder, so nobody prints it pointing at a real page by mistake.",
+      "**Testing a scanner with new data each time**, to check it isn't showing a cached result from the last scan.",
+      "**Load and print tests.** The long-link option makes a dense code, to see how small you can print before phones struggle.",
+      "**Fun and games**, such as scavenger hunts or classroom activities, where each team gets a different code. For a prank, there's a ready-made [Rick Roll QR code](/qr-code-generator/rick-roll).",
+    ],
+  },
+  {
+    type: "p",
+    text: "Scanning random QR codes you find in public is a different matter: a code on a lamppost or a parking meter can lead anywhere. Our guide to [whether QR codes are safe](/guides/are-qr-codes-safe) explains how to check one first, and the [QR code scanner](/qr-code-scanner) shows what a code contains without opening it. To test a phone's built-in camera, see how to [scan a QR code on Android](/guides/scan-qr-code-android) or [on iPhone](/guides/scan-qr-code-iphone).",
+  },
   { type: "h2", id: "density", text: "Why some QR codes are harder to scan" },
   {
     type: "p",
@@ -95,6 +110,7 @@ const BODY: GuideBlock[] = [
 ];
 
 const FAQ = [
+  { q: "How do I make a random QR code?", a: "Press Generate random QR code at the top of this page. Each click makes a new code holding a test link, text, a number or a long link, and you can download it as PNG or SVG. Links only point to example.com, so they're safe to print in mock-ups." },
   { q: "Are these sample QR codes safe to scan?", a: "Yes. They use placeholder data only: example.com, fictional 555 phone numbers and a WiFi network that doesn't exist. They're static codes, so scanning them doesn't contact EndureQR or track you." },
   { q: "Can I use these QR codes in my own tests or materials?", a: "Yes, use them freely for testing, teaching or demos. To make codes with your own content, use the free QR code generator; there's no sign-up." },
   { q: "Why doesn't the WiFi sample connect?", a: "On purpose: the network in the sample doesn't exist. Your phone should still offer to join \"Example Guest WiFi\", which shows the scanner read the code correctly." },
@@ -120,10 +136,15 @@ export default function SampleQrCodesPage() {
             immediate
             className="mt-6"
             eyebrow="Test codes"
-            title="Sample QR codes *for every type*"
-            intro="Free example QR codes to test a scanner, an app or a printer. Each one shows what it should do when scanned, and what it contains. Safe placeholder data only, and every code is static, so nothing tracks your scans."
+            title="Sample and random QR codes *for testing*"
+            intro="Free example QR codes to test a scanner, an app or a printer, and a random QR code generator that makes a new test code every click. Each code shows what it contains. Safe placeholder data only, and every code is static, so nothing tracks your scans."
           />
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          <h2 id="random" className="mt-12 font-display text-display-md font-semibold text-fg">Random QR code generator</h2>
+          <p className="mt-3 max-w-[60ch] text-body text-fg-muted">Press the button for a new random QR code: a test link, a line of text, a number or a long, dense link. Links only ever point to example.com, a domain reserved for examples, so a random code never sends anyone to a real site.</p>
+          <div className="mt-8"><RandomQr /></div>
+          <h2 className="mt-16 font-display text-display-md font-semibold text-fg">Sample QR codes for every type</h2>
+          <p className="mt-3 max-w-[60ch] text-body text-fg-muted">One fixed example per type, so you can check your scanner shows the right action: a link to open, a network to join, a contact to save.</p>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
             {SAMPLES.map((s) => <CodeCard key={s.name} {...s} />)}
           </ul>
           <h2 className="mt-16 font-display text-display-md font-semibold text-fg">Simple vs dense</h2>

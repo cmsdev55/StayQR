@@ -4,7 +4,7 @@ export const GUIDES_USES: Guide[] = [
   // ── 1. Business card ────────────────────────────────────────────────
   {
     slug: "qr-code-business-card",
-    title: "QR code on a business card: vCard, size and tips",
+    title: "QR Code Business Card: How to Add One (Free vCard QR)",
     h1: "How to put a QR code on your business card",
     description:
       "Put a QR code on your business card with a vCard that saves your details or a link to a profile. Which fields to add, vCard 3.0, size and how to test it.",
@@ -17,7 +17,7 @@ export const GUIDES_USES: Guide[] = [
     body: [
       {
         type: "p",
-        text: "To put a QR code on a business card, choose a vCard code, which saves your name, number and email straight to the phone's contacts with no internet, or a link code that opens a profile page you can update later. Print it about 2.5 cm (1 in) wide on the back of an 85 x 55 mm or 3.5 x 2 in card, and test a printed proof on iPhone and Android.",
+        text: "To put a QR code on a business card, choose a vCard code, which saves your name, number and email straight to the phone's contacts with no internet (the free [vCard QR code generator](/qr-code-generator/vcard) makes one), or a link code that opens a profile page you can update later, such as a [LinkedIn QR code](/qr-code-generator/linkedin). Print it about 2.5 cm (1 in) wide on the back of an 85 x 55 mm or 3.5 x 2 in card, and test a printed proof on iPhone and Android.",
       },
       { type: "h2", id: "vcard-or-link", text: "vCard or a link to a profile page?" },
       {
@@ -363,10 +363,10 @@ export const GUIDES_USES: Guide[] = [
   // ── 3. Google reviews ───────────────────────────────────────────────
   {
     slug: "qr-code-for-google-reviews",
-    title: "Google review link and QR code: how to make one",
+    title: "Google Review QR Code: Get Your Link & Make a Free QR",
     h1: "How to get your Google review link and make a QR code",
     description:
-      "Find your Google review link in your Business Profile, then turn it into a QR code for reviews. Where to place it, how to test it, and Google's review rules.",
+      "Find your Google review link in your Business Profile and turn it into a free QR code. Where to place it, how to test it, and Google's review rules.",
     category: "Use cases",
     published: "2026-10-26",
     updated: "2026-11-23",

@@ -147,7 +147,7 @@ export const GUIDES_BASICS: Guide[] = [
       },
       {
         type: "p",
-        text: "From factories, QR codes spread to tickets, packaging, advertising and payments. They became an everyday tool once phone cameras could read them directly, without a separate scanning app.",
+        text: "From factories, QR codes spread to tickets, packaging, advertising and payments. They became an everyday tool once phone cameras could read them directly, without a separate scanning app: see how to [scan a QR code on Android](/guides/scan-qr-code-android) or [on iPhone](/guides/scan-qr-code-iphone), or try one of our [sample and random QR codes](/sample-qr-codes).",
       },
       { type: "h2", id: "static-and-dynamic-qr-codes", text: "Static and dynamic QR codes" },
       {
@@ -604,7 +604,7 @@ export const GUIDES_BASICS: Guide[] = [
           "**Move back.** The whole code and its white border must fit in the frame. Many people hold the phone too close.",
           "**Hold still for a second or two.** The camera needs time to focus.",
           "**Improve the light.** Step out of your own shadow, or turn on the torch.",
-          "**Check the scanning setting.** On some phones QR scanning can be switched off in the camera settings. Try the [iPhone Code Scanner](https://support.apple.com/en-gb/guide/iphone/iphe8bda8762/ios) or Google Lens instead. Our guide on [how to scan a QR code](/guides/how-to-scan-a-qr-code) lists every method.",
+          "**Check the scanning setting.** On some phones QR scanning can be switched off in the camera settings. Try the [iPhone Code Scanner](https://support.apple.com/en-gb/guide/iphone/iphe8bda8762/ios) or Google Lens instead. Our guide on [how to scan a QR code](/guides/how-to-scan-a-qr-code) lists every method, with step-by-step guides to [scan a QR code on Android](/guides/scan-qr-code-android) and [on iPhone](/guides/scan-qr-code-iphone). To check the phone itself, scan one of our [sample QR codes](/sample-qr-codes) first.",
           "**Try a second phone.** If one phone reads the code and another does not, the code is marginal and worth fixing, because many of your visitors will have the phone that struggles.",
         ],
       },

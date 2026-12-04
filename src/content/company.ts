@@ -59,7 +59,7 @@ export const PROFILES: { name: string; url: string }[] = [
 
 /** Sub-processors named in the Privacy Policy. */
 export const PROVIDERS = [
-  { name: "Vercel", role: "website hosting and delivery" },
+  { name: "Vercel", role: "website hosting and delivery, and cookieless visit statistics (Vercel Web Analytics)" },
   { name: "Railway", role: "database hosting" },
   { name: "Resend", role: "account emails (confirmation and password reset)" },
   { name: "Polar", role: "checkout, payments, tax and invoices (merchant of record)" },

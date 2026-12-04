@@ -122,7 +122,7 @@ export const PRIVACY: LegalDoc = {
   title: "Privacy Policy",
   description: "Our free generator runs in your browser, so what you type never reaches us. See what scan data dynamic codes record, how long we keep it and your rights.",
   effective: LEGAL_EFFECTIVE,
-  updated: LEGAL_EFFECTIVE,
+  updated: "4 December 2026",
   summary: [
     "The free generator runs in your browser. What you type and the logos you upload never reach our servers.",
     "For scans of dynamic codes we record anonymous facts: time, approximate city, device type. We don't build profiles of the people who scan.",
@@ -170,7 +170,8 @@ export const PRIVACY: LegalDoc = {
         "**Advertising:** the free generator and guide pages show ads served by Google AdSense. Google and its partners use cookies and similar technologies to serve ads, limit how often you see them and measure their performance. Ads may be personalised based on your visits to this and other sites, but only where you have given consent; otherwise Google shows non-personalised ads.",
         "If you are in the European Economic Area, the UK or Switzerland, you will see a consent message before any advertising cookies are used, and you can change your choice at any time through the privacy settings link at the bottom of those pages.",
         "You can learn how Google uses data from sites that show its ads at [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites), and turn off personalised ads at [adssettings.google.com](https://adssettings.google.com).",
-        "We don't use third-party analytics or tracking cookies of our own.",
+        "**Visit statistics:** we count visits with Vercel Web Analytics, which doesn't use cookies and doesn't identify you. It records the page, the site that sent you, your country and your device and browser type. Visitors are told apart by a temporary value that is discarded after 24 hours, so you can't be followed across days or other sites.",
+        "We don't use any other analytics or tracking cookies of our own.",
       ],
     },
     {

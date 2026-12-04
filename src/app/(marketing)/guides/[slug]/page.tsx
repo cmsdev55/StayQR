@@ -95,6 +95,8 @@ export default async function GuidePage({ params }: Props) {
             temporalCoverage: g.published,
             creator: { "@type": "Organization", "@id": ORG_ID, name: "EndureQR", url: SITE },
             isBasedOn: `${SITE}/guides/${g.slug}#article`,
+            ...(g.dataset.doi && { identifier: g.dataset.doi }),
+            ...(g.dataset.sameAs && { sameAs: g.dataset.sameAs }),
             distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${SITE}${g.dataset.csv}` }],
           }}
         />

@@ -34,7 +34,7 @@ export type Guide = {
   /** 2–3 slugs of free tools from the list above, e.g. ["wifi"] */
   relatedTools: string[];
   /** Original research only: the published data file, rendered as schema.org Dataset next to the Article. */
-  dataset?: { name: string; description: string; csv: string; keywords: string[]; license: string };
+  dataset?: { name: string; description: string; csv: string; keywords: string[]; license: string; /** DOI URL, e.g. https://doi.org/10.5281/zenodo.123 */ doi?: string; /** the same dataset on other sites (Zenodo, Kaggle) */ sameAs?: string[] };
 };
 
 const GUIDES_CORE: Guide[] = [

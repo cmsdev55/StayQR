@@ -15,7 +15,7 @@ export const GUIDES_RESEARCH: Guide[] = [
       "We made a QR code on 20 popular free generators with no account and decoded each one. Only 6 gave a direct code; 2 others stop after 7 days or 100 scans.",
     category: "Research",
     published: "2026-11-21",
-    updated: "2026-11-23",
+    updated: "2026-12-04",
     readMinutes: 9,
     summary:
       "“Free QR code” can mean a code that works forever, a code that stops after a week, or a sign-up form. We tested 20 popular generators to see which is which, and read what each company says happens when a trial or plan ends.",
@@ -167,7 +167,7 @@ export const GUIDES_RESEARCH: Guide[] = [
       },
       {
         type: "tip",
-        text: "You're welcome to quote these results or reuse the data under CC BY 4.0: [download the full results as a CSV file](/research/free-qr-code-generators-2026-11-21.csv). Please link to this page as the source.",
+        text: "You're welcome to quote these results or reuse the data under CC BY 4.0: [download the full results as a CSV file](/research/free-qr-code-generators-2026-11-21.csv). The dataset is also archived on [Zenodo](https://doi.org/10.5281/zenodo.24825347) (DOI 10.5281/zenodo.24825347) and on [Kaggle](https://www.kaggle.com/datasets/cmsdev/free-qr-code-generators-tested-nov-2026). Please link to this page as the source.",
       },
     ],
     faq: [
@@ -196,6 +196,8 @@ export const GUIDES_RESEARCH: Guide[] = [
       csv: "/research/free-qr-code-generators-2026-11-21.csv",
       keywords: ["QR code", "QR code generator", "dynamic QR code", "static QR code", "QR code expiry", "free trial"],
       license: "https://creativecommons.org/licenses/by/4.0/",
+      doi: "https://doi.org/10.5281/zenodo.24825347",
+      sameAs: ["https://zenodo.org/records/24825347", "https://www.kaggle.com/datasets/cmsdev/free-qr-code-generators-tested-nov-2026"],
     },
   },
 ];

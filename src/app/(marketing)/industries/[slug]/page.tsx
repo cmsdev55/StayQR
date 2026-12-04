@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { APP_ID, JsonLd, breadcrumbLd, pageGraph, webPageLd } from "@/components/content/json-ld";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Block } from "@/components/content/blocks";
 import { IndustryIcon } from "@/components/industry-icon";
 import { Pausable } from "@/components/motion/pausable";
 import { CtaBand } from "@/components/sections/cta-band";
@@ -165,6 +166,14 @@ export default async function IndustryPage({ params }: Props) {
           )}
         </div>
       </section>
+
+      {ind.inDepth && (
+        <section aria-label="In depth" className="border-t border-line py-20 lg:py-28">
+          <div className="mx-auto flex max-w-[68ch] flex-col gap-5 px-4 sm:px-6">
+            {ind.inDepth.map((b, i) => <Block key={i} b={b} />)}
+          </div>
+        </section>
+      )}
 
       <Faq items={ind.faq} title={`${ind.name}: common *questions.*`} />
 

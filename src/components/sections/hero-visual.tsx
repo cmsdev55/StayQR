@@ -93,7 +93,8 @@ export function HeroVisual() {
               height={660}
               loading={t === "dark" ? "eager" : "lazy"}
               fetchPriority={t === "dark" ? "high" : "low"}
-              decoding="async"
+              // the dark image is the LCP element (PageSpeed, 4 Dec: ~1.9 s render delay): decode it with the paint, not after
+              decoding={t === "dark" ? "sync" : "async"}
               className="hero-fallback"
               style={fallbackVars}
             />

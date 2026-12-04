@@ -91,7 +91,7 @@ export function SiteFooter() {
                 rel="noopener noreferrer"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="https://statics.startupbase.io/site/badges/launched-on-sb-neutral.svg" alt="Launched on StartupBase" height={48} style={{ height: 48, width: "auto" }} />
+                <img src="https://statics.startupbase.io/site/badges/launched-on-sb-neutral.svg" alt="Launched on StartupBase" width={180} height={48} style={{ height: 48, width: "auto" }} />
               </a>
               <a href="https://www.scrolllaunch.com/products/endureqr?ref=badge" target="_blank" rel="noopener">
                 {/* eslint-disable-next-line @next/next/no-img-element */}

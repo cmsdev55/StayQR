@@ -1,3 +1,5 @@
+import type { GuideBlock } from "./guides";
+
 export type Industry = {
   slug: string;
   name: string;
@@ -20,15 +22,20 @@ export type Industry = {
   /** A worked example: one realistic scenario told as 3–5 short steps (no real business names, no statistics). */
   example: { title: string; steps: string[] };
   faq: { q: string; a: string }[];
+  /** Optional long-form section (practical detail) for the industries people actually search for. */
+  inDepth?: GuideBlock[];
+  /** Sitemap lastmod when this page's copy changed after the shared marketing date. */
+  updated?: string;
 };
 
 export const INDUSTRIES: Industry[] = [
   {
     slug: "restaurants",
+    updated: "2026-12-04",
     answer: "Restaurants use QR codes to open the menu, ordering page, WiFi and review page from table tents, receipts and windows. A dynamic code lets you print the table card once and change the menu it opens, for brunch, a new season or new prices, without reprinting. A free static WiFi code lets guests join without asking for the password. Keep printed menus for guests who prefer them.",
-    keyword: "Menu QR codes",
-    seoTitle: "QR Code for Restaurant Menus: Update Without Reprinting",
-    metaDescription: "Print one QR code on your table tents, point it at tonight's menu and swap to brunch on Sunday. See which tables scan most. First dynamic code free.",
+    keyword: "Restaurant QR codes",
+    seoTitle: "Restaurant QR Codes: Menus, WiFi, Reviews & Ordering",
+    metaDescription: "QR codes for restaurants: a menu code you can update without reprinting, free WiFi and Google review codes, and scans by table. First dynamic code free.",
     name: "Restaurants",
     line: "Menus that change nightly",
     headline: "Print the table tent once. Change the menu every night.",
@@ -57,9 +64,72 @@ export const INDUSTRIES: Industry[] = [
       { q: "Can EndureQR take orders or payments at the table?", a: "No. EndureQR sends guests to the page you choose, such as your existing ordering or payment page. It is not an ordering system itself." },
       { q: "Can guests join our Wi-Fi with a code?", a: "Yes. The free Wi-Fi code connects a phone to your network without typing the password, with no sign-up or watermark. The password is stored in the code itself, so make a new code if you change it." },
     ],
+    inDepth: [
+      { type: "h2", id: "which-codes", text: "Which QR codes does a restaurant need?" },
+      {
+        type: "p",
+        text: "Most restaurants end up with four or five codes, each doing one job. Keeping them separate, with a short label under each, works better than one code that opens a page of buttons.",
+      },
+      {
+        type: "table",
+        head: ["Code", "Opens", "Static or dynamic", "Where it goes"],
+        rows: [
+          ["Menu", "Your menu page or PDF", "Dynamic if the menu file or link changes; static if you edit one menu page on your own site", "Table tents, the window, takeaway bags"],
+          ["WiFi", "Joins your guest network", "Static (free). Reprint it if you change the password", "Table cards, the counter"],
+          ["Google reviews", "Your Google review form", "Static is fine; the review link doesn't change", "Receipts, the bill folder, the door"],
+          ["Ordering or payment", "Your existing ordering or payment page", "Dynamic, so you can switch providers without reprinting", "Tables, flyers, delivery bags"],
+          ["Instagram or TikTok", "Your profile", "Static", "Menus, cups, the counter"],
+        ],
+      },
+      {
+        type: "p",
+        text: "Each one can be made free in the [QR code generator](/qr-code-generator): the [WiFi QR code](/qr-code-generator/wifi), a [Google review QR code](/guides/qr-code-for-google-reviews) and the [Instagram QR code](/qr-code-generator/instagram). For feedback after a meal, a [Google Form QR code](/guides/google-form-qr-code) is a quick, free option.",
+      },
+      { type: "h2", id: "static-or-dynamic-menu", text: "Menu QR code: static or dynamic?" },
+      {
+        type: "p",
+        text: "A **static** code stores the menu link itself and is free forever. It's enough if your menu lives on one page of your own website that you edit, such as yoursite.com/menu, because the link never changes. A **dynamic** code stores a short link that you can point somewhere new. Choose it when the menu is a PDF you replace, when you switch between lunch, dinner and brunch menus, or when you want to see scans by table.",
+      },
+      {
+        type: "table",
+        head: ["", "Static menu code", "Dynamic menu code"],
+        rows: [
+          ["Price", "Free, no account", "First one free with an account; unlimited on Pro"],
+          ["Change the menu link after printing", "No", "Yes, from your phone"],
+          ["Scans by day and hour (and by table, with one code per table)", "No", "Yes"],
+          ["Pause for a holiday closure", "No", "Yes, with your reopening date"],
+          ["Keeps working if you stop paying", "Yes", "Yes: EndureQR codes keep redirecting to the last link you set"],
+        ],
+      },
+      { type: "h2", id: "placement-size", text: "Where to place restaurant QR codes, and how big" },
+      {
+        type: "ul",
+        items: [
+          "**Table tents and stickers:** at least 3 cm (1.2 in) wide, because guests scan from their seat. Our step-by-step guide on [how to make a QR code for a restaurant menu](/guides/qr-code-for-restaurant-menu) recommends 5 cm or more for table tents.",
+          "**Front window:** about 15–20 cm wide so people can scan from the pavement, at eye level, away from glare.",
+          "**Receipts:** 2.5 cm is enough at arm's length. Thermal printers blur fine detail, so use a short link, which makes a simpler code.",
+          "**Always add a label** such as \"Scan for the menu\" or \"Scan to join WiFi\". People scan more when they know what they'll get.",
+        ],
+      },
+      {
+        type: "p",
+        text: "The [QR code size calculator](/qr-code-size-calculator) works out the minimum size for any distance, and the [printable QR code templates](/qr-code-templates) include ready-made table cards.",
+      },
+      { type: "h2", id: "phone-friendly-menu", text: "Make the menu easy to read on a phone" },
+      {
+        type: "ul",
+        items: [
+          "**A web page beats a big PDF.** It loads faster on weak signal and the text reflows to the screen. If you use a PDF, keep it small and in portrait; see [how to make a QR code for a PDF](/guides/qr-code-for-pdf).",
+          "**Put prices and allergens on the menu page itself**, not in a separate download.",
+          "**Keep printed menus available.** Some guests can't or don't want to use a phone.",
+          "**Test on cellular data from a table**, not on the office WiFi, before you print.",
+        ],
+      },
+    ],
   },
   {
     slug: "real-estate",
+    updated: "2026-12-04",
     answer: "Estate agents use QR codes on sign riders, flyers and brochures to open a listing's photos, price and viewing times. With a dynamic code, the same printed sign rider can point at each new listing, or at your available-properties page once a home goes under offer, and scan counts show which signs draw interest. A free vCard code lets buyers save your contact details.",
     keyword: "Real estate QR codes",
     seoTitle: "Real Estate QR Codes for Yard Signs and Listings",
@@ -90,6 +160,46 @@ export const INDUSTRIES: Industry[] = [
       { q: "Does it work on printed brochures?", a: "Yes. Download print-ready SVG and the code stays sharp at any size." },
       { q: "Can buyers save my contact details from a code?", a: "Yes. The free contact card (vCard) code saves your name, number and email to a buyer's phone, and it never expires. Your details are stored in the code, so if they change, either make a new code or use a dynamic code that points at your profile page." },
       { q: "How big should the code be on a sign?", a: "Bigger than on a brochure, because people scan signs from the pavement. Test a printed proof from where a buyer would stand, and leave a clear margin around the code." },
+    ],
+    inDepth: [
+      { type: "h2", id: "what-to-link", text: "What should a real estate QR code open?" },
+      {
+        type: "table",
+        head: ["Printed on", "Best destination", "Why"],
+        rows: [
+          ["For-sale sign or sign rider", "The listing page with photos, price and viewing times", "Buyers walking past want the details now, without calling"],
+          ["Window card at the agency", "The listing, or a search page for that area", "Works after hours"],
+          ["Flyer or brochure", "A video or 3D tour, or the floor plan PDF", "More than fits on paper"],
+          ["Open house sign-in", "A short sign-in form", "Collects visitors' details without a clipboard"],
+          ["Business card", "Your contact card (vCard) or agent profile", "Saves your number in one scan"],
+          ["After the sale", "Your available-properties page", "The sign keeps working for you"],
+        ],
+      },
+      {
+        type: "p",
+        text: "Use a dynamic code on anything that outlives one listing, such as sign riders and agency window cards, so you can point it at the next property. A free static code is fine for a one-off brochure. For the open house form, a [Google Form QR code](/guides/google-form-qr-code) is the quickest free option, and the [vCard QR code generator](/qr-code-generator/vcard) makes a contact code for your [business card](/guides/qr-code-business-card).",
+      },
+      { type: "h2", id: "sign-size", text: "How big should the QR code be on a for-sale sign?" },
+      {
+        type: "p",
+        text: "Size it for the distance people scan from. A good rule is about one tenth of the scanning distance: a sign read from the pavement 3 metres away needs a code around 30 cm (12 in) wide, and a sign rider scanned from 1.5 metres needs about 15 cm (6 in). Keep the link short so the code has fewer, bigger squares, leave a white margin around it, and test a printed proof from where a buyer would actually stand. The [QR code size calculator](/qr-code-size-calculator) works it out for any distance.",
+      },
+      { type: "h2", id: "tracking", text: "Find out which signs bring buyers" },
+      {
+        type: "p",
+        text: "Give each sign, flyer batch and portal ad its own dynamic code and you can compare scans by day, time and approximate city. That shows which streets and which kinds of print actually drive interest, without asking buyers how they found you. Our guide to [tracking QR code scans](/guides/track-qr-code-scans) explains what scan data can and can't tell you.",
+      },
+      { type: "h2", id: "tips", text: "Tips for real estate QR codes" },
+      {
+        type: "ul",
+        items: [
+          "**Add a call to action** such as \"Scan for photos and price\". A bare code gets far fewer scans.",
+          "**Check the listing page works on a phone** and loads quickly on mobile data.",
+          "**Keep the brokerage and agent details on the sign itself.** Local advertising rules often require them, whatever the code opens.",
+          "**Choose weatherproof materials** for outdoor signs; faded or glossy codes scan badly in sunlight.",
+          "**Don't rely on the code alone.** Print a phone number or a short web address next to it.",
+        ],
+      },
     ],
   },
   {
@@ -199,8 +309,9 @@ export const INDUSTRIES: Industry[] = [
   },
   {
     slug: "hotels",
+    updated: "2026-12-04",
     answer: "Hotels use QR codes on room cards, lift posters and reception signs to open guest information, WiFi, spa or restaurant bookings and checkout pages. With dynamic codes, one card per room stays in place all year while the page it opens changes, and room codes can be created in bulk from a CSV. A free WiFi code connects guests without typing, but needs reprinting when the password changes.",
-    keyword: "Hotel room QR codes",
+    keyword: "Hotel QR codes",
     seoTitle: "Hotel QR Codes for Room Cards, WiFi and Check-Out",
     metaDescription: "One QR code per room card for WiFi, breakfast hours, spa bookings and check-out. Change what it opens from your phone, with no reprinting. Start free.",
     name: "Hotels",
@@ -230,6 +341,50 @@ export const INDUSTRIES: Industry[] = [
       { q: "Can guests join the Wi-Fi by scanning?", a: "Yes. The free Wi-Fi code connects a phone to your network without typing the password. The password is stored in the code itself, so you need a new code when the password changes." },
       { q: "What if part of the hotel is closed?", a: "Pause the codes for that area. Guests who scan see a friendly page with your message and an optional date when the code is back on." },
       { q: "Can a code open our app on both iPhone and Android?", a: "Yes. Smart redirects send iPhone users to one link and Android users to another, such as the right app store for each." },
+    ],
+    inDepth: [
+      { type: "h2", id: "where-hotels-use-qr", text: "Where hotels use QR codes" },
+      {
+        type: "table",
+        head: ["Place", "What the code opens", "Static or dynamic"],
+        rows: [
+          ["In-room card or desk tent", "Guest information: WiFi, breakfast hours, checkout time, house rules", "Dynamic, so the page can change without new cards"],
+          ["Bedside or bathroom", "Room service menu, housekeeping request form", "Dynamic"],
+          ["WiFi card", "Joins the guest network directly", "Static (free); reprint when the password changes"],
+          ["Lift and lobby posters", "Spa, restaurant or bar booking, today's events", "Dynamic, to promote something different each season"],
+          ["Reception and checkout", "Your Google or Tripadvisor review page, invoice request", "Static or dynamic"],
+          ["Key card sleeve", "Map, directions, local guide, parking information", "Dynamic"],
+        ],
+      },
+      { type: "h2", id: "guest-information-page", text: "Replace the room binder with one guest page" },
+      {
+        type: "p",
+        text: "The most useful hotel QR code opens a single guest page with everything a guest asks at reception: the WiFi name, breakfast times, checkout time, how to call reception, spa hours and nearby places to eat. Write it as a normal page on your website, or a shared document, and point every room's code at it. When breakfast hours change, you edit the page once instead of reprinting a card for every room.",
+      },
+      {
+        type: "ul",
+        items: [
+          "**Lead with the questions guests ask most:** WiFi, breakfast, checkout and parking.",
+          "**Offer the main languages your guests speak** on the same page, with links at the top, so one code serves everyone.",
+          "**Keep it light.** Guests often scan on roaming data, so avoid large PDFs and auto-playing video.",
+          "**Keep a printed summary in the room** for guests who don't use a phone.",
+        ],
+      },
+      { type: "h2", id: "hotel-wifi-qr", text: "Hotel WiFi QR codes" },
+      {
+        type: "p",
+        text: "A [WiFi QR code](/qr-code-generator/wifi) joins a phone to your network without typing the password. It's free and static: the network name and password are stored in the code itself, so it can't be changed after printing. If you rotate the guest password every month, print the WiFi code on a small card that's cheap to replace, or show the current password on the dynamic guest page instead. The [WiFi QR code guide](/guides/wifi-qr-code) explains which security settings to choose.",
+      },
+      { type: "h2", id: "safety", text: "Keep guests safe from fake codes" },
+      {
+        type: "p",
+        text: "QR code scams target hotels too: fake stickers on parking signs or in lifts that lead to payment pages. Use codes that open your own domain, add your logo and a clear label such as \"Harbour Hotel guest information\", check public codes regularly, and never ask for card details through a code in a public area. Guests can check any code with the [QR code scanner](/qr-code-scanner) before opening it, and our guide to [whether QR codes are safe](/guides/are-qr-codes-safe) covers the warning signs.",
+      },
+      { type: "h2", id: "size", text: "What size to print hotel QR codes" },
+      {
+        type: "p",
+        text: "In-room cards and desk tents work at 2.5–3 cm (about 1 in), because guests hold them. Lift and lobby posters need more: about a tenth of the scanning distance, so 15 cm for people scanning from 1.5 metres. The [QR code size calculator](/qr-code-size-calculator) gives the exact size, and [bulk creation](/bulk-qr-code-generator) makes one code per room from a list of room numbers.",
+      },
     ],
   },
   {

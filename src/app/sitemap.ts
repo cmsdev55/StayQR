@@ -34,7 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/contact"),
     page("/terms", LEGAL_UPDATED),
     page("/privacy", "2026-12-04"),
-    ...INDUSTRIES.map((i) => page(`/industries/${i.slug}`)),
+    ...INDUSTRIES.map((i) => page(`/industries/${i.slug}`, i.updated)),
     ...COMPETITORS.map((c) => page(`/alternatives/${c.slug}`)),
   ];
 }

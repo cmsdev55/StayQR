@@ -1106,7 +1106,7 @@ export const GUIDES_USES: Guide[] = [
       "Make a Google Form QR code in a minute: copy the short link from Send, paste it into a free QR generator and test it, plus the settings that block people.",
     category: "Use cases",
     published: "2026-11-23",
-    updated: "2026-11-23",
+    updated: "2026-12-04",
     readMinutes: 5,
     summary:
       "A QR code is the quickest way to get people from a poster, a slide or a classroom wall into your form. Here's how to make one, and the form settings to check so nobody hits a sign-in wall.",
@@ -1153,6 +1153,14 @@ export const GUIDES_USES: Guide[] = [
           "Scan the code with your phone, in a private browser window if you can, to see exactly what respondents will see.",
         ],
       },
+      {
+        type: "p",
+        text: "Check what your code really contains. Some free generators put their own short link in the code instead of your form's link, and that short link can stop working when a trial ends. When [we tested 20 free QR code generators](/guides/free-qr-code-generators-tested), 3 did this, and 11 asked for an account or email first. Drop your downloaded code into the [QR code scanner](/qr-code-scanner): it should show forms.gle or docs.google.com, not another company's address.",
+      },
+      {
+        type: "p",
+        text: "**What size to print it:** at least 2.5 cm (1 in) wide on a handout or worksheet, and about a tenth of the scanning distance on a poster, so 20 cm for a poster read from 2 metres away. The [QR code size calculator](/qr-code-size-calculator) works it out for any distance.",
+      },
       { type: "h2", id: "prefilled-links", text: "Pre-fill answers for each poster or table" },
       {
         type: "p",
@@ -1162,6 +1170,11 @@ export const GUIDES_USES: Guide[] = [
       {
         type: "p",
         text: "A static code is fine for one form that stays open. The forms.gle link keeps working as long as the form exists, and a static code never expires. Use a [dynamic QR code](/dynamic-qr-code-generator) if you'll replace the form later, such as a new sign-up sheet each term, or if you want to count scans per poster. You can then point the printed code at the new form instead of reprinting.",
+      },
+      { type: "h2", id: "add-on-or-generator", text: "A Google Forms add-on or a QR code generator?" },
+      {
+        type: "p",
+        text: "The Google Workspace Marketplace has add-ons that put a QR code button inside Forms. They save a copy and paste, but an add-on asks for permission to access your Google account's forms, and its design and download options are whatever the add-on offers. A generator only needs the form's link, never your account, and gives you print-quality SVG or PDF files with your own colours and logo. For one or two forms, copying the link takes less time than installing an add-on.",
       },
       { type: "h2", id: "ideas", text: "Ways people use Google Form QR codes" },
       {

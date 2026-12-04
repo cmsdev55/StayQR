@@ -101,6 +101,10 @@ export function SiteFooter() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width={120} alt="Fazier badge" />
               </a>
+              <a href="https://whatisnew.today/p/endureqr?ref=badge">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="https://whatisnew.today/badge/endureqr.svg?theme=dark" alt="EndureQR on What’s New Today" width={172} height={40} />
+              </a>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:col-span-5 lg:grid-cols-5">

@@ -1049,7 +1049,7 @@ export const GUIDES_USES: Guide[] = [
           "**Restaurants:** \u201cScan for the menu\u201d or \u201cScan to order\u201d. See [QR code menus](/guides/qr-code-for-restaurant-menu).",
           "**Cafés and rentals:** \u201cScan to join our Wi-Fi\u201d. See the [Wi-Fi QR code guide](/guides/wifi-qr-code).",
           "**Shops and services:** \u201cScan to leave a review\u201d. See [QR codes for Google reviews](/guides/qr-code-for-google-reviews).",
-          "**Events:** \u201cScan for tickets\u201d or \u201cScan to RSVP\u201d. See [wedding QR codes](/guides/wedding-qr-codes) for RSVP and photo-sharing ideas.",
+          "**Events:** \u201cScan for tickets\u201d or \u201cScan to RSVP\u201d. See [RSVP QR codes](/guides/rsvp-qr-code) for wording and [wedding QR codes](/guides/wedding-qr-codes) for photo sharing.",
           "**Business cards:** \u201cScan to save my number\u201d. See [QR codes on business cards](/guides/qr-code-business-card).",
         ],
       },
@@ -1103,31 +1103,31 @@ export const GUIDES_USES: Guide[] = [
     title: "How to make a QR code for a Google Form (free)",
     h1: "How to make a QR code for a Google Form",
     description:
-      "Make a Google Form QR code in a minute: copy the short link from Send, paste it into a free QR generator and test it, plus the settings that block people.",
+      "Make a Google Form QR code in a minute: copy the short responder link, paste it into a free QR generator, test it, plus the settings that block people.",
     category: "Use cases",
     published: "2026-11-23",
-    updated: "2026-12-04",
+    updated: "2026-12-09",
     readMinutes: 5,
     summary:
       "A QR code is the quickest way to get people from a poster, a slide or a classroom wall into your form. Here's how to make one, and the form settings to check so nobody hits a sign-in wall.",
     body: [
       {
         type: "p",
-        text: "To make a QR code for a Google Form, open the form, click **Send**, choose the link tab, tick **Shorten URL** and copy the forms.gle link. Paste it into a free [URL QR code generator](/qr-code-generator/url), download the code and scan it with your phone before you print. The whole thing takes about a minute, and a static code made this way never expires.",
+        text: "To make a QR code for a Google Form, publish the form, click **Published**, then **Copy responder link**, tick **Shorten URL** and copy the forms.gle link. Paste it into a free [URL QR code generator](/qr-code-generator/url), download the code and scan it with your phone before you print. The whole thing takes about a minute, and a static code made this way never expires.",
       },
       { type: "h2", id: "copy-the-form-link", text: "Step 1: Copy your form's link" },
       {
         type: "ol",
         items: [
-          "Open the form in Google Forms and click **Send** in the top-right corner.",
-          "Choose the **link** tab (the chain icon) next to the email option.",
+          "Open the form in Google Forms and click **Publish** in the top-right corner. Under **Manage**, then **General access**, let anyone with the link respond.",
+          "Once it's live, click **Published**, then **Copy responder link**.",
           "Tick **Shorten URL**. The link changes to a short forms.gle address, which makes a simpler, easier-to-scan QR code.",
           "Click **Copy**.",
         ],
       },
       {
         type: "tip",
-        text: "Copy the link from Send, not from your browser's address bar. The address bar shows the editing link, which only works for people you've shared the form with as editors.",
+        text: "Use **Copy responder link**, not your browser's address bar. The address bar shows the editing link, which only works for people you've shared the form with as editors.",
       },
       { type: "h2", id: "check-settings", text: "Step 2: Check the settings that block people" },
       {
@@ -1164,7 +1164,7 @@ export const GUIDES_USES: Guide[] = [
       { type: "h2", id: "prefilled-links", text: "Pre-fill answers for each poster or table" },
       {
         type: "p",
-        text: "Google Forms can build a link with some answers already filled in. Open the form, click the three-dot menu, choose **Get pre-filled link**, answer the questions you want to preset (a room number, a class or an event name) and click **Get link**. Make a separate QR code from each pre-filled link, so you know which poster or table every response came from, without asking people to type it.",
+        text: "Google Forms can build a link with some answers already filled in. Open the form, click the three-dot menu, choose **Pre-fill form**, answer the questions you want to preset (a room number, a class or an event name) and click **Get link**. Make a separate QR code from each pre-filled link, so you know which poster or table every response came from, without asking people to type it.",
       },
       { type: "h2", id: "static-or-dynamic", text: "Static or dynamic code for a Google Form?" },
       {
@@ -1184,14 +1184,14 @@ export const GUIDES_USES: Guide[] = [
           "**Feedback forms** on tables, receipts and the last slide of a talk.",
           "**Classroom quizzes, exit tickets and sign-up sheets** on the board or a worksheet.",
           "**Volunteer and waitlist sign-ups** on posters and flyers.",
-          "**RSVPs** for parties and weddings. See our guide to [QR codes for weddings](/guides/wedding-qr-codes).",
+          "**RSVPs** for parties and weddings. See [how to make an RSVP QR code](/guides/rsvp-qr-code).",
         ],
       },
     ],
     faq: [
       {
         q: "Does Google Forms have a QR code option?",
-        a: "Not inside Forms itself. Copy the form's link from Send and paste it into a QR code generator. In Chrome you can also open the form and use Share, then Create QR code, but that code has no logo or vector download.",
+        a: "Not inside Forms itself. Copy the form's responder link and paste it into a QR code generator. In Chrome you can also open the form and use Share, then Create QR code, but that code has no logo or vector download.",
       },
       {
         q: "Why does my Google Form QR code ask people to sign in?",
@@ -1217,7 +1217,7 @@ export const GUIDES_USES: Guide[] = [
       "Use QR codes on wedding invitations and signs: RSVP, a shared photo album, the schedule, WiFi and the registry. Free to make, with printing tips.",
     category: "Use cases",
     published: "2026-11-23",
-    updated: "2026-11-23",
+    updated: "2026-12-09",
     readMinutes: 6,
     summary:
       "A small QR code on the invitation can handle RSVPs, and one on the tables can collect every guest's photos. Here's what to link, how to set each one up for free, and how to print them so they scan.",
@@ -1239,6 +1239,10 @@ export const GUIDES_USES: Guide[] = [
       {
         type: "tip",
         text: "Check the form doesn't require a Google sign-in. Many guests, especially older relatives, won't have or want to use an account. In Google Forms, turn off \"Limit to 1 response\".",
+      },
+      {
+        type: "p",
+        text: "Our [RSVP QR code guide](/guides/rsvp-qr-code) covers what to ask, wording for the card, closing the form on your deadline and a personal code for each household.",
       },
       { type: "h2", id: "photo-sharing", text: "A QR code for sharing wedding photos" },
       {
@@ -2051,6 +2055,7 @@ export const GUIDES_USES: Guide[] = [
           ["A link you might change later, and you're happy with the Canva logo", "Canva's dynamic QR code"],
           ["WiFi, contact card, WhatsApp, email, SMS or payment", "A generator, then upload the SVG to Canva"],
           ["Your own logo or brand colours without a Business plan", "A generator, then upload the SVG"],
+          ["A design you're making in Adobe Express", "Its [built-in QR code generator](/guides/adobe-express-qr-code-generator), for links only"],
           ["An editable code with scan counts on a small budget", "A dynamic QR code from a generator; check what happens when the plan ends ([do QR codes expire?](/guides/do-qr-codes-expire))"],
         ],
       },
@@ -2082,5 +2087,283 @@ export const GUIDES_USES: Guide[] = [
       },
     ],
     relatedTools: ["url", "wifi", "vcard"],
+  },
+  {
+    slug: "adobe-express-qr-code-generator",
+    title: "Adobe QR code generator: how it works, limits & expiry",
+    h1: "Adobe Express QR code generator: how to use it, and what it can't do",
+    description:
+      "How to make a QR code with Adobe Express, step by step. Are the codes free, do they expire, can you edit them, and what to use for WiFi or contact codes.",
+    category: "Design",
+    published: "2026-12-09",
+    updated: "2026-12-09",
+    readMinutes: 6,
+    summary:
+      "Adobe Express makes free static QR codes for web links, and they don't expire. It doesn't make WiFi or contact codes, and you can't change the link later. Here's how to use it, and what InDesign and Illustrator offer instead.",
+    body: [
+      {
+        type: "p",
+        text: "To make a QR code with Adobe, open the [Adobe Express QR code generator](https://www.adobe.com/express/feature/image/qr-code-generator), paste your web address, choose a style and colour, pick a file format and download the code. Adobe says its codes are free, static and never expire. They only hold web links, and the link can't be changed after you've made the code.",
+      },
+      {
+        type: "table",
+        head: ["Question", "Adobe Express"],
+        rows: [
+          ["Is it free?", "Yes, Adobe offers it as a free tool"],
+          ["Do the codes expire?", "No, according to Adobe"],
+          ["Static or dynamic?", "Static: the link is fixed once the code is made"],
+          ["What can a code open?", "A web address only"],
+          ["WiFi, contact card, SMS?", "No. Adobe says you need a different tool"],
+          ["Your own logo?", "Yes, added in the Adobe Express editor"],
+          ["Account needed?", "Yes, when we tested it on 21 November 2026"],
+        ],
+      },
+      {
+        type: "p",
+        text: "The facts about Adobe Express come from its own generator page, read on 9 December 2026. The account row comes from [our test of 20 free QR code generators](/guides/free-qr-code-generators-tested): Adobe Express was one of 11 that wanted an account or an email address before we could download a code.",
+      },
+      { type: "h2", id: "steps", text: "How to make a QR code in Adobe Express" },
+      {
+        type: "ol",
+        items: [
+          "On the Adobe Express home page, select the plus icon, then **Quick actions** and **Generate QR code**. You can also open the generator page directly.",
+          "Paste the full web address, including https://.",
+          "Choose a style and a colour. Keep the code dark on a light background.",
+          "Pick a **file format** and download the code, or open it in the editor to place it in a design.",
+          "Scan it with your phone before you share or print it. Check that the right page opens.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Already working on a flyer or a poster in Adobe Express? Search for **QR code** in the left panel and select **Generate QR code** to add one without leaving the design.",
+      },
+      {
+        type: "tip",
+        text: "Adobe's generator page lists PNG, JPEG and PDF downloads, while some of its other articles mention SVG. Check the format menu when you download. For print, choose PDF, or SVG if it's offered.",
+      },
+      { type: "h2", id: "expire", text: "Do Adobe Express QR codes expire?" },
+      {
+        type: "p",
+        text: "No. Adobe says codes made with Adobe Express never expire, and that fits how static codes work: your link is stored in the pattern itself, so there's nothing to switch off. The code can still lead nowhere if the page behind it is moved or deleted. [Do QR codes expire?](/guides/do-qr-codes-expire) explains the difference.",
+      },
+      {
+        type: "p",
+        text: "You can check any code yourself. Drop the downloaded image into our [QR code scanner](/qr-code-scanner) and read what it contains. If you see your own web address, the code doesn't rely on anyone else's link.",
+      },
+      { type: "h2", id: "edit", text: "Can you edit or track an Adobe QR code?" },
+      {
+        type: "p",
+        text: "You can't change where it goes. If the link changes, you need a new code and a new print run. A static code can't count scans by itself either, because the phone goes straight to your page. There are two ways round this:",
+      },
+      {
+        type: "ul",
+        items: [
+          "**To count visits:** add campaign tags (UTM parameters) to the link before you make the code, then look for them in your website analytics. [How to track QR code scans](/guides/track-qr-code-scans) shows how.",
+          "**To change the link later:** use a [dynamic QR code](/dynamic-qr-code-generator). You can put it in an Adobe Express design as an image. Before you print, find out what happens to the code if you stop paying the service that made it.",
+        ],
+      },
+      { type: "h2", id: "wifi-contact", text: "Make a WiFi or contact QR code for an Adobe design" },
+      {
+        type: "ol",
+        items: [
+          "Make the code in a generator that supports it, such as our free [WiFi QR code](/qr-code-generator/wifi), [contact card (vCard)](/qr-code-generator/vcard) or [WhatsApp](/qr-code-generator/whatsapp) generator. There's no sign-up and no watermark.",
+          "Download it. Use SVG or PDF for Illustrator and InDesign, and a large PNG for Adobe Express.",
+          "Add the file to your design like any other image, and resize it from a corner so it stays square.",
+          "Leave the blank border in place, then scan the finished design.",
+        ],
+      },
+      { type: "h2", id: "indesign-illustrator", text: "QR codes in InDesign and Illustrator" },
+      {
+        type: "p",
+        text: "**InDesign** has its own QR code tool, and it handles more than links. Open a document, choose **Object > Generate QR Code**, and pick a type: web hyperlink, plain text, text message, email or business card. The **Color** tab sets the colour. By default the code is black on a transparent background, so put a white box behind it if the page is dark or busy. Adobe's [InDesign QR code help](https://helpx.adobe.com/indesign/desktop/interactive-elements-and-forms/qr-codes/generate-qr-codes.html) has the details.",
+      },
+      {
+        type: "p",
+        text: "**Illustrator**: we found no built-in QR code tool in Adobe's documentation. The usual answer on Adobe's forums is to make the code in InDesign and copy it across as vector art. Placing an SVG from a QR code generator does the same job.",
+      },
+      { type: "h2", id: "which-tool", text: "Which tool should you use?" },
+      {
+        type: "table",
+        head: ["You need", "Best option"],
+        rows: [
+          ["A link that won't change, in an Adobe Express design", "Adobe Express"],
+          ["A text, email or contact code in a print layout", "InDesign's Generate QR Code"],
+          ["A WiFi or WhatsApp code", "A QR code generator, then place the file in your design"],
+          ["A code without making an account", "A [no sign-up generator](/qr-code-generator-no-sign-up)"],
+          ["A link you can change after printing, or scan counts", "A dynamic QR code"],
+          ["A design you're making in Canva", "[Canva's own QR code tools](/guides/qr-code-in-canva)"],
+        ],
+      },
+      { type: "h2", id: "print", text: "Print it so it scans" },
+      {
+        type: "p",
+        text: "Adobe recommends at least 2 × 2 cm for scanning up close, and larger codes for posters and signs. A simple rule is one tenth of the scanning distance, so 20 cm for a poster read from 2 metres. Our [QR code size calculator](/qr-code-size-calculator) works it out for you. Keep a blank margin of four squares around the code, and scan a printed proof before you order the full run.",
+      },
+    ],
+    faq: [
+      {
+        q: "Is the Adobe QR code generator free?",
+        a: "Yes. Adobe offers the Adobe Express QR code generator as a free tool. When we tested it in November 2026, it asked for an account before we could download the code.",
+      },
+      {
+        q: "Do Adobe Express QR codes expire?",
+        a: "No. Adobe says they never expire. They're static, so your link is stored in the code itself. The code only stops being useful if the page it opens is moved or deleted.",
+      },
+      {
+        q: "Can I change the link in an Adobe QR code?",
+        a: "No. Adobe Express makes static codes with a fixed destination. If the link changes, make a new code. To change links after printing, use a dynamic QR code instead.",
+      },
+      {
+        q: "Can Adobe Express make a WiFi QR code?",
+        a: "No. Adobe says the generator works with web addresses only. Make the WiFi code in another generator, then add it to your Adobe design as an image.",
+      },
+      {
+        q: "Can I put a logo in an Adobe QR code?",
+        a: "Yes. Open the code in the Adobe Express editor and place your logo in the centre. Keep it small, leave the three corner squares clear, and test the result on a few phones.",
+      },
+    ],
+    relatedTools: ["url", "wifi", "vcard"],
+  },
+  {
+    slug: "rsvp-qr-code",
+    title: "RSVP QR code: how to make one free, with wording",
+    h1: "How to make an RSVP QR code for any invitation",
+    description:
+      "Make a free RSVP QR code with Google Forms: what to ask, how to close it on your deadline, wording for the card, and how big to print it so guests can scan.",
+    category: "Use cases",
+    published: "2026-12-09",
+    updated: "2026-12-09",
+    readMinutes: 7,
+    summary:
+      "An RSVP QR code opens a short form where guests say if they're coming. Here's how to set one up for free, what to ask, what to write on the invitation, and the print size that works.",
+    body: [
+      {
+        type: "p",
+        text: "To make an RSVP QR code, create a short form in Google Forms, publish it so anyone with the link can respond, and copy the shortened link. Paste that into a free [QR code generator](/qr-code-generator/url), download the code and put it on your invitation with the reply-by date. Print it at least 2 cm (0.8 in) wide, and scan a proof before you order.",
+      },
+      { type: "h2", id: "form", text: "Step 1: Build a short RSVP form" },
+      {
+        type: "p",
+        text: "Ask only what you'll use. Guests answer on a phone, so five questions is plenty:",
+      },
+      {
+        type: "table",
+        head: ["Question", "Question type", "Why ask"],
+        rows: [
+          ["Your name(s)", "Short answer, required", "So you know who replied"],
+          ["Will you be there?", "Multiple choice: Yes / Sorry, no", "The answer you need most"],
+          ["How many of you are coming?", "Dropdown: 0 to 6", "A number you can add up for catering"],
+          ["Any allergies or dietary needs?", "Short answer, optional", "For the caterer"],
+          ["A message for the host", "Paragraph, optional", "Nice to keep"],
+        ],
+      },
+      {
+        type: "tip",
+        text: "Use a dropdown for the number of guests, not a text box. \"Two plus the baby\" can't be added up in a spreadsheet.",
+      },
+      { type: "h2", id: "publish", text: "Step 2: Publish it and set a deadline" },
+      {
+        type: "ol",
+        items: [
+          "Click **Publish** at the top right, then **Manage**. Under **General access**, let anyone with the link respond. Click **Done**, then **Publish**.",
+          "Open **Settings**, then **Responses**, and leave **Limit to 1 response** off. If it's on, every guest has to sign in to a Google account.",
+          "Turn on **Allow response editing** if you'd like guests to be able to change their answer.",
+          "To stop replies on your deadline, click **Published**, then **Set close date or response limit**, and choose **On a date**. Google [added this in January 2026](https://workspaceupdates.googleblog.com/2026/01/forms-stop-collecting-responses.html), and it works with personal accounts too.",
+          "Click **Published**, then **Copy responder link**. Tick **Shorten URL** and click **Copy**.",
+        ],
+      },
+      {
+        type: "p",
+        text: "These steps follow Google's help pages on [publishing a form](https://support.google.com/docs/answer/2839588?hl=en) and [managing responses](https://support.google.com/docs/answer/139706?hl=en). Already have a wedding website or an event page with an RSVP form? Use that page's link and go straight to step 3.",
+      },
+      { type: "h2", id: "make", text: "Step 3: Make the QR code" },
+      {
+        type: "ol",
+        items: [
+          "Paste the link into the free [URL QR code generator](/qr-code-generator/url). There's no sign-up and no watermark.",
+          "Add a frame that says \"Scan to RSVP\", and match the colour to your invitation. Keep the code dark and the background light.",
+          "Download SVG or PDF for a printer or a design app, or PNG for a digital invitation.",
+          "Scan it on a phone that isn't signed in to your Google account. You should see the form, not a sign-in page. Send a test reply, then delete it.",
+        ],
+      },
+      { type: "h2", id: "wording", text: "RSVP QR code wording" },
+      {
+        type: "p",
+        text: "Say what the code does, give the date, and offer another way to reply. Swap in your own details:",
+      },
+      {
+        type: "table",
+        head: ["Occasion", "Wording"],
+        rows: [
+          ["Formal wedding", "Kindly reply by 1 May. Scan the code, or call Anna on 555 0100."],
+          ["Relaxed wedding", "Are you in? Scan to RSVP by 1 May."],
+          ["Birthday party", "Scan to say you're coming! Please reply by Friday 12 June."],
+          ["Baby shower", "Scan to RSVP by 3 March and tell us about any allergies."],
+          ["Work event", "Scan to reserve your place. Registration closes on 20 September."],
+          ["Save the date", "Scan for details. RSVPs open in March."],
+        ],
+      },
+      { type: "h2", id: "size", text: "How big should an RSVP QR code be?" },
+      {
+        type: "p",
+        text: "The length of your link decides it. A longer link needs more squares, so each square gets smaller at the same print size. We made codes for three kinds of Google Forms link, at medium error correction, and worked out how wide each must be to keep its squares at 0.5 mm, a comfortable size for phone cameras:",
+      },
+      {
+        type: "table",
+        head: ["Link in the code", "Characters", "Squares per side", "Width for 0.5 mm squares"],
+        rows: [
+          ["Short link (forms.gle)", "35", "29 × 29", "1.5 cm"],
+          ["Full link (docs.google.com)", "110", "45 × 45", "2.3 cm"],
+          ["Pre-filled link with a name and guest count", "163", "53 × 53", "2.7 cm"],
+        ],
+      },
+      {
+        type: "p",
+        text: "So a short link is comfortable at 2 cm, while a full link really needs 2.5 cm. The widths don't include the blank margin, which should be four squares on every side. A logo in the middle needs stronger error correction, which adds squares, so go a little bigger. Gold foil, pale ink and glossy finishes are the usual reasons invitation codes fail; [QR codes in print](/guides/qr-codes-in-print) covers finishes.",
+      },
+      { type: "h2", id: "personal", text: "A personal code for each household" },
+      {
+        type: "p",
+        text: "Google Forms can fill in a guest's name for them. Click **More** (the three dots), choose **Pre-fill form**, type the household's name and click **Get link**. Make one QR code from each link, and \"The Martin family\" is already filled in when they scan. It suits small guest lists, and it stops unclear names. Guests can still edit the name, so it isn't a security check. Print these codes about 3 cm wide, because the links are long.",
+      },
+      { type: "h2", id: "replies", text: "Keep track of replies" },
+      {
+        type: "ul",
+        items: [
+          "**Get an email for each reply:** in the **Responses** tab, click **More**, then **Get email notifications for new responses**.",
+          "**See everyone in one list:** click **Link to Sheets**. If the guest numbers are in column D, =SUM(D2:D) gives your headcount.",
+          "**Chase the missing ones:** compare the list with your invitations a few days before the deadline.",
+          "**Look for doubles:** couples sometimes both reply. Sort the sheet by name before you give numbers to the caterer.",
+        ],
+      },
+      { type: "h2", id: "static-dynamic", text: "Static or dynamic?" },
+      {
+        type: "p",
+        text: "A free static code is all most invitations need. It never expires, and you can keep editing the form after printing. Choose a [dynamic code](/dynamic-qr-code-generator) if you want the same printed code to open something else later, such as directions the week before and the photo album afterwards. EndureQR's free plan includes one dynamic code. For more ideas, see [wedding QR codes](/guides/wedding-qr-codes) and [QR codes for events](/guides/qr-code-for-events).",
+      },
+    ],
+    faq: [
+      {
+        q: "How do I make a QR code for an RSVP for free?",
+        a: "Make a form in Google Forms, publish it for anyone with the link, copy the shortened link and paste it into a free QR code generator. Download the code and add it to your invitation.",
+      },
+      {
+        q: "Do guests need a Google account to RSVP?",
+        a: "No, as long as the form is open to anyone with the link, \"Limit to 1 response\" is off and you aren't collecting verified email addresses. Any of those settings can make guests sign in.",
+      },
+      {
+        q: "What do you write next to an RSVP QR code?",
+        a: "Say what it does and when to reply, for example \"Scan to RSVP by 1 May\". Add a phone number or short web address for guests who would rather not scan.",
+      },
+      {
+        q: "Is it rude to use a QR code for RSVPs?",
+        a: "Most guests find it easier than posting a card. For a formal event or older guests, print a phone number next to the code or include a few traditional reply cards.",
+      },
+      {
+        q: "Can I change the RSVP form after printing the code?",
+        a: "Yes. Edit the questions in the same form and the printed code still opens it. To send guests to a different page, you need a dynamic QR code.",
+      },
+    ],
+    relatedTools: ["url", "event", "location"],
   },
 ];

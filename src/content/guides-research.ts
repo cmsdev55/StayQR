@@ -129,7 +129,7 @@ export const GUIDES_RESEARCH: Guide[] = [
       },
       {
         type: "p",
-        text: "QRCode Monkey and goQR.me only make static codes, so nothing on their side can switch them off. Adobe Express blocked our test browser, so we haven't included its policy.",
+        text: "QRCode Monkey and goQR.me only make static codes, so nothing on their side can switch them off. Adobe Express blocked our test browser, so we haven't included its policy. Adobe describes its codes as static; see our [Adobe Express QR code guide](/guides/adobe-express-qr-code-generator).",
       },
       { type: "h2", id: "check-your-code", text: "How to check your own QR code in 30 seconds" },
       {

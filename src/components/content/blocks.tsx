@@ -43,6 +43,12 @@ export function Block({ b }: { b: GuideBlock }) {
           <RichText text={b.text} />
         </aside>
       );
+    case "code":
+      return (
+        <pre className="overflow-x-auto rounded-lg border border-line bg-bg-raised px-4 py-3 font-mono text-[13px] leading-relaxed text-fg">
+          <code>{b.text}</code>
+        </pre>
+      );
     case "figure": {
       const img = <img src={b.src} alt={b.alt} width={b.width} height={b.height} loading="lazy" decoding="async" className="mx-auto h-auto w-full max-w-[560px] rounded-md bg-white" />;
       return (

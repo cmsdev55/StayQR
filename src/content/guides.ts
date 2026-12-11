@@ -11,6 +11,8 @@ export type GuideBlock =
   | { type: "ol"; items: string[] }
   | { type: "table"; head: string[]; rows: string[][] }
   | { type: "tip"; text: string }
+  /** a formula or snippet shown verbatim in monospace (no inline formatting) */
+  | { type: "code"; text: string }
   /** an image from /public; `href` makes it a download link (e.g. the SVG itself) */
   | { type: "figure"; src: string; alt: string; width: number; height: number; caption: string; href?: string };
 

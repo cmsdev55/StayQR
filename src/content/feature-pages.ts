@@ -594,7 +594,7 @@ export const FEATURE_PAGES: FeaturePage[] = [
       },
       {
         type: "p",
-        text: "In Excel, use Save As and choose CSV UTF-8. In Google Sheets, use File, then Download, then Comma-separated values. In Numbers, use Export To and choose CSV. Saving as UTF-8 keeps accented letters in names intact.",
+        text: "In Excel, use Save As and choose CSV UTF-8. In Google Sheets, use File, then Download, then Comma-separated values. In Numbers, use Export To and choose CSV. Saving as UTF-8 keeps accented letters in names intact. To see a QR code next to each row inside Excel itself, see [QR codes in Excel](/guides/excel-qr-code-generator).",
       },
       {
         type: "table",

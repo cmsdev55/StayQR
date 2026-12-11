@@ -1257,7 +1257,7 @@ export const GUIDES_USES: Guide[] = [
           "**Venue WiFi:** a [WiFi QR code](/qr-code-generator/wifi) on a table sign lets guests join without typing a password.",
           "**Registry or gift list:** a code on the information card instead of a long web address.",
           "**Map to the venue:** a [location QR code](/qr-code-generator/location) that opens directions.",
-          "**Song requests:** a code that opens a shared playlist or a short request form.",
+          "**Song requests:** a code that opens a shared playlist or a short request form. [Spotify playlist QR codes](/guides/spotify-playlist-qr-code) covers the playlist settings that keep it working.",
           "**Order of service or menu:** a code for the full text, which saves printing long pages.",
         ],
       },
@@ -2365,5 +2365,282 @@ export const GUIDES_USES: Guide[] = [
       },
     ],
     relatedTools: ["url", "event", "location"],
+  },
+  {
+    slug: "spotify-playlist-qr-code",
+    title: "Spotify playlist QR code: make one free in 2 minutes",
+    h1: "How to make a QR code for a Spotify playlist",
+    description:
+      "Make a free QR code for a Spotify playlist, album or song: copy the right link, keep the playlist public so the code keeps working, and print it big enough.",
+    category: "Use cases",
+    published: "2026-12-12",
+    updated: "2026-12-12",
+    readMinutes: 6,
+    summary:
+      "A QR code for a Spotify playlist opens it on any phone. Here's how to copy the right link, why the playlist must stay public, how a QR code differs from a Spotify Code, and what size to print.",
+    body: [
+      {
+        type: "p",
+        text: "To make a QR code for a Spotify playlist, open the playlist, tap **⋯**, then **Share** and **Copy link**. Paste the link into a free [QR code generator](/qr-code-generator/url) and download the code. Before you print, check that the playlist is **public**: Spotify blocks private playlists, so a code that links to one stops working for everyone else.",
+      },
+      { type: "h2", id: "copy-link", text: "Step 1: Copy the playlist link" },
+      {
+        type: "p",
+        text: "These steps follow Spotify's help page on [sharing from Spotify](https://support.spotify.com/us/article/share-from-spotify/). They work the same way for an album, a song, an artist or a podcast.",
+      },
+      {
+        type: "table",
+        head: ["Where", "Steps"],
+        rows: [
+          ["Phone or tablet", "Open the playlist, tap **⋯**, tap **Share**, then **Copy link**."],
+          ["Desktop app", "Right-click the playlist (or click **⋯** next to it), choose **Share**, then **Copy link**."],
+          ["Web player", "Same as the desktop app. Copying a link is the only way to share from the web player."],
+        ],
+      },
+      {
+        type: "p",
+        text: "A playlist link looks like **open.spotify.com/playlist/** followed by a code. Links copied from the app often end with **?si=** and a string of letters. That part only tags the share, so you can delete it from the question mark onwards. The playlist still opens, and the QR code gets smaller and easier to scan.",
+      },
+      { type: "h2", id: "public", text: "Step 2: Make sure the playlist is public" },
+      {
+        type: "p",
+        text: "Spotify's page on [playlist privacy](https://support.spotify.com/us/article/playlist-privacy-and-access/) says new playlists are public by default. A private playlist is different: \"nobody can access it, even if they have a link to it\". You can still send someone a view link to a private playlist, but those links expire after 7 days. That's fine in a chat, but it's no good on a printed card.",
+      },
+      {
+        type: "ol",
+        items: [
+          "Open the playlist and tap or click **⋯** at the top.",
+          "If you see **Make public**, select it. If you see **Make private**, the playlist is already public.",
+          "Copy the link again after the change, then make the QR code.",
+        ],
+      },
+      { type: "h2", id: "make", text: "Step 3: Make and test the QR code" },
+      {
+        type: "ol",
+        items: [
+          "Paste the link into the free [URL QR code generator](/qr-code-generator/url). There's no sign-up and no watermark.",
+          "Add a frame that says \"Scan to listen\" or \"Our playlist\". Spotify green works for the frame, but keep the code itself dark on a light background.",
+          "Download SVG or PDF for print, or PNG for a screen or a social post.",
+          "Scan it with a phone that isn't logged in to your Spotify account, or ask a friend to. It should open the playlist, not an error.",
+        ],
+      },
+      {
+        type: "p",
+        text: "On most phones the link opens in the Spotify app if it's installed, and on Spotify's website if it isn't.",
+      },
+      { type: "h2", id: "size", text: "How big to print it" },
+      {
+        type: "p",
+        text: "A longer link needs more squares, and more squares need more space. We made codes for three versions of the same playlist link at medium error correction, and worked out how wide each must be to keep its squares at 0.5 mm, a comfortable size for phone cameras:",
+      },
+      {
+        type: "table",
+        head: ["Link in the code", "Characters", "Squares per side", "Width for 0.5 mm squares"],
+        rows: [
+          ["Playlist link with **?si=** removed", "56", "33 × 33", "1.7 cm"],
+          ["Link as copied, with **?si=**", "76", "37 × 37", "1.9 cm"],
+          ["Link with **?si=** and an extra **&pi=** tag", "96", "41 × 41", "2.1 cm"],
+        ],
+      },
+      {
+        type: "p",
+        text: "So 2 to 2.5 cm (about 1 inch) is plenty for a card or a sticker, and a poster read from a few metres away needs much more. The widths don't include the blank margin, which should be four squares on every side. The [QR code size calculator](/qr-code-size-calculator) works it out for any link and distance.",
+      },
+      { type: "h2", id: "spotify-code", text: "QR code or Spotify Code?" },
+      {
+        type: "p",
+        text: "Spotify has its own scannable tag, the Spotify Code: a row of bars under the cover art. On a phone, tap **⋯** on a playlist and choose **Show Spotify Code**, or make a high-resolution one at spotifycodes.com. Spotify's own steps scan it with the camera in the Spotify app (**Search**, then the camera icon). [Spotify explains how they work](https://newsroom.spotify.com/2025-08-11/how-to-use-create-and-share-spotify-codes/).",
+      },
+      {
+        type: "table",
+        head: ["", "QR code", "Spotify Code"],
+        rows: [
+          ["Scanned with", "Any phone's camera", "The camera in the Spotify app"],
+          ["Works for people without Spotify", "Yes, it opens the playlist on the web", "They need the app first"],
+          ["Logo, colours, frame", "Yes", "Spotify's colours only"],
+          ["Can point somewhere else later", "Only a dynamic QR code", "No"],
+          ["Best for", "Print that anyone might scan", "Sharing between Spotify users"],
+        ],
+      },
+      { type: "h2", id: "collaborative", text: "A playlist guests can add songs to" },
+      {
+        type: "p",
+        text: "For a party or a wedding, a collaborative playlist lets friends add, remove and reorder songs. Open the playlist, tap **⋯** and choose **Invite collaborators**. Spotify's [collaborative playlists page](https://support.spotify.com/us/article/collaborative-playlists/) says that invite link is valid for 7 days. So don't print the invite link on an invitation that goes out months ahead. Send it in a group chat the week before, and print the normal playlist link for everyone else.",
+      },
+      { type: "h2", id: "ideas", text: "Where a Spotify QR code works well" },
+      {
+        type: "ul",
+        items: [
+          "**Weddings and parties:** put the playlist on the invitation or the table cards. See [wedding QR codes](/guides/wedding-qr-codes) and [RSVP QR codes](/guides/rsvp-qr-code).",
+          "**Gifts:** a mixtape for the digital age. Print the code on a card or inside a photo book.",
+          "**Musicians and podcasters:** posters, merch and business cards that open your artist profile, album or show.",
+          "**Shops and cafés:** a code that lets customers save the playlist you're known for. Playing it out loud in a business is a separate question: Spotify says it's [only for personal, non-commercial use](https://support.spotify.com/us/article/spotify-public-commercial-use/), and points businesses to a commercial music service instead.",
+        ],
+      },
+      { type: "h2", id: "static-dynamic", text: "Static or dynamic?" },
+      {
+        type: "p",
+        text: "A free static code is fine for one playlist. It never expires, and Spotify updates the songs inside the playlist without changing the link. Choose a [dynamic QR code](/dynamic-qr-code-generator) if you want the same printed code to open a different playlist later, such as a new one each season or each event. EndureQR's free plan includes one dynamic code.",
+      },
+    ],
+    faq: [
+      {
+        q: "How do I make a QR code for a Spotify playlist for free?",
+        a: "In Spotify, tap ⋯ on the playlist, then Share and Copy link. Paste the link into a free QR code generator and download the code. Make sure the playlist is public first.",
+      },
+      {
+        q: "Why does my Spotify QR code say the playlist isn't available?",
+        a: "The playlist is probably private. Spotify blocks private playlists for everyone else, even with a link. Open it, tap ⋯ and choose Make public.",
+      },
+      {
+        q: "Do Spotify QR codes expire?",
+        a: "A static QR code never expires. It keeps working as long as the playlist is public and you don't delete it. View links to private playlists and collaborator invites expire after 7 days, so don't print those.",
+      },
+      {
+        q: "Can people without Spotify scan the code?",
+        a: "Yes. The code opens the playlist in the Spotify app if they have it, or on Spotify's website if they don't. To listen, they need a Spotify account, and a free one works.",
+      },
+      {
+        q: "What's the difference between a Spotify Code and a QR code?",
+        a: "A Spotify Code is Spotify's own tag, scanned with the camera in the Spotify app. A QR code works with any phone camera, can carry your logo and frame, and can be dynamic so you can change where it points later.",
+      },
+    ],
+    relatedTools: ["url", "text", "event"],
+  },
+  {
+    slug: "excel-qr-code-generator",
+    title: "QR codes in Excel: make one or a whole column, free",
+    h1: "How to make QR codes in Excel (one cell or a whole column)",
+    description:
+      "Excel has no QR code function, but you can still make them: one code in a minute, a QR code on every row with a tested IMAGE formula, or a ZIP of print files.",
+    category: "Use cases",
+    published: "2026-12-12",
+    updated: "2026-12-12",
+    readMinutes: 7,
+    summary:
+      "Excel can't make QR codes by itself. Here are three ways that work: one code from a free generator, a formula that puts a QR code next to every row, and print-ready files from a CSV.",
+    body: [
+      {
+        type: "p",
+        text: "Excel doesn't have a built-in QR code function. For one code, copy the cell, paste it into a free [QR code generator](/qr-code-generator/url) and insert the image. For a QR code on every row, Excel for Microsoft 365 can show one with the **IMAGE** function and a free QR image service. For hundreds of print-ready files, save the sheet as a CSV and upload it to a [bulk QR code generator](/bulk-qr-code-generator).",
+      },
+      { type: "h2", id: "methods", text: "Three ways to make QR codes from Excel" },
+      {
+        type: "table",
+        head: ["Method", "Best for", "Excel version", "Cost"],
+        rows: [
+          ["1. Copy into a generator", "One to ten codes, with your logo and frame", "Any", "Free"],
+          ["2. IMAGE formula", "A QR code next to every row, inside the sheet", "Microsoft 365, Excel 2024, Excel for the web", "Free"],
+          ["3. CSV upload", "Hundreds of print files, editable later", "Any (save as CSV)", "EndureQR Pro, $29 a year"],
+        ],
+      },
+      { type: "h2", id: "one-code", text: "Method 1: Make one QR code from a cell" },
+      {
+        type: "ol",
+        items: [
+          "Click the cell with the link or text and copy it (Ctrl+C, or Cmd+C on a Mac).",
+          "Paste it into the free [URL QR code generator](/qr-code-generator/url), or the [text QR code generator](/qr-code-generator/text) for anything that isn't a link.",
+          "Add a logo or a frame if you like, then download a PNG.",
+          "In Excel, choose **Insert**, then **Pictures**, and pick the file. Drag a corner to resize it, never a side, so it doesn't stretch.",
+        ],
+      },
+      {
+        type: "p",
+        text: "This is the best way for anything you'll print: you see the code before you use it, it doesn't depend on a website loading, and nothing else in your sheet leaves your computer.",
+      },
+      { type: "h2", id: "formula", text: "Method 2: A QR code for every row with IMAGE" },
+      {
+        type: "p",
+        text: "Microsoft's [IMAGE function](https://support.microsoft.com/en-us/excel/functions/image-function) shows a picture from a web address inside a cell. Point it at a free QR image service, and it shows a QR code for whatever is in the cell next to it. With your links in column A, starting in A2, type this in B2 and fill it down:",
+      },
+      {
+        type: "code",
+        text: '=IMAGE("https://api.qrserver.com/v1/create-qr-code/?size=300x300&data="&ENCODEURL(A2))',
+      },
+      {
+        type: "p",
+        text: "Make the rows taller (about 80 pixels) so the codes are big enough to see. IMAGE works in Excel for Microsoft 365 on Windows and Mac, Excel 2024, and Excel for the web. It isn't in Excel 2021, 2019 or 2016.",
+      },
+      { type: "h3", text: "On a Mac or in Excel for the web" },
+      {
+        type: "p",
+        text: "**ENCODEURL** doesn't work in Excel for the web or Excel for Mac, according to [Microsoft's ENCODEURL page](https://support.microsoft.com/en-us/office/encodeurl-function-07c7fb90-7c60-4bff-8687-fac50fe33d0e). Use this version instead. It swaps out the characters that would otherwise break the link:",
+      },
+      {
+        type: "code",
+        text: '=IMAGE("https://api.qrserver.com/v1/create-qr-code/?size=300x300&data="&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(A2,"%","%25"),"&","%26"),"#","%23"),"+","%2B")," ","%20"))',
+      },
+      { type: "h3", text: "Why you can't skip the encoding" },
+      {
+        type: "p",
+        text: "We tested it. We asked the service for a QR code of **https://shop.example.com/item?id=42&ref=excel #A+B** three ways and decoded each image. With ENCODEURL, and with the SUBSTITUTE version, the code held the whole link. With the cell pasted in as it was, the code stopped at **?id=42**, because the service reads **&** as the start of its own next setting. Any link with **&** in it breaks the same way, and you won't notice until someone scans the code.",
+      },
+      {
+        type: "tip",
+        text: "The formula sends each cell's contents to api.qrserver.com, a free public service from goQR.me, every time the sheet loads the image. Don't use it for passwords, customer details or anything private, and expect blank cells when you're offline. For codes you'll print, make them with method 1 or 3.",
+      },
+      { type: "h2", id: "csv", text: "Method 3: Hundreds of print-ready codes from a CSV" },
+      {
+        type: "p",
+        text: "For labels, tables, assets or products, you usually need one image file per row, named so you can find it. EndureQR's [bulk QR code generator](/bulk-qr-code-generator) does that from a CSV:",
+      },
+      {
+        type: "ol",
+        items: [
+          "Put three columns in your sheet with these headings: **name**, **destination** (the link) and, if you like, **folder**.",
+          "Choose **File**, then **Save As** (or **Save a Copy**), and pick **CSV UTF-8**.",
+          "Upload the file on the bulk page and check the rows. You can upload up to 500 rows at a time.",
+          "Download a ZIP with one print-ready SVG per row, named after the row, plus a CSV that matches each name to its short link.",
+        ],
+      },
+      {
+        type: "p",
+        text: "These are [dynamic codes](/dynamic-qr-code-generator), so you can change where any of them points after printing and see its scans. Bulk creation is part of EndureQR Pro ($29 a year). If you cancel, the codes keep redirecting.",
+      },
+      { type: "h2", id: "contents", text: "What to put in the cells" },
+      {
+        type: "table",
+        head: ["You want the scan to...", "Put this in the cell", "Notes"],
+        rows: [
+          ["Open a web page", "The full link, starting with https://", "Phones open it straight away."],
+          ["Show a product code or serial number", "The code itself, e.g. SKU-10442", "Phones show the text. Your stock app has to look it up."],
+          ["Join a WiFi network", "=\"WIFI:T:WPA;S:\"&B2&\";P:\"&C2&\";;\" with the network name in B and the password in C", "Don't send WiFi passwords through method 2. Use the [WiFi QR code generator](/qr-code-generator/wifi)."],
+          ["Save a contact", "Use the [vCard generator](/qr-code-generator/vcard) instead", "A vCard is too long and fiddly to build in a formula."],
+        ],
+      },
+      { type: "h2", id: "scan", text: "Check the codes before you print" },
+      {
+        type: "ul",
+        items: [
+          "Scan a few rows at random, including the longest link, with a phone camera.",
+          "Print at least 2 cm (0.8 in) wide. Longer links need more; the [QR code size calculator](/qr-code-size-calculator) gives the exact size.",
+          "Keep the code dark on a light background, with a blank margin around it.",
+          "If you shrink a column of formula codes to fit a page, check that the smallest still scans.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Does Excel have a QR code generator?",
+        a: "No. Excel has no QR code function. You can paste a cell into a free generator, use the IMAGE function with a QR image service in Microsoft 365, or upload a CSV to a bulk generator.",
+      },
+      {
+        q: "What is the Excel formula for a QR code?",
+        a: "In Excel for Microsoft 365 on Windows: =IMAGE(\"https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=\"&ENCODEURL(A2)). On a Mac or in Excel for the web, replace ENCODEURL with SUBSTITUTE functions, because ENCODEURL isn't available there.",
+      },
+      {
+        q: "Why doesn't the IMAGE formula work in my Excel?",
+        a: "IMAGE is only in Excel for Microsoft 365, Excel 2024 and Excel for the web. In Excel 2021, 2019 or 2016, make the codes in a generator and insert them as pictures, or use a CSV upload.",
+      },
+      {
+        q: "Does the same formula work in Google Sheets?",
+        a: "Google Sheets also has IMAGE and ENCODEURL, so the Windows version of the formula works there. Make the rows taller to see the codes.",
+      },
+      {
+        q: "Can I make QR codes for a whole list of links at once?",
+        a: "Yes. Fill the IMAGE formula down the column to see them in the sheet, or save the list as a CSV with name and destination columns and upload it to a bulk generator for print-ready files.",
+      },
+    ],
+    relatedTools: ["url", "text", "wifi"],
   },
 ];

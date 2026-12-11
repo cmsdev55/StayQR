@@ -109,6 +109,10 @@ export function SiteFooter() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="https://twelve.tools/badge1-light.svg" alt="Featured on Twelve Tools" width={148} height={40} />
               </a>
+              <a href="https://startupfa.me/s/endureqr?utm_source=endureqr.com" target="_blank">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="https://startupfa.me/badges/featured-badge-small.webp" alt="EndureQR - Featured on Startup Fame" width={224} height={36} />
+              </a>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:col-span-5 lg:grid-cols-5">

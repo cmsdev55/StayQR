@@ -3,7 +3,7 @@
  * optional frame + label composited into one file. Nothing leaves the browser.
  */
 import type QRCodeStyling from "qr-code-styling";
-import { stylingOptions, type QrDesign } from "@/lib/qr-design";
+import { TRANSPARENT, isTransparent, solidBg, stylingOptions, type QrDesign } from "@/lib/qr-design";
 
 export type ExportFormat = "png" | "svg" | "jpeg" | "pdf";
 export const EXPORT_FORMATS: { value: ExportFormat; label: string; hint: string }[] = [
@@ -17,8 +17,16 @@ export const EXPORT_SIZES = [512, 1024, 2048, 4096];
 const QR_BASE = 1000; // internal SVG units for the code itself
 const FONT = "Helvetica, Arial, sans-serif"; // available when an SVG is rasterised as an image
 
+/**
+ * Circle frame: the square code sits in a light disc with a ring in the code colour. The disc's
+ * inner radius (672) leaves about 4 modules of clear space beyond the code's corners on the
+ * diagonal (the code's dark area is ~822 of its 1000 units with the default quiet zone).
+ */
+export const CIRCLE = { size: 1400, ring: 28, inner: 672, textY: 1275 } as const;
+
 /** Frame geometry in SVG units; the HTML preview mirrors these ratios. */
 export function frameLayout(frame: QrDesign["frame"]) {
+  if (frame === "circle") return { pad: (CIRCLE.size - QR_BASE) / 2, label: 0, width: CIRCLE.size, height: CIRCLE.size };
   const pad = frame === "none" || !frame ? 0 : 60;
   const label = frame === "none" || !frame ? 0 : 190;
   return { pad, label, width: QR_BASE + pad * 2, height: QR_BASE + pad * 2 + label };
@@ -43,19 +51,32 @@ const escapeXml = (s: string) => s.replace(/[<>&"']/g, (c) => ({ "<": "&lt;", ">
 
 /** Full artwork (frame + code + label) as one standalone SVG. */
 export async function artworkSvg(data: string, design: QrDesign): Promise<{ svg: string; width: number; height: number }> {
-  const inner = await codeSvg(data, design);
   const frame = design.frame ?? "none";
+  // in a circle the disc is the background: a square one would poke out past the ring
+  const inner = await codeSvg(data, frame === "circle" ? { ...design, bg: TRANSPARENT } : design);
   if (frame === "none") return { svg: inner, width: QR_BASE, height: QR_BASE };
   const { pad, label, width, height } = frameLayout(frame);
   // place the code inside the frame as a plain group (nested <svg> trips up some editors' renderers)
   const body = inner.replace(/^[\s\S]*?<svg\b[^>]*>/, "").replace(/<\/svg>\s*$/, "");
   const nested = `<g transform="translate(${pad} ${pad})">${body}</g>`;
   const text = escapeXml((design.frameLabel || "Scan me").slice(0, 28));
-  const fg = design.fg, bg = design.bg;
+  const fg = design.fg;
+  // label and circle frames keep a transparent background; box/pill need a solid panel or the
+  // code would sit on the frame colour and stop scanning, so they use white there
+  const bg = frame === "box" || frame === "pill" ? solidBg(design.bg) : design.bg;
   const r = frame === "pill" ? 120 : 64;
+  // "transparent" is not understood by every SVG editor: leave the shape unfilled instead
+  const fill = isTransparent(bg) ? "none" : bg;
   const parts: string[] = [];
-  if (frame === "label") {
-    parts.push(`<rect width="${width}" height="${height}" rx="${r}" fill="${bg}"/>`);
+  if (frame === "circle") {
+    const c = CIRCLE.size / 2;
+    // longer labels shrink so they fit the chord of the disc under the code
+    const fs = Math.min(72, Math.round(540 / ((design.frameLabel || "Scan me").slice(0, 28).length * 0.66)));
+    parts.push(`<circle cx="${c}" cy="${c}" r="${CIRCLE.inner + CIRCLE.ring / 2}" fill="${fill}" stroke="${fg}" stroke-width="${CIRCLE.ring}"/>`);
+    parts.push(nested);
+    parts.push(`<text x="${c}" y="${CIRCLE.textY}" font-family="${FONT}" font-weight="700" font-size="${fs}" fill="${fg}" text-anchor="middle" dominant-baseline="middle" letter-spacing="2">${text}</text>`);
+  } else if (frame === "label") {
+    parts.push(`<rect width="${width}" height="${height}" rx="${r}" fill="${fill}"/>`);
     parts.push(nested);
     parts.push(`<text x="${width / 2}" y="${QR_BASE + pad * 2 + label * 0.52}" font-family="${FONT}" font-weight="700" font-size="96" fill="${fg}" text-anchor="middle" dominant-baseline="middle" letter-spacing="2">${text}</text>`);
   } else {
@@ -132,7 +153,8 @@ export async function exportQr(data: string, design: QrDesign, format: ExportFor
   const { svg, width, height } = await artworkSvg(data, design);
   if (format === "svg") return new Blob([svg], { type: "image/svg+xml" });
   if (format === "png") return rasterise(svg, width, height, size, "image/png", design.bg);
-  const jpeg = await rasterise(svg, width, height, size, "image/jpeg", design.bg);
+  // JPEG (and the PDF built from it) has no alpha channel: transparent becomes white
+  const jpeg = await rasterise(svg, width, height, size, "image/jpeg", solidBg(design.bg));
   if (format === "jpeg") return jpeg;
   return pdfFromJpeg(new Uint8Array(await jpeg.arrayBuffer()), size, Math.round((size * height) / width));
 }

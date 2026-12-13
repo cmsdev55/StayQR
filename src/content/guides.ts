@@ -737,14 +737,14 @@ const GUIDES_CORE: Guide[] = [
   // ── 6. Design best practices ────────────────────────────────────────
   {
     slug: "qr-code-design-best-practices",
-    title: "QR code design best practices: logos, colours, frames",
-    h1: "QR code design best practices: custom codes that still scan",
+    title: "QR code design: logos, colours, round codes, frames",
+    h1: "QR code design best practices: custom and round codes that still scan",
     description:
-      "Design a custom QR code with a logo that still scans: strong contrast, a light background, a logo under 25% of the width, clear frames and real phone tests.",
+      "Design a custom or round QR code that still scans: strong contrast, a light background, a small logo, round dots and circle frames, and real phone tests.",
     category: "Design",
     published: "2026-10-26",
-    updated: "2026-11-23",
-    readMinutes: 6,
+    updated: "2026-12-13",
+    readMinutes: 8,
     summary:
       "A branded QR code can look good and scan first time. The trick is knowing which design choices are safe and which ones quietly break the code.",
     body: [
@@ -811,23 +811,62 @@ const GUIDES_CORE: Guide[] = [
         type: "p",
         text: "Whatever style you choose, apply it evenly to every module. Mixing shapes inside one code makes the pattern harder to read.",
       },
-      { type: "h2", id: "round-qr-codes", text: "Can a QR code be round or circular?" },
+      { type: "h2", id: "round-qr-codes", text: "How to make a round QR code" },
       {
         type: "p",
-        text: "The code itself is always a square grid: scanners find it by its three square corner markers. A \"round\" or circular QR code is a square code placed inside a circle, with a coloured ring or decoration filling the space around it. It scans as long as the real code keeps its four-module quiet zone and nothing decorative touches the corner markers.",
+        text: "A QR code is always a square grid underneath: phones find it by its three square corner markers and read the modules in rows and columns. A \"round QR code\" is that square grid drawn with round shapes, placed inside a circle, or both. All three versions below scan, because none of them changes the grid itself.",
       },
+      {
+        type: "figure",
+        src: "/guides/round-qr-code-styles.webp",
+        alt: "The same QR code three ways: with rounded modules, with dot modules and circular corner markers, and inside a circle frame with the words Scan me",
+        width: 1600,
+        height: 620,
+        caption: "Three ways to make a round QR code, all made with the free EndureQR generator. Test yours on two phones before printing.",
+      },
+      {
+        type: "table",
+        head: ["Round look", "Settings in EndureQR", "How safe"],
+        rows: [
+          ["**Rounded modules**", "Style → Modules: **Rounded** or **Soft**", "Very safe: keeps almost all the dark area of a square module"],
+          ["**Dots and circular corners**", "Style → Modules: **Dots**, Corners: **Circle**", "Usually fine at normal sizes, but dots leave more light space: test small prints, and in our tests simple decoder software misread dots more often than rounded modules"],
+          ["**Circle frame**", "Logo and frame → Frame: **Circle**", "Safe: the code stays square inside a light disc with a ring and your call to action"],
+        ],
+      },
+      {
+        type: "ol",
+        items: [
+          "Open the free [QR code generator](/qr-code-generator/url) and enter your link or content.",
+          "Under **Style**, set **Modules** to **Dots** and **Corners** to **Circle** for the roundest pattern.",
+          "Under **Logo and frame**, choose the **Circle** frame and type a short call to action, such as \"Scan for the menu\".",
+          "Download **SVG** for print or **PNG** for screens. Around the circle the PNG is transparent, so the round code sits cleanly on any design.",
+          "Scan the downloaded file, then a printed proof, with two phones.",
+        ],
+      },
+      { type: "h3", text: "How big should a round QR code be?" },
+      {
+        type: "p",
+        text: "The circle has to be wider than the code it holds. The square's corners reach out to the edge, so a circle that fits around a code plus its clear margin is about 1.4 times the code's width. In EndureQR's Circle frame the code takes up 1000 of the disc's 1400 units, which leaves about 4 modules of clear space past each corner marker. So if the code itself needs to be 3 cm wide, plan a circle about 4.2 cm across. For the code's own minimum size, use the [QR code size guide](/guides/qr-code-size-for-printing).",
+      },
+      { type: "h3", text: "Round QR code mistakes that stop scanning" },
       {
         type: "ul",
         items: [
-          "**Rounded dots and corners** give a softer, circular look without changing the grid. Choose them in the [free QR code generator](/qr-code-generator).",
-          "**A circular frame** works best as a plain light disc behind the code, sized so the code's margin stays clear.",
-          "**Avoid fake modules near the code.** Random dots that look like modules can confuse scanners if they sit inside the quiet zone.",
+          "**Cropping the code into a circle.** Cutting off the square's corners removes the corner markers. The code must sit fully inside the circle.",
+          "**Fake modules around the code.** Some designs fill the circle with random decorative dots. If they come within the 4-module quiet zone, phones can mistake them for part of the code. Keep the space between the code and the ring plain.",
+          "**Tiny dots at small sizes.** Dot modules leave more light space between them. Below about 2.5 cm, test carefully or switch to rounded modules.",
+          "**Unusual corner shapes.** Scanners look for a dark ring, a light ring and a dark centre. Circles and rounded squares work. Stars, hearts and broken rings can confuse older scanners.",
+          "**A light ring on a dark circle.** The disc behind the code must be light. If your brand look is dark, make the ring dark and keep the inside white.",
         ],
+      },
+      {
+        type: "tip",
+        text: "Need a round code on a coloured or dark design? Keep the background **White**, choose the **Circle** frame and download a PNG. The disc gives the code its own light panel, and the space around it is transparent. Our [transparent QR code guide](/guides/transparent-qr-code) explains which formats keep transparency.",
       },
       { type: "h2", id: "background-colour", text: "What background colour can a QR code have?" },
       {
         type: "p",
-        text: "A light one. The background can be a pale tint of your brand colour, such as light blue, cream or soft grey, as long as the modules are clearly darker. If your design is dark, don't print the code straight onto it: put the code on a white or very light panel at least as wide as the quiet zone. Transparent PNGs need the same care, because the code takes on whatever colour sits behind it.",
+        text: "A light one. The background can be a pale tint of your brand colour, such as light blue, cream or soft grey, as long as the modules are clearly darker. If your design is dark, don't print the code straight onto it: put the code on a white or very light panel at least as wide as the quiet zone. [Transparent QR codes](/guides/transparent-qr-code) need the same care, because the code takes on whatever colour sits behind it.",
       },
       { type: "h2", id: "frames-and-calls-to-action", text: "Does a QR code need a call to action?" },
       {
@@ -889,6 +928,14 @@ const GUIDES_CORE: Guide[] = [
       {
         q: "Does adding a logo make a QR code harder to scan?",
         a: "A small, well-placed logo usually does not. Problems start when the logo is too large, covers the corner squares or blends into the modules around it.",
+      },
+      {
+        q: "Can a QR code be round?",
+        a: "Yes. The grid stays square, but you can draw it with round dots and circular corner markers, or place it inside a circle frame. Keep the whole square inside the circle and leave a clear margin around it.",
+      },
+      {
+        q: "Do round QR codes scan as well as square ones?",
+        a: "Usually, yes: phone cameras read rounded modules and a circle frame like a square code. Small dot modules are less forgiving, especially in small prints, so test a printed proof on two phones before a big print run.",
       },
       {
         q: "Should a QR code have a white border?",

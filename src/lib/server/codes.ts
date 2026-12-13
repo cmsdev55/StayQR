@@ -1,6 +1,6 @@
 import "server-only";
 import type { DashCode, Folder } from "@/lib/dashboard-types";
-import { CORNER_STYLES, DEFAULT_DESIGN, DOT_STYLES, ECL_LEVELS, FRAME_STYLES, type QrDesign } from "@/lib/qr-design";
+import { CORNER_STYLES, DEFAULT_DESIGN, DOT_STYLES, ECL_LEVELS, FRAME_STYLES, TRANSPARENT, type QrDesign } from "@/lib/qr-design";
 import { newSlug } from "@/lib/slug";
 import { db } from "./db";
 import { env, shortHost } from "./env";
@@ -45,7 +45,7 @@ export function cleanDesign(d: Partial<QrDesign> | null | undefined): QrDesign {
     dots: oneOf(d?.dots, DOT_STYLES, DEFAULT_DESIGN.dots),
     corners: oneOf(d?.corners, CORNER_STYLES, DEFAULT_DESIGN.corners),
     fg: hex(d?.fg, DEFAULT_DESIGN.fg),
-    bg: hex(d?.bg, DEFAULT_DESIGN.bg),
+    bg: d?.bg === TRANSPARENT ? TRANSPARENT : hex(d?.bg, DEFAULT_DESIGN.bg),
   };
   if (typeof d?.logo === "string" && /^data:image\/(png|jpeg|webp|svg\+xml);base64,/.test(d.logo) && d.logo.length <= 300_000) {
     out.logo = d.logo;

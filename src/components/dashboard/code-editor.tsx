@@ -218,7 +218,7 @@ export function CodeEditor({ code, folders, plan, shortHost }: { code: DashCode 
                   </div>
                   <div className="flex flex-col gap-2">
                     <p className="text-body-sm font-medium text-fg">Frame</p>
-                    <SegmentedToggle label="Frame" size="sm" options={FRAME_STYLES} value={draft.design.frame ?? "none"} onChange={(f) => setDesign("frame")(f as FrameStyle)} />
+                    <SegmentedToggle label="Frame" size="sm" className="w-full max-w-sm [&>button]:flex-1 [&>button]:justify-center [&>button]:px-1" options={FRAME_STYLES} value={draft.design.frame ?? "none"} onChange={(f) => setDesign("frame")(f as FrameStyle)} />
                     {draft.design.frame && draft.design.frame !== "none" && (
                       <Input size="sm" label="Frame text" value={draft.design.frameLabel ?? "Scan me"} maxLength={28} onChange={(e) => setDesign("frameLabel")(e.target.value)} />
                     )}
@@ -264,7 +264,7 @@ export function CodeEditor({ code, folders, plan, shortHost }: { code: DashCode 
           {/* Preview */}
           <aside className="flex flex-col gap-4 lg:sticky lg:top-24" aria-label="Preview">
             <div className="rounded-md border border-line bg-bg-raised p-5">
-              <FramedPreview design={draft.design} sweep={0}>
+              <FramedPreview design={draft.design} sweep={0} codeSize={200}>
                 <QrPreview ref={preview} data={shortUrl} design={draft.design} size={200} placeholder={[]} />
               </FramedPreview>
               <div className="mt-5 flex items-center gap-2 rounded-sm border border-line bg-bg px-3 py-2">

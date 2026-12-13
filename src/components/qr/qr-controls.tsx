@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState } from "react";
-import type { CornerStyle, DotStyle } from "@/lib/qr-design";
+import { swatchCss, type CornerStyle, type DotStyle } from "@/lib/qr-design";
 import { cn } from "@/lib/utils";
 
 /**
@@ -72,7 +72,7 @@ export function SwatchPicker({
               onClick={() => onChange(s.value)}
               className={cn("relative grid place-items-center rounded-full transition-transform duration-fast ease-stay hover:scale-105", size)}
             >
-              <span className="size-full rounded-full shadow-[inset_0_0_0_1px_var(--border-strong)]" style={{ background: s.value }} />
+              <span className="size-full rounded-full shadow-[inset_0_0_0_1px_var(--border-strong)]" style={{ background: swatchCss(s.value) }} />
             </button>
           );
         })}
@@ -89,7 +89,7 @@ export function SwatchPicker({
           />
           <input
             type="color"
-            value={value}
+            value={/^#[0-9a-f]{6}$/i.test(value) ? value : "#FFFFFF"}
             onChange={(e) => onChange(e.target.value.toUpperCase())}
             className="absolute inset-0 cursor-pointer opacity-0"
             aria-label={`${label}: custom colour`}

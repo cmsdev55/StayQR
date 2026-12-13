@@ -2643,4 +2643,144 @@ export const GUIDES_USES: Guide[] = [
     ],
     relatedTools: ["url", "text", "wifi"],
   },
+  {
+    slug: "transparent-qr-code",
+    title: "Transparent background QR code: free PNG and SVG",
+    h1: "How to make a QR code with a transparent background",
+    description:
+      "Make a free QR code with a transparent background as a PNG or SVG, no sign-up. See which formats keep transparency and which surfaces it still scans on.",
+    category: "Design",
+    published: "2026-12-13",
+    updated: "2026-12-13",
+    readMinutes: 6,
+    summary:
+      "A transparent QR code has no white box around it, so it sits cleanly on a flyer, slide or packaging design. Here's how to make one free, which file formats keep the transparency, and where it will and won't scan.",
+    body: [
+      {
+        type: "p",
+        text: "To make a QR code with a transparent background, open the free [QR code generator](/qr-code-generator/url), enter your link, and under **Colour** pick **Transparent** as the background. Download it as **PNG** or **SVG**: both keep the transparency. JPEG and PDF can't, so they come out on white. Then place the code only on a light, plain part of your design, because the code now shows whatever sits behind it.",
+      },
+      { type: "h2", id: "how-to-make-one", text: "How to make a transparent QR code, step by step" },
+      {
+        type: "ol",
+        items: [
+          "Open the [EndureQR generator](/qr-code-generator/url) and choose what the code should open: a link, [WiFi](/qr-code-generator/wifi), a contact card or plain text.",
+          "Under **Style**, pick the module and corner shapes. Rounded modules look softer on a coloured design.",
+          "Under **Colour**, set **Code** to a dark colour and **Background** to **Transparent** (the chequered swatch). The preview shows a chequerboard where the background will be see-through.",
+          "Optional: add a logo or a **Label** or **Circle** frame. Both keep the transparent background. The **Box** and **Pill** frames put the code on a white panel, because the code would vanish against the solid frame colour otherwise.",
+          "Pick **PNG** for documents, slides and the web, or **SVG** for print and design software. Download. There's no sign-up and no watermark.",
+          "Place the code in your design, then scan it from the finished file or a printed proof with two different phones.",
+        ],
+      },
+      {
+        type: "tip",
+        text: "The generator shows a warning under the colour swatches when the background is transparent. That's a reminder, not an error: the code is fine, it just needs a light surface behind it.",
+      },
+      { type: "h2", id: "file-formats", text: "Which file formats keep a transparent background?" },
+      {
+        type: "p",
+        text: "Transparency is stored in the file itself, so the format you download decides whether it survives.",
+      },
+      {
+        type: "table",
+        head: ["Format", "Transparent?", "Best for"],
+        rows: [
+          ["**PNG**", "Yes", "Word, Google Docs, PowerPoint, Canva, websites, email signatures"],
+          ["**SVG**", "Yes", "Print shops, Illustrator, Figma, Inkscape: scales to any size without blur"],
+          ["**JPEG**", "No: saved on white", "Photos and places where file size matters more than transparency"],
+          ["**PDF** (from EndureQR)", "No: saved on white", "Sending a ready-to-print file to a print shop"],
+        ],
+      },
+      {
+        type: "p",
+        text: "If you open a transparent PNG in an app and see a white box, the app is usually showing a white page behind it, not adding one. Move the code over a coloured shape to check. If a print shop asks for a PDF with a transparent code, send them the SVG instead: their software can place it into the final PDF.",
+      },
+      { type: "h2", id: "will-it-scan", text: "Will a transparent QR code still scan?" },
+      {
+        type: "p",
+        text: "Yes, if the surface behind it is light and plain. A phone reads the code by comparing dark modules with the light space between them. With a transparent background, that light space is whatever your design has there. A clean white or pale area works perfectly. A dark colour, a photo or a pattern does not.",
+      },
+      {
+        type: "p",
+        text: "Contrast is the number to check. The table shows the contrast ratio between a near-black code (#0B0D12) and different backgrounds, using the same formula as the web's [WCAG colour contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) rules. The EndureQR generator warns below 3:1. For print, aim for 7:1 or more.",
+      },
+      {
+        type: "table",
+        head: ["Surface behind the code", "Contrast with a black code", "Verdict"],
+        rows: [
+          ["White #FFFFFF", "19.4 : 1", "Ideal"],
+          ["Cream #FEF3C7", "17.5 : 1", "Ideal"],
+          ["Pale blue #E0F2FE", "16.9 : 1", "Ideal"],
+          ["Light grey #D1D5DB", "13.2 : 1", "Good"],
+          ["Mid grey #9CA3AF", "7.7 : 1", "OK in good light; test it"],
+          ["Dark grey #4B5563", "2.6 : 1", "Too low: put the code on a light panel"],
+          ["Navy #1E3A8A", "1.9 : 1", "Too low: put the code on a light panel"],
+          ["A photo, pattern or texture", "Varies across the code", "Avoid"],
+        ],
+      },
+      {
+        type: "p",
+        text: "We also placed one of our transparent codes over a busy, photo-like pattern of light and dark blocks. Even as a perfect digital image, with no camera blur or glare, the decoder could not read it. Plain backgrounds of every colour in the table decoded from the clean file. On a real phone, low contrast fails first, so treat the table as the limit, not the target.",
+      },
+      {
+        type: "ul",
+        items: [
+          "**Keep the quiet zone clear.** The code needs a margin of about 4 modules of plain, light background on every side. With a transparent code, nothing in your design should cross into that margin.",
+          "**Don't invert it on a dark design.** A light-coloured code on a dark background, often called an inverted code, fails on some older phones and scanner apps. On a dark design, add a white panel behind a dark code instead.",
+          "**Check the whole area, not just the centre.** A gradient behind the code can be light on one side and too dark on the other.",
+        ],
+      },
+      { type: "h2", id: "dark-backgrounds", text: "What about a dark or photo background?" },
+      {
+        type: "p",
+        text: "Don't print the code straight onto it. Give the code its own light panel: a white rectangle, a rounded box or a circle, at least as big as the code plus its quiet zone. In EndureQR, keep the background **White** and pick the **Circle**, **Box** or **Pill** frame, then download a PNG: the frame carries its own light panel, and everything outside the frame (around the circle, past the rounded corners) stays transparent, so the code sits neatly on a dark or busy design. Our [QR code design guide](/guides/qr-code-design-best-practices) covers colours and frames in more detail.",
+      },
+      { type: "h2", id: "in-other-apps", text: "Using a transparent QR code in Canva, Word and Google Docs" },
+      {
+        type: "ul",
+        items: [
+          "**Canva:** upload the PNG or SVG with **Uploads**, then drag it onto your design. Canva keeps the transparency of an uploaded file on the free plan. Downloading your whole Canva design with a transparent background is a paid feature, per [Canva's help page](https://www.canva.com/help/transparent-background/). See our [Canva QR code guide](/guides/qr-code-in-canva) for the rest.",
+          "**Word and PowerPoint:** insert the PNG with **Insert → Pictures**. Set the picture to **In Front of Text** in Word if you want it to sit over a coloured shape.",
+          "**Google Docs and Slides:** use **Insert → Image → Upload from computer**. Slides is the easier of the two for placing a code on a coloured background.",
+          "**Websites and email:** use the PNG. Some email apps switch to dark mode and swap a white page for a dark one, which can hide a transparent code. In email, a code with a white background is the safer choice.",
+        ],
+      },
+      {
+        type: "p",
+        text: "If you want words next to the code, such as \"Scan for the menu\", see [how to add text to a QR code](/guides/add-text-to-qr-code). For print sizes, the [QR code size guide](/guides/qr-code-size-for-printing) has a table by scanning distance.",
+      },
+      { type: "h2", id: "remove-background", text: "Can I remove the background from a QR code I already have?" },
+      {
+        type: "p",
+        text: "You can, but it's usually quicker to make a new one. Background removal tools work on photos and often leave a faint white edge around each module or eat into the corners of the code. If you have the original link or text, paste it into the generator and download a clean transparent PNG or SVG. If the code is a dynamic one from another service, scan it to find the short link it uses, and make the new code from that same short link so its tracking keeps working.",
+      },
+      {
+        type: "tip",
+        text: "Static codes from EndureQR store your content in the pattern itself, so a transparent copy works the same as the original, forever. If you might change the destination later, a [dynamic QR code](/guides/static-vs-dynamic-qr-codes) lets you do that after printing.",
+      },
+    ],
+    faq: [
+      {
+        q: "How do I make a QR code with a transparent background for free?",
+        a: "Open the EndureQR generator, enter your link, choose Transparent as the background colour and download a PNG or SVG. It's free, with no sign-up and no watermark.",
+      },
+      {
+        q: "Why does my transparent QR code have a white background?",
+        a: "Either the file is a JPEG or PDF, which can't store transparency, or the app is showing a white page behind it. Download a PNG or SVG and move it over a coloured shape to check.",
+      },
+      {
+        q: "Will a QR code with a transparent background scan?",
+        a: "Yes, on a light, plain surface. Keep the contrast between the code and whatever sits behind it high, keep 4 modules of clear space around it, and never place it over a photo or a dark colour.",
+      },
+      {
+        q: "Is PNG or SVG better for a transparent QR code?",
+        a: "Use PNG for documents, slides, websites and Canva. Use SVG for print and design software, because it stays sharp at any size.",
+      },
+      {
+        q: "Can I make a transparent QR code with a logo?",
+        a: "Yes. Upload the logo in the generator and keep the background set to Transparent. The generator switches to high error correction (H) so the code still scans with the logo in the middle.",
+      },
+    ],
+    relatedTools: ["url", "wifi", "vcard"],
+  },
 ];

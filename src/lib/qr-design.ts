@@ -3,7 +3,7 @@
 export type DotStyle = "square" | "rounded" | "extra-rounded" | "dots" | "classy";
 export type CornerStyle = "square" | "extra-rounded" | "dot";
 
-export type FrameStyle = "none" | "label" | "box" | "pill";
+export type FrameStyle = "none" | "label" | "box" | "pill" | "circle";
 export type Ecl = "L" | "M" | "Q" | "H";
 
 export type QrDesign = {
@@ -28,6 +28,7 @@ export const FRAME_STYLES: { value: FrameStyle; label: string }[] = [
   { value: "label", label: "Label" },
   { value: "box", label: "Box" },
   { value: "pill", label: "Pill" },
+  { value: "circle", label: "Circle" },
 ];
 
 export const ECL_LEVELS: { value: Ecl; label: string; hint: string }[] = [
@@ -65,8 +66,17 @@ export const FG_SWATCHES = [
   { value: "#7C2D12", label: "Rust" },
 ];
 
+/** Background value for a see-through PNG/SVG (JPEG and PDF have no transparency: they get white). */
+export const TRANSPARENT = "transparent";
+export const isTransparent = (c: string) => c.toLowerCase() === TRANSPARENT;
+/** CSS background for showing a colour on screen: a checkerboard stands in for transparent. */
+export const swatchCss = (c: string) => (isTransparent(c) ? "repeating-conic-gradient(#d4d4d8 0% 25%, #ffffff 0% 50%) 50% / 12px 12px" : c);
+/** A solid colour to use where transparency is impossible (JPEG, PDF, framed panels). */
+export const solidBg = (c: string) => (isTransparent(c) ? "#FFFFFF" : c);
+
 export const BG_SWATCHES = [
   { value: "#FFFFFF", label: "White" },
+  { value: TRANSPARENT, label: "Transparent" },
   { value: "#F5F6F2", label: "Paper" },
   { value: "#FEF3C7", label: "Cream" },
   { value: "#E0F2FE", label: "Sky" },
@@ -82,6 +92,11 @@ function lum(hex: string) {
 
 /** Warn when a code may not scan: low contrast, or light modules on a dark ground. */
 export function scanWarning(fg: string, bg: string): string | null {
+  if (isTransparent(bg)) {
+    // the code borrows whatever is behind it: judge the code colour against a white page
+    if (lum(fg) > 0.35) return "Light code on a transparent background: it will only scan on a dark surface, and some phones can't read light-on-dark.";
+    return "Transparent background: place it only on a light, plain surface, never on a photo or a dark colour.";
+  }
   const a = lum(fg), b = lum(bg);
   const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
   if (ratio < 3) return "Low contrast: this code may not scan.";
@@ -102,6 +117,7 @@ export function stylingOptions(data: string, d: QrDesign, size: number, margin =
     dotsOptions: { type: d.dots, color: d.fg },
     cornersSquareOptions: { type: d.corners, color: d.fg },
     cornersDotOptions: { type: d.corners === "dot" ? ("dot" as const) : ("square" as const), color: d.fg },
-    backgroundOptions: { color: d.bg },
+    // an empty colour makes qr-code-styling skip the background rect entirely
+    backgroundOptions: { color: isTransparent(d.bg) ? "" : d.bg },
   };
 }

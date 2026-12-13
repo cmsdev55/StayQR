@@ -18,11 +18,14 @@ import {
   FRAME_STYLES,
   effectiveEcl,
   scanWarning,
+  isTransparent,
+  solidBg,
+  swatchCss,
   type Ecl,
   type FrameStyle,
   type QrDesign,
 } from "@/lib/qr-design";
-import { EXPORT_FORMATS, EXPORT_SIZES, downloadQr, frameLayout, type ExportFormat } from "@/lib/qr-export";
+import { CIRCLE, EXPORT_FORMATS, EXPORT_SIZES, downloadQr, frameLayout, type ExportFormat } from "@/lib/qr-export";
 import { QR_TYPES, qrType, type FieldDef, type QrTypeSlug, type Values } from "@/lib/qr-types";
 import { cn } from "@/lib/utils";
 
@@ -220,7 +223,7 @@ export function GeneratorApp({
 
             <div>
               <p className="mb-3 text-body-sm font-medium text-fg">Frame</p>
-              <SegmentedToggle label="Frame" size="sm" options={FRAME_STYLES} value={design.frame ?? "none"} onChange={(f) => style("frame")(f as FrameStyle)} />
+              <SegmentedToggle label="Frame" size="sm" className="w-full max-w-sm [&>button]:flex-1 [&>button]:justify-center [&>button]:px-1" options={FRAME_STYLES} value={design.frame ?? "none"} onChange={(f) => style("frame")(f as FrameStyle)} />
               {framed && (
                 <Input
                   className="mt-4"
@@ -322,6 +325,7 @@ export function GeneratorApp({
           <p className="text-[12px] text-fg-subtle">
             {EXPORT_FORMATS.find((f) => f.value === format)?.hint}
             {format === "svg" ? " · scales to any size" : ""}
+            {isTransparent(design.bg) && (format === "jpeg" || format === "pdf") ? " · no transparency in this format: saved on white (pick PNG or SVG)" : ""}
           </p>
           <p className="sr-only" aria-live="polite">
             {downloaded ? `Downloaded ${downloaded}` : ""}
@@ -367,25 +371,46 @@ export function GeneratorApp({
 }
 
 /** HTML mirror of the exported frame (same ratios as frameLayout in qr-export). */
-export function FramedPreview({ design, sweep, children }: { design: QrDesign; sweep: number; children: React.ReactNode }) {
+export function FramedPreview({ design, sweep, codeSize = 224, children }: { design: QrDesign; sweep: number; codeSize?: number; children: React.ReactNode }) {
   const frame = design.frame ?? "none";
+  if (frame === "circle") {
+    // mirror of the CIRCLE geometry in qr-export: the code (plus its 6px panel) is 1000/1400 of the disc
+    const d = Math.round((codeSize + 12) * (CIRCLE.size / 1000));
+    const k = d / CIRCLE.size;
+    const text = (design.frameLabel || "Scan me").slice(0, 28);
+    return (
+      <div
+        className="relative mx-auto mt-6 grid place-items-center overflow-hidden rounded-full transition-colors duration-base ease-stay"
+        style={{ width: d, height: d, background: swatchCss(design.bg), boxShadow: `inset 0 0 0 ${Math.max(2, Math.round(CIRCLE.ring * k))}px ${design.fg}` }}
+      >
+        <div className="rounded-[10px] p-[6px]">{children}</div>
+        <p
+          className="absolute inset-x-0 text-center font-bold tracking-[0.04em]"
+          style={{ top: CIRCLE.textY * k, transform: "translateY(-50%)", color: design.fg, fontSize: Math.min(72, 540 / (text.length * 0.66)) * k, fontFamily: "Helvetica, Arial, sans-serif" }}
+        >
+          {text}
+        </p>
+        {sweep > 0 && <span key={sweep} aria-hidden className="shine pointer-events-none absolute inset-0" />}
+      </div>
+    );
+  }
   const { label, width } = frameLayout(frame);
   const scale = 248 / width;
   const solid = frame === "box" || frame === "pill";
   return (
     <div
       className="relative mx-auto mt-6 w-fit overflow-hidden shadow-lg transition-colors duration-base ease-stay"
-      style={{ background: solid ? design.fg : design.bg, borderRadius: frame === "pill" ? 32 : 16 }}
+      style={{ background: solid ? design.fg : swatchCss(design.bg), borderRadius: frame === "pill" ? 32 : 16 }}
     >
       <div style={{ padding: frame === "none" ? 14 : 10 }}>
-        <div className="rounded-[10px] p-[6px]" style={{ background: design.bg }}>
+        <div className="rounded-[10px] p-[6px]" style={{ background: solid ? solidBg(design.bg) : swatchCss(design.bg) }}>
           {children}
         </div>
       </div>
       {frame !== "none" && (
         <p
           className="text-center font-bold tracking-[0.04em]"
-          style={{ color: solid ? design.bg : design.fg, fontSize: 20, lineHeight: `${Math.round(label * scale)}px`, fontFamily: "Helvetica, Arial, sans-serif", marginTop: -6 }}
+          style={{ color: solid ? solidBg(design.bg) : design.fg, fontSize: 20, lineHeight: `${Math.round(label * scale)}px`, fontFamily: "Helvetica, Arial, sans-serif", marginTop: -6 }}
         >
           {(design.frameLabel || "Scan me").slice(0, 28)}
         </p>

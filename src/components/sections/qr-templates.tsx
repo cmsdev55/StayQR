@@ -267,7 +267,8 @@ export function QrTemplates() {
   );
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12">
+    // what people type, upload or decode stays out of Clarity session recordings
+    <div data-clarity-mask="true" className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12">
       {/* print-only copy at true size, as a direct child of <body> so everything else can be display:none in print */}
       {mounted &&
         createPortal(

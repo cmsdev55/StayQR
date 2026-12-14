@@ -164,7 +164,8 @@ export function QrScanner() {
   };
 
   return (
-    <div className="grid gap-5 lg:grid-cols-2">
+    // what people type, upload or decode stays out of Clarity session recordings
+    <div data-clarity-mask="true" className="grid gap-5 lg:grid-cols-2">
       <div
         onDragOver={(e) => {
           e.preventDefault();

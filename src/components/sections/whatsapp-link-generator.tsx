@@ -65,7 +65,8 @@ export function WhatsAppLinkGenerator() {
     cn("rounded-sm border px-3 py-2 text-body-sm transition-colors", on ? "border-accent bg-glass-strong text-fg" : "border-line text-fg-muted hover:border-line-strong hover:text-fg");
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-12">
+    // what people type, upload or decode stays out of Clarity session recordings
+    <div data-clarity-mask="true" className="grid gap-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-12">
       <div className="glass flex flex-col gap-6 rounded-lg p-5 sm:p-7">
         <fieldset>
           <legend className="text-body-sm font-medium text-fg">Link type</legend>

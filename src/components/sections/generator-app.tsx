@@ -101,7 +101,8 @@ export function GeneratorApp({
   const framed = (design.frame ?? "none") !== "none";
 
   return (
-    <div className="mt-12 grid items-start gap-6 lg:mt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-8">
+    // what people type, upload or decode stays out of Clarity session recordings
+    <div data-clarity-mask="true" className="mt-12 grid items-start gap-6 lg:mt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-8">
       {/* ── Controls ── */}
       <div className="glass rounded-xl p-5 sm:p-8">
         <Step n={1} title="What should it open?">

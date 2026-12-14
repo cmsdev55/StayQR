@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CookieSettingsLink } from "@/components/analytics/clarity";
 import { PrivacySettingsLink } from "@/components/ads/privacy-settings-link";
 import { Logo } from "@/components/logo";
 import { Pausable } from "@/components/motion/pausable";
@@ -143,6 +144,7 @@ export function SiteFooter() {
             <Link href="/login" className="transition-colors hover:text-fg">Log in</Link>
             <Link href="/signup" className="transition-colors hover:text-fg">Sign up free</Link>
             <PrivacySettingsLink className="transition-colors hover:text-fg" />
+            <CookieSettingsLink className="transition-colors hover:text-fg" />
           </p>
           <p className="flex items-center gap-2">
             <span className="relative flex size-2">

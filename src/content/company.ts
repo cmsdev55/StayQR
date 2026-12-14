@@ -64,6 +64,7 @@ export const PROVIDERS = [
   { name: "Resend", role: "account emails (confirmation and password reset)" },
   { name: "Polar", role: "checkout, payments, tax and invoices (merchant of record)" },
   { name: "Google", role: "optional sign-in with a Google account, and AdSense advertising on the free generator and guide pages" },
+  { name: "Microsoft", role: "usage analytics on public pages (Microsoft Clarity)" },
 ];
 
 export const LEGAL_EFFECTIVE = "19 November 2026";

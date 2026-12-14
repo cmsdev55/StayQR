@@ -1,3 +1,4 @@
+import { Clarity } from "@/components/analytics/clarity";
 import { RevealObserver } from "@/components/motion/reveal-observer";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { SiteFooter } from "@/components/site-footer";
@@ -20,6 +21,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
       <SiteFooter />
       <SmoothScroll />
       <RevealObserver />
+      <Clarity />
     </>
   );
 }

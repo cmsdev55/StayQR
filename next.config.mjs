@@ -3,7 +3,8 @@ import bundleAnalyzer from "@next/bundle-analyzer";
 const withBundleAnalyzer = bundleAnalyzer({ enabled: process.env.ANALYZE === "true" });
 
 // Content-Security-Policy. Next's inline bootstrap scripts need 'unsafe-inline' (nonces would make every page
-// dynamic). Allowed third parties: Google AdSense + Funding Choices (ads, consent) and Lemon Squeezy (card overlay).
+// dynamic). Allowed third parties: Google AdSense + Funding Choices (ads, consent), Lemon Squeezy (card overlay)
+// and Microsoft Clarity (usage analytics).
 const isDev = process.env.NODE_ENV !== "production";
 const GOOGLE_ADS = [
   "https://pagead2.googlesyndication.com",
@@ -16,14 +17,16 @@ const GOOGLE_ADS = [
   "https://fundingchoicesmessages.google.com",
 ];
 const LEMON = ["https://app.lemonsqueezy.com", "https://*.lemonsqueezy.com"];
+// Microsoft Clarity (public pages, after consent where required): tag on www., script on scripts., uploads to *.clarity.ms/collect
+const CLARITY = ["https://*.clarity.ms"];
 const CSP = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} ${[...GOOGLE_ADS, ...LEMON].join(" ")}`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} ${[...GOOGLE_ADS, ...LEMON, ...CLARITY].join(" ")}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
   // data: lets qr-code-styling re-read an uploaded logo (a data URL) when it embeds it in the exported SVG
-  `connect-src 'self' data:${isDev ? " ws:" : ""} ${[...GOOGLE_ADS, ...LEMON].join(" ")}`,
+  `connect-src 'self' data:${isDev ? " ws:" : ""} ${[...GOOGLE_ADS, ...LEMON, ...CLARITY].join(" ")}`,
   `frame-src ${[...GOOGLE_ADS, ...LEMON].join(" ")}`,
   "worker-src 'self' blob:",
   "object-src 'none'",

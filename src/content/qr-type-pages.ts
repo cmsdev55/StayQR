@@ -331,7 +331,7 @@ export const QR_TYPE_PAGES: QrTypePage[] = [
     intro:
       "Make a free WhatsApp QR code that opens a chat with you, with a message already typed. The code stores a wa.me click-to-chat link containing your number in international format and an optional prefilled message. Scanning it opens a WhatsApp chat with you, without the person saving your number first. They can edit the message before tapping send. It works with personal and WhatsApp Business numbers, and opens in the browser if WhatsApp is not installed.",
     steps: [
-      { title: "Enter your WhatsApp number", body: "Type the number registered to WhatsApp, including the country code, for example +44 7700 900123. EndureQR removes spaces and the + for you." },
+      { title: "Enter your WhatsApp number", body: "Type the number registered to WhatsApp in international format: country code first, without the leading 0 of a local number, for example +44 7700 900123, not 07700 900123. EndureQR removes spaces, dashes and the + for you." },
       { title: "Write an opening message", body: "Add up to 300 characters, such as \"Hi, I'd like to book a table\". It's optional, and people can edit it before sending." },
       { title: "Style and test", body: "Add your colours, logo or a \"Scan me\" frame, then scan the preview and check WhatsApp opens a chat with the right number." },
       { title: "Download", body: "Save as PNG, JPEG, SVG or PDF, from 512 to 4096 px." },
@@ -347,6 +347,7 @@ export const QR_TYPE_PAGES: QrTypePage[] = [
       "Use a different message for each location, such as \"Hi, from the market stall\", so you can tell where each chat started.",
       "Make sure someone is watching the number before the code goes up. People expect a fast reply on WhatsApp.",
       "A long prefilled message makes the code denser. Keep it to a sentence and print the code at least 2.5 cm (1 in) wide.",
+      "Test with the phone's normal camera, not the camera inside WhatsApp. WhatsApp's in-app scanner only reads WhatsApp's own codes, so tell people to use their camera app.",
       "Need to change the message or number later? A dynamic code lets you edit where the code points after printing.",
     ],
     faq: [
@@ -356,10 +357,69 @@ export const QR_TYPE_PAGES: QrTypePage[] = [
       { q: "Does it work with WhatsApp Business?", a: "Yes. A wa.me link works with any WhatsApp number, personal or business." },
       { q: "Can I change the message after printing?", a: "Not on a free static code, because the link is stored in the pattern. A dynamic code (Pro from $3.99 a month) lets you change the destination after printing." },
       { q: "WhatsApp already has a QR code. Why make one here?", a: "WhatsApp's own code, in Settings next to your name, shares your profile, and resetting it in the app stops the old code working. A code made here is a wa.me link that opens a chat with your chosen message, and you can add your logo, colours and a frame, then download print-ready SVG or PDF." },
+      { q: "Is this WhatsApp QR code generator free?", a: "Yes. Making and downloading a WhatsApp QR code is free, with no sign-up and no watermark, and the code never expires or runs out of scans. You only pay if you want a dynamic code you can edit after printing." },
+      { q: "Why does the code say the phone number is invalid?", a: "The number is almost always in local format. A wa.me link needs the country code first and no leading 0, so 0300 1234567 in Pakistan becomes 923001234567. Also check the number is registered on WhatsApp." },
+      { q: "Can I scan it with the camera inside WhatsApp?", a: "No. WhatsApp's help centre says its in-app camera can only scan official WhatsApp QR codes. Scan a code made here with the phone's normal camera or Google Lens, and it opens the chat in WhatsApp." },
       { q: "Can I make a QR code for a WhatsApp group?", a: "Yes. In the group, open Group info, choose Invite via link and copy the link, then paste it into the URL QR code generator. Anyone who scans can ask to join or join directly, and resetting the link in WhatsApp switches the old code off." },
     ],
     related: ["sms", "phone", "facebook", "instagram"],
     inDepth: [
+      { type: "h2", id: "whatsapp-number-format", text: "Write your number in international format" },
+      {
+        type: "p",
+        text: "This is the mistake behind most WhatsApp QR codes that don't work. The link inside the code needs your full international number: the country code, then the number without the leading 0 you dial at home. Spaces, dashes and the + don't matter, because the generator removes them. If you type a local number starting with 0, the generator above warns you before you download.",
+      },
+      {
+        type: "table",
+        head: ["Country", "Written locally", "Type it as", "In the code"],
+        rows: [
+          ["Pakistan", "0300 1234567", "+92 300 1234567", "wa.me/923001234567"],
+          ["India", "098765 43210", "+91 98765 43210", "wa.me/919876543210"],
+          ["United Kingdom", "07700 900123", "+44 7700 900123", "wa.me/447700900123"],
+          ["United States / Canada", "(555) 123-4567", "+1 555 123 4567", "wa.me/15551234567"],
+          ["United Arab Emirates", "050 123 4567", "+971 50 123 4567", "wa.me/971501234567"],
+          ["Saudi Arabia", "050 123 4567", "+966 50 123 4567", "wa.me/966501234567"],
+          ["Nigeria", "0803 123 4567", "+234 803 123 4567", "wa.me/2348031234567"],
+        ],
+      },
+      {
+        type: "p",
+        text: "Two more things to watch. A UK number written as +44 (0) 7700 900123 must lose the (0). A number that starts with 00, such as 0044 7700 900123, is fine: the generator treats the 00 like a +.",
+      },
+      { type: "h2", id: "whatsapp-app-qr-code", text: "Where to find WhatsApp's own QR code" },
+      {
+        type: "p",
+        text: "WhatsApp has a QR code built in, and you may not need a generator at all. According to WhatsApp's help centre:",
+      },
+      {
+        type: "ul",
+        items: [
+          "**WhatsApp on Android:** tap More options (three dots) > **Settings**, then tap the QR code next to your name.",
+          "**WhatsApp on iPhone:** open **Settings** and tap the QR code next to your name.",
+          "**WhatsApp Business:** go to **Tools** > **Short link** > **View QR code**. You can turn on a default message of up to 140 characters, which customers can edit before sending.",
+        ],
+      },
+      {
+        type: "p",
+        text: "A personal code shares your contact, and WhatsApp warns that anyone you forward it to can add you by scanning it. Both kinds stop working if you reset the code in the app. Menu names change between app versions, so yours may look slightly different.",
+      },
+      { type: "h2", id: "whatsapp-app-vs-generator", text: "WhatsApp's QR code or one made here?" },
+      {
+        type: "table",
+        head: ["", "WhatsApp app code", "EndureQR generator"],
+        rows: [
+          ["Opens", "Your contact (personal) or a chat with your business (Business app)", "A chat with your number, personal or business"],
+          ["Prefilled message", "Business app only, up to 140 characters", "Personal or business number, up to 300 characters"],
+          ["Design", "WhatsApp's own layout", "Your colours, your logo and a frame with text such as \"Chat with us\""],
+          ["Download", "Image shared from the phone", "PNG, JPEG, SVG or PDF up to 4096 px, for sharp print"],
+          ["Stops working", "When you reset it in the app", "Never, while the number stays on WhatsApp"],
+          ["One code per location or poster", "No, one code per account", "Yes, a different message on each code"],
+        ],
+      },
+      {
+        type: "p",
+        text: "Use WhatsApp's code to let a friend add you in person. Use a generator for anything printed, or when you want each poster, table or flyer to start the chat with its own message.",
+      },
       { type: "h2", id: "whatsapp-link-only", text: "Need the WhatsApp link without a QR code?" },
       {
         type: "p",

@@ -426,7 +426,7 @@ export const GUIDES_BASICS: Guide[] = [
           ["Open a website, online menu or [hosted PDF](/guides/qr-code-for-pdf)", "URL"],
           ["Let guests join your WiFi", "WiFi"],
           ["Share your contact details", "vCard"],
-          ["Start a message or call", "SMS, Email, WhatsApp or Phone"],
+          ["Start a message or call", "SMS, Email, [WhatsApp](/qr-code-generator/whatsapp) or Phone"],
           ["Show a place on a map", "Location"],
           ["Add an event to a calendar", "Event"],
           ["Grow a social profile", "Instagram, Facebook, YouTube, LinkedIn, X or TikTok"],

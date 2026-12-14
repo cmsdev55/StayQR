@@ -57,6 +57,8 @@ const UPI_ID = /^[a-zA-Z0-9._-]{2,256}@[a-zA-Z][a-zA-Z0-9]{1,64}$/;
 const wifiEscape = (s: string) => s.replace(/([\\;,:"])/g, "\\$1");
 const vEscape = (s: string) => s.replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/([,;])/g, "\\$1");
 const req = (v: Values, k: string, msg: string) => (v[k]?.trim() ? null : msg);
+/** WhatsApp click-to-chat wants digits only in international format: drop +, spaces, brackets, dashes and a leading 00. */
+const waNumber = (s: string) => s.replace(/\D/g, "").replace(/^00/, "");
 /** "2026-11-03T19:30" → "20261103T193000" (floating local time, as calendars expect from a QR). */
 const icsTime = (s: string) => (s ? s.replace(/[-:]/g, "").replace(/(T\d{4})$/, "$100").slice(0, 15) : "");
 
@@ -241,12 +243,21 @@ export const QR_TYPES: QrTypeDef[] = [
     ],
     defaults: { number: "+44 7700 900123", message: "Hi! I scanned your QR code." },
     encode: (v) => {
-      const n = digits(v.number ?? "").replace(/^\+/, "");
+      const n = waNumber(v.number ?? "");
       if (!n) return "";
       return `https://wa.me/${n}${v.message ? `?text=${encodeURIComponent(v.message)}` : ""}`;
     },
     describe: (v) => (v.number ? `WhatsApp · ${v.number}` : "Add a number"),
-    validate: (v) => req(v, "number", "Add a WhatsApp number") ?? (digits(v.number).replace(/^\+/, "").length < 7 ? "That number looks too short." : null),
+    validate: (v) =>
+      req(v, "number", "Add a WhatsApp number") ??
+      // no country code starts with 0, so a leading 0 here is a local number and wa.me rejects it as invalid
+      (/\(\s*0\s*\)/.test(v.number)
+        ? "Remove the (0): write +44 7700 900123, not +44 (0) 7700 900123."
+        : waNumber(v.number).startsWith("0")
+        ? "This looks like a local number. Start with the country code and drop the leading 0, for example +44 7700 900123, not 07700 900123."
+        : waNumber(v.number).length < 7
+          ? "That number looks too short."
+          : null),
   },
   {
     slug: "location",

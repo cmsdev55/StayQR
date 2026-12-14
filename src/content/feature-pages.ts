@@ -1052,7 +1052,7 @@ export const FEATURE_PAGES: FeaturePage[] = [
           "**A link to your website or online menu**, for flyers, table tents and shop windows. Start with the [URL QR code generator](/qr-code-generator/url).",
           "**A WiFi sign** so guests join without typing the password, using the [WiFi QR code generator](/qr-code-generator/wifi).",
           "**A contact card** for business cards and name badges that saves your details in one scan, with the [vCard generator](/qr-code-generator/vcard).",
-          "**A WhatsApp chat link**, an email draft or a text message that opens ready to send.",
+          "**A WhatsApp chat link** with your message already typed, from the [WhatsApp QR code generator](/qr-code-generator/whatsapp), or an email draft or text message that opens ready to send.",
           "**A one-off code** for a school project, a wedding table or a test print, where an account would be overkill.",
         ],
       },

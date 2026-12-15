@@ -598,12 +598,12 @@ export const QR_TYPE_PAGES: QrTypePage[] = [
   // ── facebook ─────────────────────────────────────────────────────────
   {
     slug: "facebook",
-    title: "Facebook QR Code Generator (FB Page, Profile, Group)",
+    title: "Free Facebook QR Code Generator for FB Pages and Groups",
     description:
-      "Create a Facebook QR code that opens your page, profile, group or event in one scan. Free, no sign-up and no watermark. Download PNG, SVG, JPEG or PDF.",
+      "Create a free QR code for your Facebook page, profile, group or event. Type your page name, add a logo, download PNG, SVG or PDF. No sign-up, no watermark.",
     h1: "Facebook QR code generator",
     intro:
-      "A Facebook QR code stores the link to a Facebook page, profile, group, event or post and opens it in the Facebook app or the browser. It is a standard URL QR code, so it is free, never expires and has no scan limit. Set a page username first for a shorter link, and check what logged-out visitors see, because groups and private profiles need an account.",
+      "To make a QR code for your Facebook page, type your page username or paste the page link below, then download the code. It opens your page, profile, group, event or post in the Facebook app or the browser. It is a standard URL QR code, so it is free, never expires and has no scan limit. Check what logged-out visitors see before you print, because groups and private profiles need an account.",
     steps: [
       { title: "Copy your link", body: "Type your page username, or open the page, group or event on Facebook and copy its address." },
       { title: "Check what visitors see", body: "Open the link in a private browser window. If you can't see it while logged out, some people who scan won't either." },
@@ -629,6 +629,8 @@ export const QR_TYPE_PAGES: QrTypePage[] = [
       { q: "Can people see my page without a Facebook account?", a: "Public pages can usually be viewed in the browser, though Facebook may prompt visitors to log in. Groups and private profiles need an account." },
       { q: "Can I track how many people scan it?", a: "Static codes can't count scans. A dynamic code adds scan analytics by city, device and time." },
       { q: "Are Facebook QR codes free?", a: "Yes. The free generator makes static codes with no sign-up, no watermark, unlimited scans and no expiry." },
+      { q: "How do I find my Facebook page link?", a: "On your phone, open your page, tap Share, then Copy link. On a computer, open the page and copy the address from the browser bar. If your page has a username, facebook.com/yourusername is the shortest link." },
+      { q: "Will the code break if I rename my page?", a: "It can. If the username in the link changes, the old address may stop working. A dynamic QR code lets you point the same printed code at the new link." },
     ],
     related: ["instagram", "whatsapp", "event", "url"],
     inDepth: [

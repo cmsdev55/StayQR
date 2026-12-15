@@ -833,7 +833,7 @@ export const FEATURE_PAGES: FeaturePage[] = [
   // ── 6. QR code generator with no expiration ─────────────────────────
   {
     slug: "qr-code-generator-no-expiration",
-    title: "Free QR Code Generator: No Expiration, No Redirect",
+    title: "Free QR Code Generator, No Expiration: Permanent Codes",
     description:
       "Create free QR codes that never expire and have no redirect. Your link is stored in the pattern itself: no trial, no scan limit, nothing to switch off.",
     eyebrow: "Permanent QR codes",
@@ -960,6 +960,10 @@ export const FEATURE_PAGES: FeaturePage[] = [
       {
         q: "Is there a scan limit?",
         a: "No. Nothing counts the scans of a static code, so it works no matter how many times it's scanned.",
+      },
+      {
+        q: "How long does a QR code last?",
+        a: "A static QR code has no time limit built in. It lasts as long as the print stays readable and, for a link, as long as the page it opens stays online. Only dynamic codes, which depend on a service, can be switched off.",
       },
       {
         q: "What happens to my codes if EndureQR shuts down?",

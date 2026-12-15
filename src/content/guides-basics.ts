@@ -1,4 +1,5 @@
 import type { Guide } from "@/content/guides";
+import { QR_TYPES } from "@/lib/qr-types";
 
 export const GUIDES_BASICS: Guide[] = [
   // ── 1. What is a QR code? ───────────────────────────────────────────
@@ -197,17 +198,58 @@ export const GUIDES_BASICS: Guide[] = [
     title: "How to scan a QR code on your phone or screen",
     h1: "How to scan a QR code on any phone, tablet or computer",
     description:
-      "To scan a QR code, open your phone's camera, point it at the code and tap the link that appears. Steps for iPhone, Android, codes on a screen and laptops.",
+      "To scan a QR code, open your phone's camera, point it at the code and tap the link. Steps for iPhone, Android, codes on your phone screen and laptops.",
     category: "Basics",
     published: "2026-10-26",
-    updated: "2026-11-29",
-    readMinutes: 6,
+    updated: "2026-12-16",
+    readMinutes: 7,
     summary:
-      "Most phones can scan a QR code with the built-in camera. Here is how to do it on iPhone and Android, how to read a code that is already on your screen, and what to do on a laptop.",
+      "Most phones can scan a QR code with the built-in camera. Here is how to read a code that is on your own phone's screen, how to scan with an iPhone or Android camera, and what to do on a laptop.",
     body: [
       {
         type: "p",
-        text: "To scan a QR code, open your phone's Camera app, point it at the code so the whole square and its margin are in view, and hold still. A link or button appears; check the address, then tap it. iPhones and most Android phones do this without an extra app. For a code already on your screen, use Photos on iPhone or Google Lens on Android.",
+        text: "To scan a QR code, open your phone's Camera app, point it at the code so the whole square and its margin are in view, and hold still. A link or button appears; check the address, then tap it. iPhones and most Android phones do this without an extra app. If the code is on your own phone's screen, take a screenshot and open it in Photos (iPhone) or Google Photos with Lens (Android), as [explained below](/guides/how-to-scan-a-qr-code#scan-from-a-screenshot).",
+      },
+      { type: "h2", id: "scan-from-a-screenshot", text: "How to scan a QR code on your phone screen" },
+      {
+        type: "p",
+        text: "To scan a QR code that is on your own phone screen, take a screenshot, then let the phone read the code from the picture: open it in Photos on an iPhone, or tap **Lens** in Google Photos on Android. Your camera can't point at its own screen, so this is the way to open a code someone sent you in a chat or email, or a ticket or boarding pass that arrived as an image.",
+      },
+      { type: "h3", text: "On an iPhone" },
+      {
+        type: "ol",
+        items: [
+          "Take a screenshot of the code, or save the image the code came in.",
+          "Open it in the **Photos** app.",
+          "Touch and hold the code, or tap the **Live Text** button in the corner of the photo. Live Text needs to be on under **Settings > General > Language & Region**, as [Apple's Live Text guide](https://support.apple.com/guide/iphone/live-text-interact-content-a-photo-video-iph37fdd714b/ios) explains.",
+          "Tap the link or action that appears.",
+        ],
+      },
+      {
+        type: "p",
+        text: "If Photos doesn't pick up the code, open the screenshot in the Google app and tap Lens, or drop it into our free [QR code scanner](/qr-code-scanner), which works in Safari.",
+      },
+      { type: "h3", text: "On Android, including Samsung" },
+      {
+        type: "ul",
+        items: [
+          "**Circle to Search:** on phones that have it, [press and hold the home button or the navigation handle](https://support.google.com/websearch/answer/14508957), then circle or tap the code. It reads codes inside apps, videos and web pages, so you don't even need a screenshot.",
+          "**Google Photos:** open the screenshot, tap **Lens**, then tap the code in the picture.",
+          "**Samsung Gallery:** open the image in Gallery and press and hold the code until a link appears. On older models, tap the Bixby Vision button instead. If neither works, open the **Scan QR code** tile in Quick Settings and pick the image from the gallery icon. [Samsung's QR code help page](https://www.samsung.com/uk/support/mobile-devices/how-to-scan-qr-code-on-your-galaxy-phone-or-tablet/) shows these steps.",
+        ],
+      },
+      { type: "h3", text: "On a laptop or computer screen" },
+      {
+        type: "ul",
+        items: [
+          "**Point your phone at it.** This is the quickest way. Turn up the screen brightness if the camera hesitates, and tilt the phone a little to avoid glare.",
+          "**Paste a screenshot into a web scanner.** Take a screenshot (Windows: Snipping Tool; Mac: Shift+Command+4), then paste it into our [QR code scanner](/qr-code-scanner). It reads the code in your browser and doesn't upload the image.",
+          "**Use Google Lens in Chrome.** Right-click the image on the web page and choose to search it with Google Lens.",
+        ],
+      },
+      {
+        type: "p",
+        text: "No second device? Show the image full screen on one device and scan it with any other phone, such as a friend's.",
       },
       { type: "h2", id: "scan-on-iphone", text: "How to scan a QR code on an iPhone" },
       {
@@ -250,31 +292,14 @@ export const GUIDES_BASICS: Guide[] = [
         type: "p",
         text: "Older Android phones may need a scanner app. Choose a well-known one from the official app store, and avoid apps that ask for permissions a scanner should not need, such as access to your contacts.",
       },
-      { type: "h2", id: "scan-from-a-screenshot", text: "How to scan a QR code on your phone screen (screenshot or photo)" },
-      {
-        type: "p",
-        text: "To scan a QR code that is on your own phone screen, take a screenshot, then open it in Photos on an iPhone or in Google Photos with Lens on Android, and the phone reads the code from the picture. You need this because a phone cannot point its camera at its own screen. This matters when someone sends you a code in a chat or email, or when a ticket or boarding pass arrives as an image.",
-      },
-      {
-        type: "ul",
-        items: [
-          "**On an iPhone:** open the image in the Photos app. In recent versions the phone detects the code automatically. Press and hold the code, or tap the Live Text button in the corner of the photo, then tap the link that appears.",
-          "**On Android:** open the image in Google Photos and tap **Lens**. Or open Google Lens and choose the image from your gallery.",
-          "**With Circle to Search:** where available, circle the code wherever it appears on screen.",
-          "**With a second device:** show the image full screen on one device and scan it with another phone.",
-          "**On a computer:** drop or paste the screenshot into our free [QR code scanner](/qr-code-scanner). It reads the code in your browser without uploading the image.",
-        ],
-      },
       { type: "h2", id: "scan-on-a-laptop", text: "Can you scan a QR code on a laptop or desktop?" },
       {
         type: "p",
-        text: "Yes, but scanning with your phone is usually quicker. Laptops are not built for scanning. Webcams face the user and often struggle to focus on something held close. These options work best.",
+        text: "Yes, but scanning with your phone is usually quicker. Laptops are not built for scanning. Webcams face the user and often struggle to focus on something held close. For a code that is already on the laptop's screen, use the [screenshot methods above](/guides/how-to-scan-a-qr-code#scan-from-a-screenshot). For a code on paper, these options work.",
       },
       {
         type: "ul",
         items: [
-          "**Use your phone.** For a code on your laptop screen, scanning it with your phone is the quickest route. Raise the screen brightness if the camera hesitates.",
-          "**Google Lens in Chrome.** Right-click an image on a web page and choose to search it with Google Lens. Lens reads any QR code in the image and shows the link.",
           "**The Windows Camera app.** Recent versions of the Camera app on Windows 11 include a barcode or QR scanning option. Hold the code steady in front of the webcam, close enough to fill much of the frame.",
           "**On a Mac,** the simplest choices are your phone or Google Lens in Chrome.",
         ],
@@ -338,8 +363,16 @@ export const GUIDES_BASICS: Guide[] = [
       },
 
       {
+        q: "How do I scan a QR code on my phone without another phone?",
+        a: "Take a screenshot of the code. On an iPhone, open it in Photos and touch and hold the code. On Android, use Circle to Search, or open the screenshot in Google Photos and tap Lens. Samsung phones can also read it by pressing and holding the code in Gallery.",
+      },
+      {
         q: "Do I need an app to scan a QR code?",
-        a: "Usually not. Recent iPhones and most recent Android phones scan codes with the built-in camera. Older phones may need a scanner app from the official app store.",
+        a: "Usually not. Recent iPhones and most recent Android phones scan codes with the built-in camera. Older phones may need a scanner app from the official app store, or you can use a free online QR code scanner in the browser.",
+      },
+      {
+        q: "How do I open a QR code on my phone?",
+        a: "Open the Camera app and point it at the code. When the link appears, read the address and tap it. If nothing appears, try the Code Scanner in Control Centre on iPhone or the Scan QR code tile in Quick Settings on Android.",
       },
       {
         q: "Why won't my iPhone camera scan a QR code?",
@@ -370,8 +403,8 @@ export const GUIDES_BASICS: Guide[] = [
       "Make a QR code in minutes: pick a type, enter your link or details, style it, add a logo, test it and download PNG, SVG or PDF. Free, with no sign-up.",
     category: "Basics",
     published: "2026-10-26",
-    updated: "2026-11-23",
-    readMinutes: 7,
+    updated: "2026-12-16",
+    readMinutes: 8,
     summary:
       "Making a QR code takes a few minutes. Making one that scans first time, looks right and prints sharply takes a few extra checks. Here is the whole process.",
     body: [
@@ -397,6 +430,27 @@ export const GUIDES_BASICS: Guide[] = [
           "Download the right format and size, then check a printed proof.",
         ],
       },
+      { type: "h2", id: "make-a-qr-code-on-your-phone-or-computer", text: "Quick ways to make a QR code on your phone or computer" },
+      {
+        type: "p",
+        text: "If you only need a code for the web page you have open, your browser can make one in a few taps. For anything else, such as WiFi, a contact card, a logo or a print-ready file, use a QR code generator.",
+      },
+      {
+        type: "table",
+        head: ["Where you are", "How to make the code"],
+        rows: [
+          ["Chrome on a computer", "Open the page, click **Share** in the address bar, then **QR code**. ([Google Chrome Help](https://support.google.com/chrome/answer/9979877))"],
+          ["Chrome on Android", "Tap the three-dot menu, then **Share**, then **QR code**."],
+          ["Chrome on iPhone or iPad", "Tap **Share** at the top, then **Create a QR code**."],
+          ["Microsoft Edge", "Right-click an empty part of the page and choose to create a QR code for it. ([Microsoft Edge](https://www.microsoft.com/en-us/edge/learning-center/how-to-generate-qr-codes))"],
+          ["Google Docs, Canva, Excel or Adobe Express", "See our guides for [Google Docs](/guides/qr-code-for-google-doc), [Canva](/guides/qr-code-in-canva), [Excel](/guides/excel-qr-code-generator) and [Adobe Express](/guides/adobe-express-qr-code-generator)."],
+          ["Any phone or computer", "Open the [free QR code generator](/qr-code-generator) in your browser. It works the same on iPhone, Android, Windows and Mac, with no app or sign-up."],
+        ],
+      },
+      {
+        type: "p",
+        text: "Browser codes are handy for sharing a page across the room, but they only link to the current page, offer no logo or colours, and download as a small PNG. For anything you will print, follow the steps below.",
+      },
       { type: "h2", id: "decide-what-the-code-should-do", text: "Step 1: decide what the code should do" },
       {
         type: "p",
@@ -417,7 +471,7 @@ export const GUIDES_BASICS: Guide[] = [
       { type: "h2", id: "choose-a-type-and-enter-content", text: "Steps 2 and 3: choose a type and enter your content" },
       {
         type: "p",
-        text: "The EndureQR generator has 17 code types. The type decides how your content is formatted inside the code, and so what the phone offers to do with it.",
+        text: `The EndureQR generator has ${QR_TYPES.length} code types. The type decides how your content is formatted inside the code, and so what the phone offers to do with it.`,
       },
       {
         type: "table",
@@ -430,7 +484,7 @@ export const GUIDES_BASICS: Guide[] = [
           ["Show a place on a map", "Location"],
           ["Add an event to a calendar", "Event"],
           ["Grow a social profile", "Instagram, Facebook, YouTube, LinkedIn, X or TikTok"],
-          ["Receive a payment", "PayPal"],
+          ["Receive a payment", "PayPal, Venmo or UPI"],
           ["Show a short note or serial number", "Text"],
         ],
       },
@@ -488,6 +542,7 @@ export const GUIDES_BASICS: Guide[] = [
           "Check that it opens the right page or action, not just that it scans.",
           "Open the destination on a phone over mobile data and check that it loads quickly and reads well.",
           "If any phone hesitates, reduce the logo, raise the contrast or shorten the content.",
+          "No second phone to hand? Drop the downloaded file into our [QR code scanner](/qr-code-scanner) to confirm what the code contains. See [how to scan a QR code](/guides/how-to-scan-a-qr-code) for every phone.",
         ],
       },
       {
@@ -507,6 +562,11 @@ export const GUIDES_BASICS: Guide[] = [
       {
         type: "p",
         text: "For print in PNG, allow 300 pixels per inch of final width. A 2048 pixel PNG prints at about 17 cm (6.8 in) wide at that resolution, and a 1024 pixel PNG at about 8.7 cm (3.4 in). For screens and email, 512 to 1024 pixels is plenty.",
+      },
+      { type: "h2", id: "can-you-draw-a-qr-code", text: "Can you draw a QR code by hand?" },
+      {
+        type: "p",
+        text: "Yes, but you can't invent the pattern yourself. Every square is worked out from your content with error correction math, so a freehand drawing won't scan. What works is making a small code with a generator and copying it square by square onto a grid. Our guide on [how to draw a QR code](/guides/how-to-draw-a-qr-code) has a free printable grid and the full method. For anything people need to scan reliably, print the generated file instead.",
       },
       { type: "h2", id: "common-mistakes", text: "What are the most common QR code mistakes?" },
       {
@@ -544,15 +604,23 @@ export const GUIDES_BASICS: Guide[] = [
         type: "tip",
         text: "Keep a simple record of every code you print: what it points to, where it is displayed and the file you used. Save the SVG with a clear file name. When something changes later, you will know exactly which codes to update or replace.",
       },
-      {
-        type: "p",
-        text: "No printer to hand? A short code can even be [drawn by hand](/guides/how-to-draw-a-qr-code) on a printable grid, and it scans like any other.",
-      },
     ],
     faq: [
       {
         q: "Is it free to make a QR code?",
         a: "Yes. Static codes are free to make and never expire. The EndureQR generator needs no sign-up and adds no watermark.",
+      },
+      {
+        q: "How do I make a QR code for a website?",
+        a: "Copy the page's full address, open a QR code generator, choose the URL or link type and paste the address. Test the code with your phone, then download it as SVG or PDF for print or PNG for screens.",
+      },
+      {
+        q: "How do I make a QR code on my phone?",
+        a: "Open a QR code generator such as EndureQR in your phone's browser, enter your link or details and download the image. To share the web page you are on, Chrome can also make a code from its Share menu.",
+      },
+      {
+        q: "How long does it take to make a QR code?",
+        a: "About a minute for a plain code. Allow a few more minutes to add a logo and a call to action and to test the code on two phones before you print it.",
       },
       {
         q: "Can I change a QR code after printing it?",

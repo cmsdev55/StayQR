@@ -33,20 +33,24 @@ const GROUPS = ["Popular", "Contact", "Social", "More"] as const;
 const LOGO_MAX_BYTES = 1_000_000;
 
 /**
- * The free generator: 17 static content types, styles, colours, logo, frames, and PNG/SVG/JPEG/PDF
+ * The free generator: every static content type in QR_TYPES, styles, colours, logo, frames, and PNG/SVG/JPEG/PDF
  * export at up to 4096px. Everything runs in the browser; nothing is uploaded.
+ * `embedded` is the widget other sites frame (/embed/qr-code-generator): no top margin and no "Make it dynamic" upsell.
  */
 export function GeneratorApp({
   placeholder,
   initialType = "url",
   collapseTypes = false,
   initialValues,
+  embedded = false,
 }: {
   placeholder: string[];
   initialType?: QrTypeSlug;
   collapseTypes?: boolean;
   /** Pre-filled field values for the initial type (e.g. the Rick Roll page opens the YouTube type with the video link). */
   initialValues?: Values;
+  /** Rendered inside another site's iframe. */
+  embedded?: boolean;
 }) {
   const [type, setType] = useState<QrTypeSlug>(initialType);
   // type pages (WiFi, vCard…) open with the picker folded, so the first field sits near the top on phones
@@ -97,12 +101,16 @@ export function GeneratorApp({
     }
   };
   // only web links can become dynamic codes (WiFi, contact cards, text, email, phone… are read by the phone directly)
-  const upsell = downloaded !== null && !dismissed && /^https?:\/\//i.test(data);
+  const upsell = !embedded && downloaded !== null && !dismissed && /^https?:\/\//i.test(data);
   const framed = (design.frame ?? "none") !== "none";
 
   return (
     // what people type, upload or decode stays out of Clarity session recordings
-    <div data-clarity-mask="true" className="mt-12 grid items-start gap-6 lg:mt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-8">
+    <div data-clarity-mask="true" className={cn(
+        "grid items-start gap-6",
+        // the widget goes two-column from 768px, since the iframe (not the host page) sets the breakpoints
+        embedded ? "md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]" : "mt-12 lg:mt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-8",
+      )}>
       {/* ── Controls ── */}
       <div className="glass rounded-xl p-5 sm:p-8">
         <Step n={1} title="What should it open?">
@@ -118,7 +126,7 @@ export function GeneratorApp({
             {GROUPS.map((g) => (
               <div key={g}>
                 <p className="eyebrow mb-2">{g}</p>
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                <div className={cn("grid grid-cols-2 gap-2", embedded ? "sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-4")}>
                   {QR_TYPES.filter((t) => t.group === g).map((t) => {
                     const on = t.slug === type;
                     return (
@@ -281,7 +289,7 @@ export function GeneratorApp({
       </div>
 
       {/* ── Preview + download ── */}
-      <div className="flex flex-col gap-4 lg:sticky lg:top-28">
+      <div className={cn("flex flex-col gap-4", embedded ? "md:sticky md:top-4" : "lg:sticky lg:top-28")}>
         <Card tilt spotlight className="rounded-xl p-6 sm:p-8">
           <div className="flex items-center justify-between">
             <span className="eyebrow">Preview</span>

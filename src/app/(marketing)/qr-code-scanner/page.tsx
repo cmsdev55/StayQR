@@ -9,9 +9,9 @@ import { QrScanner } from "@/components/sections/qr-scanner";
 import { SectionHeading } from "@/components/ui/section-heading";
 import type { GuideBlock } from "@/content/guides";
 
-const TITLE = "QR Code Scanner From Image: Free Online, No App";
+const TITLE = "QR Code Scanner Online: Scan From Image, Free, No App";
 const DESCRIPTION =
-  "Scan a QR code from a picture, screenshot or photo in your browser. Upload or paste the image; nothing leaves your device. Works on iPhone, Android and PC.";
+  "Free online QR code scanner: scan a QR code from an image, screenshot or photo and check the link before you open it. Nothing is uploaded. No app needed.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -75,6 +75,38 @@ const BODY: GuideBlock[] = [
     type: "p",
     text: "Reading the code is safe: the scanner only shows what the code contains and opens nothing by itself. The risk is the link inside. Scammers stick fake codes on parking meters and send them in emails, a trick called quishing. Check that the address is the site you expect, and never enter passwords or card details after scanning a code you don't trust. More in [are QR codes safe?](/guides/are-qr-codes-safe)",
   },
+  { type: "h2", id: "check-a-qr-code", text: "How to check a QR code online before you open it" },
+  {
+    type: "p",
+    text: "The scanner never opens a link by itself, so you can use it to check a code you're not sure about. Scan it here first, then look at the result for these warning signs.",
+  },
+  {
+    type: "table",
+    head: ["What you see", "What it may mean"],
+    rows: [
+      ["The website name doesn't match the business on the sign", "The code may have been swapped or covered with a sticker"],
+      ["A look-alike name, such as paypa1.com or a long string of extra words", "A copy of a real site made to collect logins"],
+      ["A generic short link (bit.ly, tinyurl.com) on a payment or parking sign", "You can't see the final page, so be careful what you enter there"],
+      ["The page asks for a password, card details or an app download right away", "Leave the page and go to the company's site by typing its address"],
+    ],
+  },
+  {
+    type: "p",
+    text: "A code that matches the business's own website is usually fine. If you're unsure, don't scan the code at all: search for the business and go to its site directly. Our guide [are QR codes safe?](/guides/are-qr-codes-safe) covers the common tricks.",
+  },
+  { type: "h2", id: "scan-without-app", text: "How to scan a QR code without an app" },
+  {
+    type: "ul",
+    items: [
+      "**A code in front of you:** use your phone's built-in camera. iPhones and most Android phones read QR codes with no extra app. Steps for each phone are in [how to scan a QR code](/guides/how-to-scan-a-qr-code).",
+      "**A code on your own phone's screen:** take a screenshot and open this page in your phone's browser, then tap **Choose image** and pick the screenshot. See [how to scan a QR code on your phone screen](/guides/how-to-scan-a-qr-code#scan-from-a-screenshot) for the built-in options too.",
+      "**A code on your computer:** take a screenshot and paste it into the box above with Ctrl+V or Cmd+V.",
+    ],
+  },
+  {
+    type: "p",
+    text: "This scanner reads images only and never turns on your camera. On a phone, **Choose image** usually also lets you take a new photo of the code.",
+  },
   { type: "h2", id: "not-scanning", text: "Why can't the scanner read my QR code?" },
   {
     type: "ul",
@@ -106,12 +138,20 @@ const FAQ = [
     a: "Drop the picture into the scanner on this page, or open it in your phone's photo app: on iPhone, touch and hold the code in Photos; on Android, open it in Google Photos and tap Lens. Both show the link before opening it.",
   },
   {
+    q: "How do I check where a QR code goes before opening it?",
+    a: "Scan it with this page. The scanner shows the full address and opens nothing until you press Open link. Make sure the website name matches the business you expect.",
+  },
+  {
     q: "Is this QR code scanner free and private?",
     a: "Yes. It's free with no sign-up, and the image is processed on your device. Nothing is uploaded to EndureQR or anyone else.",
   },
   {
     q: "Can I scan a QR code that's on my computer screen?",
     a: "Yes. Take a screenshot of the code and paste it here. You can also point your phone's camera at the screen.",
+  },
+  {
+    q: "Can this online scanner use my webcam?",
+    a: "No. It reads images only, so your camera stays off. Take a photo or screenshot of the code and drop it in, or use your phone's camera app for a code in front of you.",
   },
   {
     q: "How can I tell if a QR code will stop working?",
@@ -138,9 +178,9 @@ export default function QrScannerPage() {
             id="scanner-title"
             immediate
             className="mt-6"
-            eyebrow="Free QR code scanner"
-            title="Scan a QR code *from an image*"
-            intro="Read a QR code from a screenshot, photo or saved image, free and without an app. Drop the picture below to see what the code contains, whether it opens a link directly, and if it depends on a QR company's short link. It all happens in your browser: the image is never uploaded."
+            eyebrow="Free online QR code scanner"
+            title="Scan a QR code online *from an image*"
+            intro="Read a QR code from a screenshot, photo or saved image, free and without an app. Drop the picture below to check what the code contains before you open it: the full link, whether it opens directly, and if it depends on a QR company's short link. It all happens in your browser, and the image is never uploaded."
           />
           <div className="mt-12">
             <h2 className="sr-only">Scan your image</h2>

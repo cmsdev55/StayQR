@@ -200,4 +200,163 @@ export const GUIDES_RESEARCH: Guide[] = [
       sameAs: ["https://zenodo.org/records/24825347", "https://www.kaggle.com/datasets/cmsdev/free-qr-code-generators-tested-nov-2026"],
     },
   },
+
+  // ── 2. QR code statistics (sourced roundup) ─────────────────────────
+  {
+    slug: "qr-code-statistics",
+    title: "QR code statistics 2026: usage, payments and scams",
+    h1: "QR code statistics 2026: usage, payments and scanning data",
+    description:
+      "Sourced QR code statistics for 2026: how many people scan, QR payments in India and Brazil, GS1 codes on packaging, scam warnings and the technical limits.",
+    category: "Research",
+    published: "2026-12-16",
+    updated: "2026-12-16",
+    readMinutes: 8,
+    summary:
+      "Every number on this page links to the organization that published it: central banks, government agencies, standards bodies and named surveys. Where a popular statistic has no traceable source, we say so instead of repeating it.",
+    body: [
+      {
+        type: "p",
+        text: "QR code statistics are easy to find and hard to trust. Many “QR code stats” pages repeat the same figures without saying where they came from. For this page we only used numbers we could trace to the organization that measured them, and we note the year, who was asked and what was counted. Vendor surveys are labeled as vendor data. Last checked on **16 December 2026**.",
+      },
+      {
+        type: "table",
+        head: ["At a glance", "Figure", "Source"],
+        rows: [
+          ["U.S. adults who have used a QR code (September 2026)", "3 in 4", "[IFIC](https://ific.org/research/ific-spotlight-survey-americans-perceptions-use-of-qr-codes-on-food-beverage-packaging/)"],
+          ["Americans who scanned a QR code on a product or its packaging in the past 12 months", "52%", "[YouGov](https://yougov.com/en-us/articles/56102-reality-checks-talkshow-qr-codes-jess-graham)"],
+          ["Static UPI QR codes in India (July 2026)", "About 803 million", "[Reserve Bank of India](https://rbi.org.in/Scripts/PSIUserView.aspx?Id=62)"],
+          ["Pix payments in Brazil started from a QR code (2025)", "About 48%", "[Banco Central do Brasil](https://www.bcb.gov.br/content/estabilidadefinanceira/pix/relatorio_de_gestao_pix/relatorio_gestao_pix_2026.pdf)"],
+          ["Most numbers one QR code can hold", "7,089 digits", "[Denso Wave](https://www.qrcode.com/en/about/standards.html)"],
+        ],
+      },
+      { type: "h2", id: "how-many-people-scan", text: "How many people scan QR codes?" },
+      {
+        type: "table",
+        head: ["Finding", "Who was asked", "Source"],
+        rows: [
+          ["**3 in 4** Americans have used a QR code", "1,006 U.S. adults, online, 16 to 21 September 2026", "[IFIC Spotlight Survey](https://ific.org/research/ific-spotlight-survey-americans-perceptions-use-of-qr-codes-on-food-beverage-packaging/) (December 2026)"],
+          ["**7 in 10** of those QR code users have scanned one on food or drink packaging", "Same survey", "[IFIC](https://ific.org/research/ific-spotlight-survey-americans-perceptions-use-of-qr-codes-on-food-beverage-packaging/)"],
+          ["**52%** scanned a QR code on a food, drink, household or personal care product in the past 12 months; **39%** did so more than once; **38%** scanned none", "U.S. adults", "[YouGov](https://yougov.com/en-us/articles/56102-reality-checks-talkshow-qr-codes-jess-graham) (2 December 2026)"],
+          ["The most common destination of the last product scan was a coupon, reward or sweepstakes (**31%**), then instructions or a how-to (**26%**)", "U.S. adults who scanned a product code in the past 12 months", "[YouGov](https://yougov.com/en-us/articles/56102-reality-checks-talkshow-qr-codes-jess-graham)"],
+          ["**70%** scan a QR code at least once a month; **8%** say they have never scanned one", "1,000 U.S. consumers, October 2025 (vendor survey)", "[Uniqode, State of QR Codes 2026](https://www.uniqode.com/unique-angles/playbooks/state-of-qr-codes-2026)"],
+        ],
+      },
+      {
+        type: "p",
+        text: "The numbers differ because the questions differ: “ever used”, “in the past 12 months” and “at least once a month” measure different things. IFIC's survey was funded by an unrestricted grant from the Consumer Brands Association, and Uniqode sells QR code software, so read them with that in mind. YouGov's figure is the narrowest: it only counts codes on products and packaging.",
+      },
+      { type: "h2", id: "qr-code-payments", text: "QR code payments: India, Brazil and China" },
+      {
+        type: "p",
+        text: "The biggest QR code systems in the world are payment systems. Their central banks publish the numbers, which makes them the most reliable QR statistics there are.",
+      },
+      {
+        type: "table",
+        head: ["Payment system", "Figure", "Source"],
+        rows: [
+          ["**India, UPI QR codes**", "8,030.48 lakh static UPI QR codes in July 2026 (about **803 million**), up from about 688 million in July 2025", "[RBI Payment System Indicators, July 2026](https://rbi.org.in/Scripts/PSIUserView.aspx?Id=62)"],
+          ["India, Bharat QR codes", "52.69 lakh in July 2026 (about **5.3 million**)", "[RBI](https://rbi.org.in/Scripts/PSIUserView.aspx?Id=62)"],
+          ["India, all UPI payments", "About **23.7 billion** transactions in July 2026, and about **241.6 billion** in the financial year 2025-26", "[RBI](https://rbi.org.in/Scripts/PSIUserView.aspx?Id=62)"],
+          ["**Brazil, Pix payments**", "Almost **80 billion** transactions in 2025, up 25.7% on 2024, worth more than R$35 trillion", "[Banco Central do Brasil, Relatório de Gestão do Pix 2026](https://www.bcb.gov.br/content/estabilidadefinanceira/pix/relatorio_de_gestao_pix/relatorio_gestao_pix_2026.pdf)"],
+          ["Brazil, Pix started by QR code", "About **40%** by dynamic QR code and **8%** by static QR code in 2025. Dynamic QR codes started about 5% of Pix payments in 2021", "[Banco Central do Brasil](https://www.bcb.gov.br/content/estabilidadefinanceira/pix/relatorio_de_gestao_pix/relatorio_gestao_pix_2026.pdf)"],
+        ],
+      },
+      {
+        type: "ul",
+        items: [
+          "**UPI totals are not all QR payments.** UPI payments can start from a QR code, a phone number or a UPI ID, and the RBI doesn't split the total by method. The RBI's QR count also includes only static UPI QR codes, the kind printed at a shop counter.",
+          "**Brazil does split its numbers.** The central bank says Pix keys and dynamic QR codes are the most used ways to start a Pix payment, at around 40% each, and links the growth of dynamic QR codes to shops accepting Pix.",
+          "**China has no official QR breakdown.** Alipay and WeChat Pay made scan-to-pay normal in China, but we found no official figure for how many payments there use a QR code. The People's Bank of China reports non-bank payments as a whole.",
+        ],
+      },
+      {
+        type: "p",
+        text: "If you take payments in India, our [UPI QR code generator](/qr-code-generator/upi) makes a static UPI code for your shop counter, with no sign-up.",
+      },
+      { type: "h2", id: "packaging", text: "QR codes on packaging: GS1 and Sunrise 2027" },
+      {
+        type: "ul",
+        items: [
+          "**The goal for 2027.** GS1, the organization behind product barcodes, says the aim of its Sunrise 2027 initiative is that “by the end of 2027, QR Codes with GS1 standards should be widely adopted”, used by manufacturers on packaging, with retailers able to scan them at the checkout ([GS1 industry endorsement statement](https://gs1.org/sites/gs1/files/2024-06/global-industry-endorsement-statement-qr-codes-with-gs1-standards.pdf), June 2024).",
+          "**Why it's changing.** The same statement says the traditional barcode “doesn't have the capacity” for what shoppers and regulators now ask for, such as ingredients, safety, certification and recycling information.",
+          "**What shoppers expect.** In IFIC's September 2026 survey, **8 in 10** Americans said it's important that QR codes on food can be updated with changes to ingredient, allergen or nutrition information, and **more than 3 in 4** said the same for recall information ([IFIC](https://ific.org/research/ific-spotlight-survey-americans-perceptions-use-of-qr-codes-on-food-beverage-packaging/)).",
+        ],
+      },
+      {
+        type: "p",
+        text: "Updating what a printed code shows is what a dynamic code is for. Our guide to [static vs dynamic QR codes](/guides/static-vs-dynamic-qr-codes) explains the difference, and [QR codes in print](/guides/qr-codes-in-print) covers size and placement on packaging.",
+      },
+      { type: "h2", id: "security", text: "QR code scams and security" },
+      {
+        type: "table",
+        head: ["Warning or finding", "Date", "Source"],
+        rows: [
+          ["Criminals tamper with physical and digital QR codes, for example by putting a sticker over the real code, to steal logins and redirect payments", "18 January 2022", "[FBI, IC3 public service announcement](https://www.ic3.gov/PSA/2022/PSA220118)"],
+          ["Scammers cover QR codes on parking meters with their own and send codes in unexpected texts and emails", "December 2023", "[FTC consumer alert](https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information)"],
+          ["Criminals send unsolicited packages with no sender details and a QR code that leads to fraud or malware", "31 July 2025", "[FBI, IC3 public service announcement](https://www.ic3.gov/PSA/2025/PSA250731)"],
+          ["Kaspersky's detections of phishing emails with malicious QR codes rose from **46,969** in August 2025 to **249,723** in November 2025, more than five times (vendor data)", "29 December 2025", "[Kaspersky press release](https://me-en.kaspersky.com/about/press-releases/kaspersky-detected-a-fivefold-surge-in-qr-code-phishing-attacks-in-the-second-half-of-2025)"],
+        ],
+      },
+      {
+        type: "p",
+        text: "The advice from the FBI and FTC is the same: check the address your phone shows before you open it, be wary of codes in messages you didn't expect, and look for stickers over printed codes. Our guide [are QR codes safe?](/guides/are-qr-codes-safe) goes through the checks.",
+      },
+      { type: "h2", id: "technical-facts", text: "Technical facts: capacity, versions and error correction" },
+      {
+        type: "table",
+        head: ["Fact", "Figure"],
+        rows: [
+          ["Invented by", "Denso Wave, then a division of Denso Corporation, released in **1994**"],
+          ["Sizes (versions)", "40 versions, from 21 × 21 modules (version 1) to 177 × 177 modules (version 40), 4 modules more per side each step"],
+          ["Most data in one code", "7,089 digits, 4,296 letters and numbers, 2,953 bytes or 1,817 kanji characters"],
+          ["Error correction", "Level L can restore about 7% of the codewords, M about 15%, Q about 25% and H about 30%. Level M is the most commonly used"],
+          ["Smallest practical print", "About 3.57 mm across for a version 1 code, with 0.17 mm modules from a typical laser printer"],
+          ["Standard", "ISO/IEC 18004"],
+        ],
+      },
+      {
+        type: "p",
+        text: "Sources: Denso Wave's [history](https://www.qrcode.com/en/history/), [standards](https://www.qrcode.com/en/about/standards.html), [versions](https://www.qrcode.com/en/about/version.html), [error correction](https://www.qrcode.com/en/about/error_correction.html) and [FAQ](https://www.qrcode.com/en/faq.html) pages. For what these mean in practice, see our guides to [QR code error correction](/guides/qr-code-error-correction) and [QR code size for printing](/guides/qr-code-size-for-printing).",
+      },
+      { type: "h2", id: "unverified", text: "Popular numbers we couldn't verify" },
+      {
+        type: "ul",
+        items: [
+          "**“2.2 billion people pay by QR code by 2025.”** This is a forecast that Juniper Research published in January 2021, not a measured number. We found no later measurement that confirms it.",
+          "**“About 100 million Americans scan QR codes.”** This comes from an eMarketer forecast for 2025 made in 2022. The current figures are behind a paywall, so we couldn't check them.",
+          "**“X% of phishing emails contain a QR code.”** Security companies publish very different shares, each measured on their own customers' email. We used Kaspersky's counts above because they're stated exactly, but there's no single industry figure.",
+          "**Alipay and WeChat Pay QR payment totals.** Often quoted, but we found no official figure that separates QR payments from other mobile payments in China.",
+        ],
+      },
+      { type: "h2", id: "cite", text: "How to cite this page" },
+      {
+        type: "p",
+        text: "You're welcome to use these figures. Please cite the original source linked next to each number, and link to this page if it helped you find it: “QR code statistics 2026, EndureQR, https://endureqr.com/guides/qr-code-statistics, updated 16 December 2026.” If a number here is out of date or wrong, email hello@endureqr.com and we'll check it and update the page.",
+      },
+      {
+        type: "tip",
+        text: "EndureQR makes QR codes, so we have an interest in this topic. That's why every figure on this page comes from someone else and links to them. For our own data, see [we tested 20 free QR code generators](/guides/free-qr-code-generators-tested).",
+      },
+    ],
+    faq: [
+      {
+        q: "How many people use QR codes?",
+        a: "In a September 2026 survey of 1,006 U.S. adults by the International Food Information Council, 3 in 4 Americans said they have used a QR code. A December 2026 YouGov study found 52% of Americans scanned a QR code on a product or its packaging in the past 12 months.",
+      },
+      {
+        q: "Which country uses QR codes the most for payments?",
+        a: "India has the largest count we could verify: the Reserve Bank of India counted about 803 million static UPI QR codes in July 2026. In Brazil, about 48% of Pix payments in 2025 started from a QR code, out of almost 80 billion Pix transactions.",
+      },
+      {
+        q: "How much data can a QR code hold?",
+        a: "The largest QR code, version 40 at the lowest error correction level, holds up to 7,089 digits, 4,296 letters and numbers, or 2,953 bytes, according to Denso Wave, which invented the QR code in 1994.",
+      },
+      {
+        q: "Are QR code scams increasing?",
+        a: "Kaspersky reported that its detections of phishing emails with malicious QR codes rose from 46,969 in August 2025 to 249,723 in November 2025. The FBI and FTC have both warned about fake codes stuck over real ones and codes sent in unexpected messages or packages.",
+      },
+    ],
+    relatedTools: ["url", "upi", "wifi"],
+  },
 ];

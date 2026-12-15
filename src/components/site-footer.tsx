@@ -93,27 +93,25 @@ export function SiteFooter() {
                 rel="noopener noreferrer"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="https://statics.startupbase.io/site/badges/launched-on-sb-neutral.svg" alt="Launched on StartupBase" width={180} height={48} style={{ height: 48, width: "auto" }} />
+                <img src="https://statics.startupbase.io/site/badges/launched-on-sb-dark.svg" alt="Launched on StartupBase" width={144} height={40} className="h-10 w-auto [[data-theme=light]_&]:hidden" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="https://statics.startupbase.io/site/badges/launched-on-sb-neutral.svg" alt="Launched on StartupBase" width={144} height={40} className="hidden h-10 w-auto [[data-theme=light]_&]:block" />
               </a>
               <a href="https://www.scrolllaunch.com/products/endureqr?ref=badge" target="_blank" rel="noopener">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="https://www.scrolllaunch.com/api/badge/endureqr?variant=launched&theme=light" alt="EndureQR - Featured on ScrollLaunch" width={220} height={48} />
-              </a>
-              <a href="https://fazier.com" target="_blank" rel="noopener">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width={120} alt="Fazier badge" />
+                <img src="https://www.scrolllaunch.com/api/badge/endureqr?variant=launched&theme=light" alt="EndureQR - Featured on ScrollLaunch" width={183} height={40} className="h-10 w-auto" />
               </a>
               <a href="https://whatisnew.today/p/endureqr?ref=badge">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="https://whatisnew.today/badge/endureqr.svg?theme=dark" alt="EndureQR on What’s New Today" width={172} height={40} />
+                <img src="https://whatisnew.today/badge/endureqr.svg?theme=dark" alt="EndureQR on What’s New Today" width={172} height={40} className="h-10 w-auto" />
               </a>
               <a href="https://twelve.tools" target="_blank">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="https://twelve.tools/badge1-light.svg" alt="Featured on Twelve Tools" width={148} height={40} />
+                <img src="https://twelve.tools/badge1-light.svg" alt="Featured on Twelve Tools" width={148} height={40} className="h-10 w-auto" />
               </a>
               <a href="https://startupfa.me/s/endureqr?utm_source=endureqr.com" target="_blank">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="https://startupfa.me/badges/featured-badge-small.webp" alt="EndureQR - Featured on Startup Fame" width={224} height={36} />
+                <img src="https://startupfa.me/badges/featured-badge-small.webp" alt="EndureQR - Featured on Startup Fame" width={250} height={40} className="h-auto max-h-10 w-auto max-w-full" />
               </a>
             </div>
           </div>

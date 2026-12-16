@@ -14,9 +14,12 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const user = await requireUser();
   const plan = await getPlan(user.id);
   return (
-    <AppShell user={{ name: user.name, email: user.email, timezone: user.timezone }} plan={plan}>
-      <AccountNotices email={user.email} verified={user.verified} />
-      {children}
-    </AppShell>
+    // Clarity never loads here; the mask is a backstop in case a tag carried over from a public page.
+    <div className="contents" data-clarity-mask="true">
+      <AppShell user={{ name: user.name, email: user.email, timezone: user.timezone }} plan={plan}>
+        <AccountNotices email={user.email} verified={user.verified} />
+        {children}
+      </AppShell>
+    </div>
   );
 }

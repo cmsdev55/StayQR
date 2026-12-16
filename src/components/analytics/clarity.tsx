@@ -73,10 +73,17 @@ async function needsConsent(): Promise<boolean> {
   }
 }
 
+// Set when this component unmounts while Clarity runs; a remount (React Strict Mode) cancels it.
+let leaveTimer: number | undefined;
+
 export function Clarity() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
+    if (leaveTimer !== undefined) {
+      window.clearTimeout(leaveTimer);
+      leaveTimer = undefined;
+    }
     if (!PROJECT_ID) return;
     const show = () => setOpen(true);
     window.addEventListener(COOKIE_SETTINGS_EVENT, show);
@@ -89,7 +96,12 @@ export function Clarity() {
         else if (!gpc) startClarity();
       });
     }
-    return () => window.removeEventListener(COOKIE_SETTINGS_EVENT, show);
+    return () => {
+      window.removeEventListener(COOKIE_SETTINGS_EVENT, show);
+      // This component lives only in the public-pages layout. A client-side move to the dashboard,
+      // admin or login would leave the tag recording there, so reload once to drop it.
+      if ((window as W).clarity) leaveTimer = window.setTimeout(() => window.location.reload(), 50);
+    };
   }, []);
 
   if (!open) return null;

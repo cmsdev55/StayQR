@@ -3,6 +3,7 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
 import type QRCodeStyling from "qr-code-styling";
 import { stylingOptions, type QrDesign } from "@/lib/qr-design";
+import { paintSvg } from "@/components/qr/qr-canvas";
 import { downloadQr } from "@/lib/qr-export";
 import { cn } from "@/lib/utils";
 
@@ -15,6 +16,8 @@ export type QrPreviewHandle = {
  * Live qr-code-styling preview. The library is fetched only when the preview nears the viewport;
  * until then (and on the server) the `placeholder` matrix is drawn so the box never shifts.
  * Every change crossfades from a ghost of the previous render.
+ * The code is painted on a <canvas>, never put in the DOM as SVG: session recordings (Microsoft Clarity) copy the DOM,
+ * so an SVG of someone's WiFi or contact code could be scanned from a replay; canvas pixels are not recorded.
  */
 export const QrPreview = forwardRef<QrPreviewHandle, {
   data: string;
@@ -25,10 +28,12 @@ export const QrPreview = forwardRef<QrPreviewHandle, {
   onRender?: () => void;
 }>(function QrPreview({ data, design, size, placeholder, className, onRender }, ref) {
   const box = useRef<HTMLDivElement>(null);
-  const live = useRef<HTMLDivElement>(null);
-  const ghost = useRef<HTMLDivElement>(null);
+  const live = useRef<HTMLCanvasElement>(null);
+  const ghost = useRef<HTMLCanvasElement>(null);
   const qr = useRef<QRCodeStyling | null>(null);
   const [ready, setReady] = useState(false);
+  // the placeholder stays until the first real frame is painted, so the box never flashes empty
+  const [painted, setPainted] = useState(false);
   const latest = useRef({ data, design });
   latest.current = { data, design };
 
@@ -43,8 +48,8 @@ export const QrPreview = forwardRef<QrPreviewHandle, {
         io.disconnect();
         import("qr-code-styling").then(({ default: Q }) => {
           if (dead || !live.current) return;
+          // never appended: the SVG stays off the page and only its pixels are shown (see above)
           qr.current = new Q({ ...stylingOptions(latest.current.data, latest.current.design, size), type: "svg" });
-          qr.current.append(live.current);
           setReady(true);
         });
       },
@@ -60,20 +65,42 @@ export const QrPreview = forwardRef<QrPreviewHandle, {
   // live updates, with a crossfade from the previous frame
   useEffect(() => {
     if (!ready || !qr.current || !live.current || !ghost.current) return;
-    const t = setTimeout(() => {
-      const prev = live.current!.firstElementChild;
-      const g = ghost.current!;
-      g.replaceChildren(...(prev ? [prev.cloneNode(true)] : []));
+    let stale = false;
+    const t = setTimeout(async () => {
+      const q = qr.current!;
+      q.update(stylingOptions(data, design, size));
+      let svg: Blob | null = null;
+      try {
+        svg = (await q.getRawData("svg")) as Blob | null;
+      } catch {
+        return;
+      }
+      if (stale || !svg || !live.current || !ghost.current) return;
+      const l = live.current;
+      const g = ghost.current;
+      // ghost = the frame on screen now, so the new one can fade in over it
+      g.width = l.width;
+      g.height = l.height;
+      if (l.width > 0) g.getContext("2d")?.drawImage(l, 0, 0);
       g.style.transition = "none";
       g.style.opacity = "1";
-      qr.current!.update(stylingOptions(data, design, size));
+      try {
+        await paintSvg(l, svg, size, size);
+      } catch {
+        return;
+      }
+      if (stale) return;
       requestAnimationFrame(() => {
         g.style.transition = "";
         g.style.opacity = "0";
       });
+      setPainted(true);
       onRender?.();
     }, 110);
-    return () => clearTimeout(t);
+    return () => {
+      stale = true;
+      clearTimeout(t);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, data, design.dots, design.corners, design.fg, design.bg, design.logo, design.logoSize, design.ecl, size]);
 
@@ -87,7 +114,7 @@ export const QrPreview = forwardRef<QrPreviewHandle, {
   const n = placeholder.length;
   return (
     <div ref={box} className={cn("relative", className)} style={{ width: size, height: size }} aria-hidden>
-      {!ready && n > 0 && (
+      {!painted && n > 0 && (
         <svg viewBox={`0 0 ${n} ${n}`} width={size} height={size} className="absolute inset-0" shapeRendering="crispEdges">
           <rect width={n} height={n} fill={design.bg} />
           {placeholder.flatMap((row, r) =>
@@ -95,8 +122,8 @@ export const QrPreview = forwardRef<QrPreviewHandle, {
           )}
         </svg>
       )}
-      <div ref={live} className="absolute inset-0 [&>svg]:block [&>svg]:h-full [&>svg]:w-full" />
-      <div ref={ghost} className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-base ease-stay [&>svg]:block [&>svg]:h-full [&>svg]:w-full" />
+      <canvas ref={live} width={0} height={0} className="absolute inset-0 block size-full" />
+      <canvas ref={ghost} width={0} height={0} className="pointer-events-none absolute inset-0 block size-full opacity-0 transition-opacity duration-base ease-stay" />
     </div>
   );
 });

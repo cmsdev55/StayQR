@@ -5,9 +5,13 @@
  * "Scan to pay" sign. The whole sheet is one SVG in millimetres, so the preview scales on screen and
  * prints at true size (A4 or US Letter). Print / Save as PDF uses the browser; SVG downloads as a file.
  * Everything is made in the browser; nothing is sent anywhere.
+ * The sheet never sits in the page as live SVG: it is rendered off-page and shown as an <img> from a blob: URL.
+ * Session recordings (Microsoft Clarity) copy the DOM, so an inline SVG of someone's WiFi sign could be read and
+ * scanned from a replay; a blob: URL only resolves inside this tab, so a replay shows nothing.
  */
-import { useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactElement } from "react";
 import { createPortal } from "react-dom";
+import { createRoot } from "react-dom/client";
 import { Button } from "@/components/ui/button";
 import { fieldClass } from "@/components/ui/input";
 import { qrMatrix, qrRuns } from "@/lib/qr";
@@ -57,7 +61,27 @@ const DEFAULTS: Record<TemplateId, Fields> = {
 
 const INK = "#0B0D12";
 const PRINT_WRAP = "qr-template-print";
-const PRINT_SVG = "qr-template-sheet";
+
+/** Render `el` into a detached node (never part of the page) and return its markup. */
+function renderOffPage(el: ReactElement): Promise<string> {
+  return new Promise((resolve) => {
+    const host = document.createElement("div");
+    const root = createRoot(host);
+    function Done() {
+      useLayoutEffect(() => {
+        resolve(host.innerHTML);
+        setTimeout(() => root.unmount(), 0);
+      }, []);
+      return null;
+    }
+    root.render(
+      <>
+        {el}
+        <Done />
+      </>,
+    );
+  });
+}
 const MUTED = "#4B5160";
 const FONT = "Inter, 'Helvetica Neue', Arial, sans-serif";
 
@@ -239,10 +263,33 @@ export function QrTemplates() {
   const landscape = tpl === "table";
   const p = PAPER[paper];
 
+  // the sheet at true size (mm), rendered off-page; preview, print and download all use this one file
+  const [sheet, setSheet] = useState<{ svg: string; url: string } | null>(null);
+  const sheetUrl = useRef<string | null>(null);
+  useEffect(() => {
+    let stale = false;
+    const t = setTimeout(async () => {
+      const svg = await renderOffPage(<Sheet tpl={tpl} f={f} data={data} paper={paper} accent={accent} print />);
+      if (stale) return;
+      const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+      // let the <img> switch to the new file before the old one goes away
+      const old = sheetUrl.current;
+      if (old) setTimeout(() => URL.revokeObjectURL(old), 2000);
+      sheetUrl.current = url;
+      setSheet({ svg, url });
+    }, 120);
+    return () => {
+      stale = true;
+      clearTimeout(t);
+    };
+  }, [tpl, f, data, paper, accent]);
+  useEffect(() => () => {
+    if (sheetUrl.current) URL.revokeObjectURL(sheetUrl.current);
+  }, []);
+
   const downloadSvg = () => {
-    const el = document.getElementById(PRINT_SVG);
-    if (!el) return;
-    const blob = new Blob([`<?xml version="1.0" encoding="UTF-8"?>\n${el.outerHTML}`], { type: "image/svg+xml" });
+    if (!sheet) return;
+    const blob = new Blob([`<?xml version="1.0" encoding="UTF-8"?>\n${sheet.svg}`], { type: "image/svg+xml" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = `qr-${tpl}-${paper}.svg`;
@@ -272,9 +319,10 @@ export function QrTemplates() {
       {/* print-only copy at true size, as a direct child of <body> so everything else can be display:none in print */}
       {mounted &&
         createPortal(
-          <div id={PRINT_WRAP} style={{ display: "none" }} aria-hidden>
-            <style>{`@media print{@page{size:${paper === "a4" ? "A4" : "letter"} ${landscape ? "landscape" : "portrait"};margin:0}html,body{background:#fff!important;margin:0!important;padding:0!important}body>*:not(#${PRINT_WRAP}){display:none!important}#${PRINT_WRAP}{display:block!important}#${PRINT_WRAP} svg{display:block}}`}</style>
-            <Sheet id={PRINT_SVG} tpl={tpl} f={f} data={data} paper={paper} accent={accent} print />
+          <div id={PRINT_WRAP} data-clarity-mask="true" style={{ display: "none" }} aria-hidden>
+            <style>{`@media print{@page{size:${paper === "a4" ? "A4" : "letter"} ${landscape ? "landscape" : "portrait"};margin:0}html,body{background:#fff!important;margin:0!important;padding:0!important}body>*:not(#${PRINT_WRAP}){display:none!important}#${PRINT_WRAP}{display:block!important}#${PRINT_WRAP} img{display:block}}`}</style>
+            {/* eslint-disable-next-line @next/next/no-img-element -- a local blob: file, nothing to optimise */}
+            {sheet && <img src={sheet.url} alt="" style={{ width: `${landscape ? p.h : p.w}mm`, height: `${landscape ? p.w : p.h}mm` }} />}
           </div>,
           document.body,
         )}
@@ -362,11 +410,18 @@ export function QrTemplates() {
 
       <div className="flex flex-col gap-4">
         <div className={cn("mx-auto w-full overflow-hidden rounded-md shadow-lg ring-1 ring-line", landscape ? "max-w-[640px]" : "max-w-[440px]")}>
-          <Sheet tpl={tpl} f={f} data={data} paper={paper} accent={accent} />
+          {/* eslint-disable-next-line @next/next/no-img-element -- a local blob: file, nothing to optimise */}
+          <img
+            src={sheet?.url}
+            alt={`Preview of the ${TEMPLATES.find((x) => x.id === tpl)?.name} on ${p.label} paper`}
+            width={Math.round((landscape ? p.h : p.w) * 4)}
+            height={Math.round((landscape ? p.w : p.h) * 4)}
+            className={cn("block h-auto w-full bg-white", !sheet && "invisible")}
+          />
         </div>
         <div className="flex flex-wrap justify-center gap-3">
-          <Button type="button" onClick={() => window.print()} disabled={!data}>Print or save as PDF</Button>
-          <Button type="button" variant="secondary" onClick={downloadSvg} disabled={!data}>Download SVG</Button>
+          <Button type="button" onClick={() => window.print()} disabled={!data || !sheet}>Print or save as PDF</Button>
+          <Button type="button" variant="secondary" onClick={downloadSvg} disabled={!data || !sheet}>Download SVG</Button>
         </div>
         <p className="text-center text-[13px] text-fg-subtle">
           {p.label}, {landscape ? "landscape" : "portrait"}. Print at 100% (actual size). Scan the printout with your phone before you put it out.

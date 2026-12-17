@@ -7,7 +7,7 @@
  */
 import Link from "next/link";
 import { useId, useMemo, useState } from "react";
-import { QrSvg } from "@/components/qr/qr-svg";
+import { QrCanvas } from "@/components/qr/qr-canvas";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { fieldClass } from "@/components/ui/input";
 import { qrMatrix, qrRuns } from "@/lib/qr";
@@ -110,7 +110,7 @@ export function WhatsAppLinkGenerator() {
       <div className="flex flex-col items-center gap-4">
         <div className="glass w-full max-w-[340px] rounded-lg p-6">
           <div className="rounded-md bg-white p-4 text-[#0B0D12]">
-            {m ? <QrSvg m={m} className="block aspect-square w-full" /> : <div className="grid aspect-square w-full place-items-center text-center text-body-sm text-[#4B5160]">Your QR code appears here</div>}
+            {m ? <QrCanvas m={m} className="block aspect-square w-full" /> : <div className="grid aspect-square w-full place-items-center text-center text-body-sm text-[#4B5160]">Your QR code appears here</div>}
           </div>
           <p className="mt-4 text-center text-body-sm text-fg-muted">Scan to test: it opens the same link.</p>
         </div>

@@ -52,7 +52,8 @@ export function DynamicTry() {
         <span className="grid size-[176px] place-items-center rounded-lg bg-white p-3 text-[#0B0D12] shadow-md">
           <QrSvg m={matrix} shape="rounded" className="size-full" />
         </span>
-        <figcaption className="text-center font-mono text-[11px] text-fg-subtle">
+        {/* echoes the typed link: hidden from Clarity session recordings */}
+        <figcaption data-clarity-mask="true" className="text-center font-mono text-[11px] text-fg-subtle">
           Sample · {SITE_HOST}/r/… →{" "}<span className="text-fg-muted">{valid ? clean.replace(/^https?:\/\//, "").slice(0, 28) : "your link"}</span>
         </figcaption>
       </figure>

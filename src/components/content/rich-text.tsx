@@ -1,14 +1,16 @@
 import Link from "next/link";
 import { Fragment } from "react";
 
-/** Renders the guides' inline markup: **bold** and [text](/path) only. */
+/** Renders the guides' inline markup: **bold**, [text](/path) and `code`. */
 export function RichText({ text }: { text: string }) {
-  const parts = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g);
+  const parts = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\)|`[^`]+`)/g);
   return (
     <>
       {parts.map((p, i) => {
         const bold = p.match(/^\*\*([^*]+)\*\*$/);
         if (bold) return <strong key={i} className="font-semibold text-fg">{bold[1]}</strong>;
+        const code = p.match(/^`([^`]+)`$/);
+        if (code) return <code key={i} className="break-all rounded-sm bg-bg-raised px-1 py-0.5 font-mono text-[0.88em] text-fg">{code[1]}</code>;
         const link = p.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
         if (link) {
           const internal = link[2].startsWith("/");

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { COMPETITORS } from "@/content/competitors";
 import { FEATURE_PAGES } from "@/content/feature-pages";
+import { BLOG_POSTS } from "@/content/blog";
 import { GUIDES } from "@/content/guides";
 import { INDUSTRIES } from "@/content/industries";
 import { QR_TYPES } from "@/lib/qr-types";
@@ -31,6 +32,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/qr-code-generator/rick-roll", "2026-12-04"),
     page("/guides", GUIDES.reduce((a, g) => (g.updated > a ? g.updated : a), "")),
     ...GUIDES.map((g) => page(`/guides/${g.slug}`, g.updated)),
+    page("/blog", BLOG_POSTS.reduce((a, p) => (p.updated > a ? p.updated : a), "")),
+    ...BLOG_POSTS.map((p) => page(`/blog/${p.slug}`, p.updated)),
     page("/about"),
     page("/contact"),
     page("/terms", LEGAL_UPDATED),

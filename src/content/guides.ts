@@ -2,7 +2,7 @@ import { GUIDES_BASICS } from "./guides-basics";
 import { GUIDES_RESEARCH } from "./guides-research";
 import { GUIDES_USES } from "./guides-uses";
 
-/** Inline text supports **bold** and [link text](/path) only. */
+/** Inline text supports **bold**, [link text](/path) and `code`. */
 export type GuideBlock =
   | { type: "p"; text: string }
   | { type: "h2"; id: string; text: string }

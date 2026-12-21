@@ -8,6 +8,7 @@ import { FREE_DYNAMIC_CODES } from "@/content/plans";
 import * as codes from "@/lib/server/codes";
 import { db } from "@/lib/server/db";
 import { getPlan } from "@/lib/server/plan";
+import { dbZone } from "@/lib/server/timezone";
 
 export type Result<T = undefined> = { ok: true; data?: T } | { ok: false; error: string };
 
@@ -145,13 +146,11 @@ export async function portalAction() {
 
 export async function setTimezoneAction(tz: string) {
   const user = await getUser();
-  if (!user || user.timezone === tz) return;
-  try {
-    new Intl.DateTimeFormat("en", { timeZone: tz }); // throws on an unknown zone
-  } catch {
-    return;
-  }
-  await db()`update public.profiles set timezone = ${tz} where id = ${user.id}`;
+  if (!user || typeof tz !== "string" || tz.length > 64) return;
+  // store a name Postgres accepts (browsers can report aliases such as America/Indianapolis)
+  const zone = await dbZone(tz);
+  if (user.timezone === zone || (zone === "UTC" && tz !== "UTC")) return;
+  await db()`update public.profiles set timezone = ${zone} where id = ${user.id}`;
   revalidatePath("/dashboard", "layout");
 }
 

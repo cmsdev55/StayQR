@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { cache } from "react";
 import { db } from "./db";
 import { env } from "./env";
+import { dbZone } from "./timezone";
 
 export type SessionUser = { id: string; email: string; name: string | null; timezone: string; verified: boolean; hasPassword: boolean };
 
@@ -28,7 +29,8 @@ export const getUser = cache(async (): Promise<SessionUser | null> => {
   if (Date.now() - row.last_seen_at.getTime() > 3600_000) {
     await db()`update public.sessions set last_seen_at = now(), expires_at = now() + make_interval(days => ${SESSION_DAYS}) where id = ${row.sid}`;
   }
-  return { id: row.id, email: row.email, name: row.name, timezone: row.timezone, verified: !!row.verified_at, hasPassword: row.has_password };
+  // the stored zone can be a browser alias Postgres rejects; resolve it once here for every query that uses it
+  return { id: row.id, email: row.email, name: row.name, timezone: await dbZone(row.timezone), verified: !!row.verified_at, hasPassword: row.has_password };
 });
 
 export async function requireUser(next = "/dashboard") {

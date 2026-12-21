@@ -1,21 +1,19 @@
 import type { GuideBlock } from "./guides";
 import { BLOG_POSTS_2026_12 } from "./blog-2026-12";
+import { FOUNDER } from "./company";
 
 /**
  * The blog: dated posts on specific QR problems and ideas, next to the evergreen guides.
  * Body blocks use the same format as guides (inline **bold** and [link](/path) only).
  */
 
-/**
- * Byline for blog posts. Until the owner supplies a named author (name + photo), posts are credited to the team.
- * To switch to a person: set kind "person", name, role, a short bio and `image` (a file in /public, square, ≥ 400 px).
- */
-export const BLOG_AUTHOR: { kind: "team" | "person"; name: string; role: string; bio: string; image?: string } = {
-  kind: "team",
-  name: "The EndureQR Team",
-  role: "QR code makers",
-  bio: "We build EndureQR, a QR code generator whose codes keep working. Every post is checked against primary sources: the QR code standard, phone makers' documentation and official developer guides.",
-};
+/** Blog posts are credited to the founder, as the guides are (Person node founderLd, page /about#founder). */
+export const BLOG_AUTHOR = {
+  name: FOUNDER.name,
+  role: `${FOUNDER.role}, EndureQR`,
+  path: "/about#founder",
+  bio: `${FOUNDER.name} founded EndureQR in ${FOUNDER.city}, ${FOUNDER.country}, to make QR codes people can print once and trust for years. Every post is checked against primary sources, such as the QR code standard, phone makers' documentation and official developer guides, and lists them at the end.`,
+} as const;
 
 export type BlogCategory = "Fixes" | "How-to" | "Ideas" | "Explainers";
 

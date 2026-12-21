@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AD_SLOTS, AdSlot } from "@/components/ads/ad-slot";
 import { BlogCards } from "@/components/content/blog-cards";
 import { Block } from "@/components/content/blocks";
 import { Breadcrumbs } from "@/components/content/breadcrumbs";
-import { JsonLd, ORG_ID, SITE, WEBSITE_ID, breadcrumbLd, pageGraph } from "@/components/content/json-ld";
+import { FOUNDER_ID, JsonLd, ORG_ID, SITE, WEBSITE_ID, breadcrumbLd, founderLd, pageGraph } from "@/components/content/json-ld";
 import { RelatedTypes } from "@/components/content/type-grid";
 import { CtaBand } from "@/components/sections/cta-band";
 import { Faq } from "@/components/sections/faq";
@@ -27,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: p.title.length + " · EndureQR".length > 60 ? { absolute: p.title } : p.title,
     description: p.description,
     alternates: { canonical: `/blog/${p.slug}` },
-    authors: [{ name: BLOG_AUTHOR.name }],
+    authors: [{ name: BLOG_AUTHOR.name, url: BLOG_AUTHOR.path }],
     openGraph: {
       type: "article",
       title: p.h1,
@@ -41,21 +40,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const fmt = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-const AUTHOR_ID = `${SITE}/blog#author`;
-
-function authorLd() {
-  if (BLOG_AUTHOR.kind === "team") return { "@id": ORG_ID };
-  return {
-    "@type": "Person",
-    "@id": AUTHOR_ID,
-    name: BLOG_AUTHOR.name,
-    jobTitle: BLOG_AUTHOR.role,
-    description: BLOG_AUTHOR.bio,
-    worksFor: { "@id": ORG_ID },
-    ...(BLOG_AUTHOR.image && { image: `${SITE}${BLOG_AUTHOR.image}` }),
-  };
-}
-
 export default async function BlogPostPage({ params }: Props) {
   const p = blogPostBySlug((await params).slug);
   if (!p) notFound();
@@ -72,7 +56,7 @@ export default async function BlogPostPage({ params }: Props) {
     <main>
       <JsonLd data={breadcrumbLd(crumbs)} />
       <JsonLd
-        data={pageGraph({
+        data={pageGraph(founderLd(), {
           "@type": "BlogPosting",
           "@id": `${SITE}/blog/${p.slug}#article`,
           headline: p.h1,
@@ -83,7 +67,7 @@ export default async function BlogPostPage({ params }: Props) {
           isPartOf: { "@id": WEBSITE_ID },
           inLanguage: "en",
           image: `${SITE}/opengraph-image`,
-          author: authorLd(),
+          author: { "@id": FOUNDER_ID },
           publisher: { "@id": ORG_ID },
           citation: p.sources.map((s) => s.url),
         })}
@@ -95,10 +79,9 @@ export default async function BlogPostPage({ params }: Props) {
           <p className="eyebrow fade-up mt-8">{p.category}</p>
           <h1 id="post-title" className="fade-up mt-4 max-w-[24ch] font-display text-display-lg font-semibold text-fg [text-wrap:balance]">{p.h1}</h1>
           <p className="fade-up mt-5 max-w-[60ch] text-body-lg text-fg-muted" style={{ ["--d" as string]: "120ms" }}>{p.summary}</p>
-          <div className="mt-6 flex items-center gap-3 font-mono text-[12px] text-fg-subtle">
-            {BLOG_AUTHOR.image && <Image src={BLOG_AUTHOR.image} alt="" width={32} height={32} className="size-8 rounded-full object-cover" />}
+          <div className="mt-6 font-mono text-[12px] text-fg-subtle">
             <p>
-              By <span className="text-fg-muted">{BLOG_AUTHOR.name}</span> · Published <time dateTime={p.published}>{fmt(p.published)}</time>
+              By <Link href={BLOG_AUTHOR.path} className="text-fg-muted underline decoration-line-strong underline-offset-2 hover:text-fg">{BLOG_AUTHOR.name}</Link> · Published <time dateTime={p.published}>{fmt(p.published)}</time>
               {p.updated !== p.published && <> · Updated <time dateTime={p.updated}>{fmt(p.updated)}</time></>} · {p.readMinutes} min read
             </p>
           </div>
@@ -139,10 +122,12 @@ export default async function BlogPostPage({ params }: Props) {
               </ol>
             </section>
 
-            <aside aria-label="About the author" className="mt-4 flex items-start gap-4 rounded-md border border-line bg-bg-raised p-5">
-              {BLOG_AUTHOR.image && <Image src={BLOG_AUTHOR.image} alt={BLOG_AUTHOR.name} width={56} height={56} className="size-14 shrink-0 rounded-full object-cover" />}
+            <aside aria-label="About the author" className="mt-4 rounded-md border border-line bg-bg-raised p-5">
               <div>
-                <p className="font-medium text-fg">{BLOG_AUTHOR.name}</p>
+                <p className="font-medium text-fg">
+                  <Link href={BLOG_AUTHOR.path} className="hover:underline">{BLOG_AUTHOR.name}</Link>
+                  <span className="ml-2 text-body-sm font-normal text-fg-subtle">{BLOG_AUTHOR.role}</span>
+                </p>
                 <p className="mt-1 text-body-sm text-fg-muted">{BLOG_AUTHOR.bio}</p>
               </div>
             </aside>

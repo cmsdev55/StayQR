@@ -35,7 +35,7 @@ export const TERMS: LegalDoc = {
       id: "who",
       title: "Who we are",
       body: [
-        `EndureQR ("EndureQR", "we", "us") runs the website at ${COMPANY.site}, the free QR code generator, the EndureQR dashboard and related services (together, the "Service"). EndureQR is run by ${FOUNDER.name}, based in ${FOUNDER.city}, ${FOUNDER.country}.`,
+        `EndureQR ("EndureQR", "we", "us") runs the website at ${COMPANY.site}, the free QR code generator, the EndureQR dashboard and related services (together, the "Service"). EndureQR is run by ${FOUNDER.name}.`,
         "By using the Service you agree to these terms. If you use it for an organisation, you confirm you are allowed to accept them on its behalf.",
       ],
     },
@@ -136,7 +136,7 @@ export const PRIVACY: LegalDoc = {
       id: "controller",
       title: "Who is responsible for your data",
       body: [
-        `EndureQR, run by ${FOUNDER.name} in ${FOUNDER.city}, ${FOUNDER.country}, is the controller of the personal data described here. Contact us about privacy at ${email.privacy}.`,
+        `EndureQR, run by ${FOUNDER.name}, is the controller of the personal data described here. Contact us about privacy at ${email.privacy}.`,
         "For scan data about the dynamic codes you create, you decide why the codes are used and we process scan data on your behalf to give you analytics.",
       ],
     },

@@ -26,7 +26,6 @@ export function founderLd() {
     description: `Founder of ${COMPANY.name}. Builds the product and writes the guides, checking each fact against its primary source.`,
     knowsAbout: ["QR codes", "Dynamic QR codes", "QR code printing"],
     worksFor: { "@id": ORG_ID },
-    homeLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: FOUNDER.city, addressCountry: FOUNDER.countryCode } },
   };
 }
 
@@ -42,7 +41,6 @@ export function organizationLd() {
     image: { "@id": `${SITE}/#logo` },
     email: COMPANY.email.hello,
     founder: { "@id": FOUNDER_ID },
-    address: { "@type": "PostalAddress", addressLocality: FOUNDER.city, addressCountry: FOUNDER.countryCode },
     sameAs: [...SOCIAL, ...PROFILES].map((s) => s.url),
     contactPoint: [
       { "@type": "ContactPoint", contactType: "customer support", email: COMPANY.email.hello, availableLanguage: "en" },

@@ -28,11 +28,8 @@ export const COMPANY = {
 export const FOUNDER = {
   name: "Armaghan Abdul Qayyum",
   role: "Founder",
-  city: "Lahore",
-  country: "Pakistan",
-  countryCode: "PK",
   bio: [
-    "Armaghan Abdul Qayyum founded EndureQR in Lahore, Pakistan, to make QR codes that people can print once and trust for years.",
+    "Armaghan Abdul Qayyum founded EndureQR to make QR codes that people can print once and trust for years.",
     "Armaghan builds the product and writes the guides on this site, checking each fact against its primary source, such as the QR code standard, phone makers' documentation or the pricing pages of the services compared.",
   ],
 };

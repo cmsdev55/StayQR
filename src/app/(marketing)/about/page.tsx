@@ -39,7 +39,7 @@ export default function AboutPage() {
             immediate
             className="mt-6"
             title="QR codes that *keep working.*"
-            intro={`EndureQR is a web-based QR code generator run by ${FOUNDER.name} in ${FOUNDER.city}, ${FOUNDER.country}. Its free generator makes static QR codes in ${QR_TYPES.length} types that never expire, with no sign-up or watermark. Its paid plans add dynamic QR codes you can edit after printing, and those codes keep redirecting to their last destination even after you cancel.`}
+            intro={`EndureQR is a web-based QR code generator run by ${FOUNDER.name}. Its free generator makes static QR codes in ${QR_TYPES.length} types that never expire, with no sign-up or watermark. Its paid plans add dynamic QR codes you can edit after printing, and those codes keep redirecting to their last destination even after you cancel.`}
           />
         </div>
       </section>
@@ -69,7 +69,7 @@ export default function AboutPage() {
             <div>
               <p className="font-display text-h4 font-semibold text-fg">{FOUNDER.name}</p>
               <p className="mt-1 font-mono text-[12px] uppercase tracking-[0.08em] text-fg-subtle">
-                {FOUNDER.role} · {FOUNDER.city}, {FOUNDER.country}
+                {FOUNDER.role}
               </p>
             </div>
             {FOUNDER.bio.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}

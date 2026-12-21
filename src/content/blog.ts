@@ -12,7 +12,7 @@ export const BLOG_AUTHOR = {
   name: FOUNDER.name,
   role: `${FOUNDER.role}, EndureQR`,
   path: "/about#founder",
-  bio: `${FOUNDER.name} founded EndureQR in ${FOUNDER.city}, ${FOUNDER.country}, to make QR codes people can print once and trust for years. Every post is checked against primary sources, such as the QR code standard, phone makers' documentation and official developer guides, and lists them at the end.`,
+  bio: `${FOUNDER.name} founded EndureQR to make QR codes people can print once and trust for years. Every post is checked against primary sources, such as the QR code standard, phone makers' documentation and official developer guides, and lists them at the end.`,
 } as const;
 
 export type BlogCategory = "Fixes" | "How-to" | "Ideas" | "Explainers";

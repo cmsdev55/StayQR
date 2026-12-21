@@ -50,8 +50,8 @@ export default function ContactPage() {
           <div className="mt-14 grid max-w-[64ch] gap-4 text-body text-fg-muted">
             <h2 className="font-display text-h4 font-semibold text-fg">Who answers</h2>
             <p>
-              EndureQR is run by {FOUNDER.name} from {FOUNDER.city}, {FOUNDER.country}, and {FOUNDER.name.split(" ")[0]} reads every email
-              sent to these addresses. Replies come within {COMPANY.replyWithin}, on Pakistan time (UTC+5).
+              EndureQR is run by {FOUNDER.name}, and {FOUNDER.name.split(" ")[0]} reads every email
+              sent to these addresses. Replies come within {COMPANY.replyWithin}, on UTC+5 time.
             </p>
             <p>
               To help us answer in one go, tell us the email you signed up with and, for a dynamic code, its short link (the part after{" "}

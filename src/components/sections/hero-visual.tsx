@@ -20,7 +20,7 @@ const fallbackVars = {
 const HeroScene = dynamic(() => import("@/components/three/hero-scene"), { ssr: false });
 
 const SCANS = [
-  { city: "Lahore, PK", device: "iPhone" },
+  { city: "Paris, FR", device: "iPhone" },
   { city: "Manchester, UK", device: "Android" },
   { city: "Austin, US", device: "iPhone" },
   { city: "Dubai, AE", device: "Android" },

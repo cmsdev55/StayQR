@@ -24,13 +24,13 @@ const BODY: GuideBlock[] = [
   { type: "h2", id: "what-is-a-wa-me-link", text: "What is a WhatsApp link?" },
   {
     type: "p",
-    text: "A WhatsApp link, or click-to-chat link, is WhatsApp's own way to start a chat without saving a number first. It looks like **wa.me/923001234567**: the domain wa.me followed by the full phone number in international format. Add **?text=** and a message, and that message is already typed when the chat opens. Tapping the link opens WhatsApp on a phone or computer, or WhatsApp Web in the browser.",
+    text: "A WhatsApp link, or click-to-chat link, is WhatsApp's own way to start a chat without saving a number first. It looks like **wa.me/447700900123**: the domain wa.me followed by the full phone number in international format. Add **?text=** and a message, and that message is already typed when the chat opens. Tapping the link opens WhatsApp on a phone or computer, or WhatsApp Web in the browser.",
   },
   { type: "h2", id: "how-to-make", text: "How to create a WhatsApp link" },
   {
     type: "ol",
     items: [
-      "Type your WhatsApp number with the country code, for example +92 300 1234567 or +44 7700 900123. The generator removes the +, spaces and dashes for you.",
+      "Type your WhatsApp number with the country code, for example +1 555 123 4567 or +44 7700 900123. The generator removes the +, spaces and dashes for you.",
       "Add an opening message if you like, such as \"Hi, I'd like to order\" or \"Hi, I saw your ad\".",
       "Press **Copy link** and paste it wherever you want people to contact you.",
       "Press **Test it** to check it opens a chat with the right number before you share it.",
@@ -38,17 +38,17 @@ const BODY: GuideBlock[] = [
   },
   {
     type: "p",
-    text: "The most common mistake is the local format. Leave out the leading 0 of a local number and any 00 or + before the country code: **0300 1234567** in Pakistan becomes **923001234567**, and **07700 900123** in the UK becomes **447700900123**. A wrong format opens a \"phone number shared via url is invalid\" message instead of your chat.",
+    text: "The most common mistake is the local format. Leave out the leading 0 of a local number and any 00 or + before the country code: **0151 23456789** in Germany becomes **4915123456789**, and **07700 900123** in the UK becomes **447700900123**. A wrong format opens a \"phone number shared via url is invalid\" message instead of your chat.",
   },
   { type: "h2", id: "link-formats", text: "WhatsApp link formats" },
   {
     type: "table",
     head: ["Link", "What it does"],
     rows: [
-      ["wa.me/923001234567", "Opens a chat with that number"],
-      ["wa.me/923001234567?text=Hi%20there", "Opens the chat with \"Hi there\" already typed"],
+      ["wa.me/447700900123", "Opens a chat with that number"],
+      ["wa.me/447700900123?text=Hi%20there", "Opens the chat with \"Hi there\" already typed"],
       ["wa.me/?text=Hi%20there", "Opens WhatsApp with the message ready and lets the person choose a contact"],
-      ["api.whatsapp.com/send?phone=923001234567", "The older long form; it does the same as wa.me"],
+      ["api.whatsapp.com/send?phone=447700900123", "The older long form; it does the same as wa.me"],
       ["chat.whatsapp.com/…", "A group invite link, made in the group's settings, not here"],
     ],
   },
@@ -87,7 +87,7 @@ const BODY: GuideBlock[] = [
 const FAQ = [
   {
     q: "How do I create a WhatsApp link?",
-    a: "Type your number with the country code into the generator above, add an optional message and copy the link. It's a wa.me link, such as wa.me/923001234567, which opens a chat with you.",
+    a: "Type your number with the country code into the generator above, add an optional message and copy the link. It's a wa.me link, such as wa.me/447700900123, which opens a chat with you.",
   },
   {
     q: "Is the WhatsApp link generator free?",
@@ -95,7 +95,7 @@ const FAQ = [
   },
   {
     q: "Why does my WhatsApp link say the phone number is invalid?",
-    a: "The number is usually in local format. Use the full international number without the leading 0, +, spaces or dashes: 0300 1234567 in Pakistan becomes 923001234567. Also check the number is registered on WhatsApp.",
+    a: "The number is usually in local format. Use the full international number without the leading 0, +, spaces or dashes: 07700 900123 in the UK becomes 447700900123. Also check the number is registered on WhatsApp.",
   },
   {
     q: "Can I make a WhatsApp link with a message?",

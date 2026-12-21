@@ -22,13 +22,13 @@ export const TERMS: LegalDoc = {
   title: "Terms of Service",
   description: "Plain-English EndureQR terms: plans, 14-day refunds, acceptable use, what keeps working after you cancel, and 90 days' notice if the service ever closes.",
   effective: LEGAL_EFFECTIVE,
-  updated: LEGAL_EFFECTIVE,
+  updated: "21 December 2026",
   summary: [
     "Free static codes are yours to use however you like, with no account and no attribution.",
     "Dynamic codes keep redirecting to their last destination after you cancel, as described in section 6.",
     "Don't point codes at anything illegal, harmful or deceptive. We can pause codes that do.",
     "Paid plans renew until you cancel, and you can ask for a full refund within 14 days of your first payment.",
-    `The laws of ${COMPANY.jurisdiction} apply. Questions go to ${email.hello}.`,
+    `Questions go to ${email.hello}.`,
   ],
   sections: [
     {
@@ -107,9 +107,9 @@ export const TERMS: LegalDoc = {
     },
     {
       id: "law",
-      title: "Governing law, changes and contact",
+      title: "Your rights, changes and contact",
       body: [
-        `These terms are governed by the laws of ${COMPANY.jurisdiction}, and disputes go to its courts, unless the consumer law where you live gives you the right to bring a claim there.`,
+        "Nothing in these terms takes away rights you have under the consumer law where you live.",
         "We'll post changes to these terms on this page and update the date above. For significant changes, we'll also email account holders at least 30 days before they take effect.",
         `Questions about these terms: ${email.hello}.`,
       ],
@@ -122,7 +122,7 @@ export const PRIVACY: LegalDoc = {
   title: "Privacy Policy",
   description: "Our free generator runs in your browser, so what you type never reaches us. See what scan data dynamic codes record, how long we keep it and your rights.",
   effective: LEGAL_EFFECTIVE,
-  updated: "14 December 2026",
+  updated: "21 December 2026",
   summary: [
     "The free generator runs in your browser. What you type and the logos you upload never reach our servers.",
     "For scans of dynamic codes we record anonymous facts: time, approximate city, device type. We don't build profiles of the people who scan.",

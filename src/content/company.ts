@@ -10,7 +10,6 @@ export const COMPANY = {
   name: "EndureQR",
   site: SITE_HOST,
   /** Courts and law named in the Terms. */
-  jurisdiction: "Pakistan",
   /**
    * Public addresses. Set NEXT_PUBLIC_CONTACT_EMAIL to a mailbox you control and it is used for all three
    * (support, privacy, abuse) until separate mailboxes exist on your own domain.

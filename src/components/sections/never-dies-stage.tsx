@@ -25,7 +25,7 @@ const BEATS = {
 type Phase = 0 | 1 | 2 | 3 | 4; // live · cancelled · cracking · dead · end
 const phaseAt = (p: number): Phase => (p < 0.14 ? 0 : p < 0.27 ? 1 : p < 0.42 ? 2 : p < 0.72 ? 3 : 4);
 
-const CITIES = ["Austin", "Leeds", "Lahore", "Lyon", "Osaka", "Denver", "Porto", "Dubai", "Oslo", "Perth"];
+const CITIES = ["Austin", "Leeds", "Lille", "Lyon", "Osaka", "Denver", "Porto", "Dubai", "Oslo", "Perth"];
 const END_WORDS = "Cancel anytime. Your codes keep working.".split(" ");
 
 type Cell = { r: number; c: number; delay: number; vx: number; spin: number };

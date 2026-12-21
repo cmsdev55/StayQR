@@ -10,7 +10,7 @@ import { LAND_BITS, LAND_H, LAND_W } from "./land-mask";
 export const SCAN_CITIES = [
   { name: "London", lat: 51.5, lon: -0.12 },
   { name: "Austin", lat: 30.27, lon: -97.74 },
-  { name: "Lahore", lat: 31.55, lon: 74.34 },
+  { name: "Singapore", lat: 1.35, lon: 103.82 },
   { name: "São Paulo", lat: -23.55, lon: -46.63 },
   { name: "Berlin", lat: 52.52, lon: 13.4 },
   { name: "Tokyo", lat: 35.68, lon: 139.69 },

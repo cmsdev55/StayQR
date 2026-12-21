@@ -34,7 +34,7 @@ export function WhatsAppLinkGenerator() {
   const digits = number.replace(/\D/g, "").replace(/^00/, "");
   const warn =
     mode === "chat" && number.trim() && !number.trim().startsWith("+") && !number.trim().startsWith("00") && /^0/.test(digits)
-      ? "This looks like a local number starting with 0. Use the international format: country code first, without the leading 0 (for example +92 300 1234567, not 0300 1234567)."
+      ? "This looks like a local number starting with 0. Use the international format: country code first, without the leading 0 (for example +44 7700 900123, not 07700 900123)."
       : mode === "chat" && digits && (digits.length < 8 || digits.length > 15)
         ? "WhatsApp numbers are usually 8 to 15 digits including the country code. Check the number."
         : "";
@@ -82,7 +82,7 @@ export function WhatsAppLinkGenerator() {
         {mode === "chat" && (
           <div className="flex flex-col gap-2">
             <label htmlFor={`${uid}-num`} className="text-body-sm font-medium text-fg">WhatsApp number, with country code</label>
-            <input id={`${uid}-num`} type="tel" inputMode="tel" autoComplete="off" value={number} onChange={(e) => setNumber(e.target.value)} placeholder="+92 300 1234567" className={cn(fieldClass, "h-12 px-4 text-body")} />
+            <input id={`${uid}-num`} type="tel" inputMode="tel" autoComplete="off" value={number} onChange={(e) => setNumber(e.target.value)} placeholder="+44 7700 900123" className={cn(fieldClass, "h-12 px-4 text-body")} />
             {warn && <p className="text-[13px] text-fg">{warn}</p>}
           </div>
         )}

@@ -1,8 +1,8 @@
 "use client";
 
-/** Reopens Google's consent message (Funding Choices). Shown only when ads are live (client + a slot id), since the message comes with the AdSense script. */
+/** Reopens Google's consent message (Funding Choices). Shown whenever the AdSense script loads (client id set), since the message comes with it. */
 export function PrivacySettingsLink({ className }: { className?: string }) {
-  if (!process.env.NEXT_PUBLIC_ADSENSE_CLIENT || !(process.env.NEXT_PUBLIC_ADSENSE_SLOT_TOOL || process.env.NEXT_PUBLIC_ADSENSE_SLOT_GUIDE)) return null;
+  if (!process.env.NEXT_PUBLIC_ADSENSE_CLIENT) return null;
   const open = () => {
     const w = window as Window & { googlefc?: { callbackQueue?: unknown[]; showRevocationMessage?: () => void } };
     w.googlefc = w.googlefc || {};

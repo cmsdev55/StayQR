@@ -5,9 +5,10 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
 const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
-// Load AdSense's site-wide script only once an ad slot is configured. Until then it costs every page
-// ~230 KB of JS for nothing; ownership stays verified through the google-adsense-account meta tag and ads.txt.
-const ADS_LIVE = Boolean(ADSENSE_CLIENT && (process.env.NEXT_PUBLIC_ADSENSE_SLOT_TOOL || process.env.NEXT_PUBLIC_ADSENSE_SLOT_GUIDE));
+// AdSense's site-wide script loads on every public page once the client id is set. Google's site review
+// looks for this code on pages that get regular views (support.google.com/adsense/answer/7584263), it powers
+// Auto ads after approval, and it carries Google's consent message for EEA/UK and US-state visitors.
+const ADS_LIVE = Boolean(ADSENSE_CLIENT);
 
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
   return (

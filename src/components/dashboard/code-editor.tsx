@@ -1,7 +1,7 @@
 "use client";
 
 import { COMPANY } from "@/content/company";
-import Link from "next/link";
+import Link from "@/components/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { deleteCodeAction, saveCodeAction } from "@/app/dashboard/actions";

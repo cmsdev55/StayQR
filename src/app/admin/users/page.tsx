@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/link";
 import { day, PlanBadge, StatusBadge, td, th, tableWrap, thead } from "@/components/admin/format";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { fieldClass } from "@/components/ui/input";

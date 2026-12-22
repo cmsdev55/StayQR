@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { Fragment } from "react";
 
 /** Renders the guides' inline markup: **bold**, [text](/path) and `code`. */

@@ -5,7 +5,7 @@
  * (jsQR). Nothing is uploaded. The camera stays off (the site's Permissions-Policy disables it), so this is
  * the "scan a QR code from an image or screenshot" tool, not a live camera scanner.
  */
-import Link from "next/link";
+import Link from "@/components/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";

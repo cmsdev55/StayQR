@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { Logo } from "@/components/logo";
 
 /** Login / signup: form on the left, a quiet brand panel on large screens. */

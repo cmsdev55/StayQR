@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 
 /** Visible breadcrumb trail (pair it with breadcrumbLd for structured data). */
 export function Breadcrumbs({ items }: { items: { name: string; path: string }[] }) {

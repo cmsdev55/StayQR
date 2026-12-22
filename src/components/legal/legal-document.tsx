@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { RichText } from "@/components/content/rich-text";
 import type { LegalDoc } from "@/content/legal";
 

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import type { Guide } from "@/content/guides";
 
 /** Guide teasers: category, title, standfirst and reading time. */

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/link";
 import { day, money, td, th, tableWrap, thead, when } from "@/components/admin/format";
 import { overview } from "@/lib/server/admin";
 

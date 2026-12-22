@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/link";
 import { ResendVerificationForm, StatusMark } from "@/components/auth/verify-email";
 import { safeNext, validEmail } from "@/lib/server/auth";
 

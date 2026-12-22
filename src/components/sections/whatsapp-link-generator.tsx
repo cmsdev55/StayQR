@@ -5,7 +5,7 @@
  * or a share link (https://wa.me/?text=<message>) that lets people pick the contact. Copy, test and get a QR
  * code for the same link. Runs in the browser; nothing is sent anywhere.
  */
-import Link from "next/link";
+import Link from "@/components/link";
 import { useId, useMemo, useState } from "react";
 import { QrCanvas } from "@/components/qr/qr-canvas";
 import { Button, buttonVariants } from "@/components/ui/button";

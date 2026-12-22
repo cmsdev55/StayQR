@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/link";
 import { useEffect, useRef, useState } from "react";
 import type { SessionInfo } from "@/app/api/session/route";
 import { cn } from "@/lib/utils";

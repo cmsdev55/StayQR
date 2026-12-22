@@ -7,7 +7,7 @@
  *   - module floor: 0.8 mm per module for everyday printing, 0.4 mm (GS1's 0.396 mm) for sharp professional print
  * Everything runs in the browser.
  */
-import Link from "next/link";
+import Link from "@/components/link";
 import { useId, useMemo, useState } from "react";
 import { fieldClass } from "@/components/ui/input";
 import { qrMatrix } from "@/lib/qr";

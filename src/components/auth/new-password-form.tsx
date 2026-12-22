@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/link";
 import { useActionState } from "react";
 import { resetConfirmAction, type AuthState } from "@/app/(auth)/actions";
 import { Button } from "@/components/ui/button";

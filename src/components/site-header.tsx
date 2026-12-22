@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/link";
 import { useEffect, useState } from "react";
 import { AccountMenu, accountLinks, Avatar, LogoutButton, useSession } from "@/components/account-menu";
 import { ButtonLink } from "@/components/ui/button";

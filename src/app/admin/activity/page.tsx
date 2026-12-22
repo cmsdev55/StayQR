@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/link";
 import { ACTION_LABEL, detailText, td, th, tableWrap, thead, when } from "@/components/admin/format";
 import { adminLog } from "@/lib/server/admin";
 

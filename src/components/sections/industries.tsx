@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/link";
 import { useState } from "react";
 import { IndustryIcon } from "@/components/industry-icon";
 import { Marquee } from "@/components/ui/marquee";

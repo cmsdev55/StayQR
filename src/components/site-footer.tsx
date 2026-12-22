@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { CookieSettingsLink } from "@/components/analytics/clarity";
 import { PrivacySettingsLink } from "@/components/ads/privacy-settings-link";
 import { Logo } from "@/components/logo";

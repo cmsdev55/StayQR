@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { QR_TYPES, type QrTypeDef } from "@/lib/qr-types";
 import { cn } from "@/lib/utils";
 

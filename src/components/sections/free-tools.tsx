@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { GuideCards } from "@/components/content/guide-cards";
 import { MoreTools } from "@/components/content/more-tools";
 import { TypeGrid } from "@/components/content/type-grid";

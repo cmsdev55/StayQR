@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { APP_ID, JsonLd, breadcrumbLd, pageGraph, webPageLd } from "@/components/content/json-ld";
-import Link from "next/link";
+import Link from "@/components/link";
 import { notFound } from "next/navigation";
 import { Logo } from "@/components/logo";
 import { CtaBand } from "@/components/sections/cta-band";

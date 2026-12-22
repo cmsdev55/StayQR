@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/link";
 import { useRef, useState, useTransition } from "react";
 import { bulkCreateAction } from "@/app/dashboard/actions";
 import { Button, ButtonLink } from "@/components/ui/button";

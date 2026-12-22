@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/link";
 import { Breadcrumbs } from "@/components/content/breadcrumbs";
 import { JsonLd, ORG_ID, breadcrumbLd, founderLd, pageGraph, webPageLd } from "@/components/content/json-ld";
 import { CtaBand } from "@/components/sections/cta-band";

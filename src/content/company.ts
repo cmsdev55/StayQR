@@ -59,7 +59,7 @@ export const PROVIDERS = [
   { name: "Railway", role: "database hosting" },
   { name: "Resend", role: "account emails (confirmation and password reset)" },
   { name: "Polar", role: "checkout, payments, tax and invoices (merchant of record)" },
-  { name: "Google", role: "optional sign-in with a Google account, and AdSense advertising on the free generator and guide pages" },
+  { name: "Google", role: "optional sign-in with a Google account, and AdSense advertising on our public pages (never the dashboard or scan pages)" },
   { name: "Microsoft", role: "usage analytics on public pages (Microsoft Clarity)" },
 ];
 

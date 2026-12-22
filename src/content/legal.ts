@@ -159,7 +159,7 @@ export const PRIVACY: LegalDoc = {
         "**To provide the Service** (create and redirect codes, show analytics, manage your account and send service emails): necessary to perform our contract with you.",
         "**To keep the Service safe** (detect phishing and abuse, prevent fraud, investigate security issues): our legitimate interest in protecting you, people who scan codes, and us.",
         "**To improve the Service** using aggregated, non-identifying statistics: our legitimate interest. Usage analytics with Microsoft Clarity: your consent in the EEA, the UK and Switzerland, and our legitimate interest elsewhere, which you can object to at any time.",
-        "**To show ads** on the free generator and guide pages: with your consent where the law requires it (see Cookies and advertising).",
+        "**To show ads** on our public pages, such as the free generators, guides and blog: with your consent where the law requires it (see Cookies and advertising).",
         "**To meet legal obligations**, such as keeping order records for tax: legal obligation.",
       ],
     },
@@ -168,7 +168,7 @@ export const PRIVACY: LegalDoc = {
       title: "Cookies and advertising",
       body: [
         "**Essential storage:** we store your light or dark theme choice in your browser, and when you log in we set a session cookie so you stay signed in. These are needed for the site to work and don't track you.",
-        "**Advertising:** the free generator and guide pages show ads served by Google AdSense. Google and its partners use cookies and similar technologies to serve ads, limit how often you see them and measure their performance. Ads may be personalised based on your visits to this and other sites, but only where you have given consent; otherwise Google shows non-personalised ads.",
+        "**Advertising:** our public pages, such as the free generators, guides and blog, show ads served by Google AdSense. Your dashboard and the pages your QR codes open never show ads. Google and its partners use cookies and similar technologies to serve ads, limit how often you see them and measure their performance. Ads may be personalised based on your visits to this and other sites, but only where you have given consent; otherwise Google shows non-personalised ads.",
         "If you are in the European Economic Area, the UK or Switzerland, you will see a consent message before any advertising cookies are used, and you can change your choice at any time through the privacy settings link at the bottom of those pages.",
         "You can learn how Google uses data from sites that show its ads at [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites), and turn off personalised ads at [adssettings.google.com](https://adssettings.google.com).",
         "**Visit statistics:** we count visits with Vercel Web Analytics, which doesn't use cookies and doesn't identify you. It records the page, the site that sent you, your country and your device and browser type. Visitors are told apart by a temporary value that is discarded after 24 hours, so you can't be followed across days or other sites.",

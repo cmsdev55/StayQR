@@ -303,4 +303,254 @@ export const BLOG_POSTS_2026_12: BlogPost[] = [
       { label: "Android Developers: Common intents (Maps)", url: "https://developer.android.com/guide/components/intents-common" },
     ],
   },
+  {
+    slug: "qr-code-domain-expired",
+    title: "Domain expired? What happens to your printed QR codes",
+    h1: "What happens to your printed QR codes when your domain expires",
+    description:
+      "A QR code pointing to your website fails with your domain. See what people get when they scan, how long you have to renew and how to protect printed codes.",
+    category: "Explainers",
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    readMinutes: 6,
+    summary:
+      "A static QR code never expires, but the web address inside it can. If your domain registration lapses, every printed code sends people somewhere else. Here is the timeline, and how to make sure it never happens to you.",
+    body: [
+      {
+        type: "p",
+        text: "A static QR code on your menu, packaging or business card holds your web address itself, for example `https://yourshop.com/menu`. Nothing about the code can expire. But the code is only as alive as the domain in it. If the registration for `yourshop.com` isn't renewed, every copy you ever printed stops reaching you, and after a few weeks the address can belong to someone else.",
+      },
+      {
+        type: "p",
+        text: "Below is what happens, step by step, under the rules ICANN sets for generic domains such as .com, .net, .org and .shop. Country-code domains such as .co.uk, .de or .fr follow their own registry's rules, so check your registrar's terms for those.",
+      },
+      { type: "h2", id: "before-expiry", text: "Before expiry: at least two reminders" },
+      {
+        type: "p",
+        text: "ICANN's [Expired Registration Recovery Policy](https://www.icann.org/resources/pages/errp-2013-02-28-en) requires registrars to warn you at least twice: about one month before the domain expires and about one week before. If you haven't renewed within five days after expiry, they must send at least one more notice with renewal instructions.",
+      },
+      {
+        type: "tip",
+        text: "Check which email address your registrar has on file. If it's an address on the same domain, such as you@yourshop.com, the reminders sent after expiry may never reach you, because your email stops working along with the website.",
+      },
+      { type: "h2", id: "after-expiry", text: "The domain expires: scans stop reaching you" },
+      {
+        type: "p",
+        text: "The policy lets registrars delete an expired registration at any time, but it also requires them to cut off the domain's normal DNS, the system that sends visitors to your website and email to your inbox. If they delete it within eight days of expiry, the cut-off runs from the expiry date. If they keep it longer, it must be cut off for at least the last eight days you can still renew. So depending on the registrar, your site may keep working for a few days or stop at once.",
+      },
+      {
+        type: "p",
+        text: "Once it's cut off, someone scanning your code gets an error page, or a page from your registrar. ICANN requires that page to say clearly that the domain has expired and how to renew it. Either way, they don't get your menu, booking page or product information.",
+      },
+      { type: "h2", id: "renew", text: "Renew in time and the codes work again" },
+      {
+        type: "p",
+        text: "Until the registrar deletes the domain, it must let you renew it, and once you do, it must restore your settings \"immediately or as soon as is commercially reasonable\". Your printed codes start working again without any change, because the address inside them never changed. Registrars may charge more for a late renewal, and they must publish those fees on their website.",
+      },
+      { type: "h2", id: "redemption", text: "After deletion: 30 days to buy it back" },
+      {
+        type: "p",
+        text: "Deletion isn't the end yet. Generic domain registries must offer a **30-day Redemption Grace Period**, during which the registrar that deleted the domain must let you restore it. Expect a restore fee on top of the renewal. In a domain lookup this shows as the status `redemptionPeriod`.",
+      },
+      { type: "h2", id: "released", text: "After that: anyone can register it" },
+      {
+        type: "p",
+        text: "ICANN's [status code guide](https://www.icann.org/resources/pages/epp-status-codes-2014-06-16-en) explains the last step. Five calendar days after the redemption period ends, the domain is purged from the registry and \"becomes available for registration\". During those days it shows as `pendingDelete`.",
+      },
+      {
+        type: "p",
+        text: "This is the step that matters for printed codes. Whoever registers the name next receives every scan of every code you printed, on every flyer, box, sign and card still out there. It might become a parked page full of ads, a competitor's site or something worse, and you can't take back the copies already in people's hands.",
+      },
+      {
+        type: "table",
+        head: ["Stage", "What a scan shows", "Can you fix it?"],
+        rows: [
+          ["Before expiry", "Your site", "Yes: renew as normal"],
+          ["Expired, not yet deleted", "Your site for a few days, then an error or the registrar's expiry page", "Yes: renew, possibly with a late fee"],
+          ["Redemption period (30 days)", "An error or the registrar's page", "Yes: restore through the registrar, with a fee"],
+          ["Pending delete (5 days)", "An error", "Usually not. Contact the registrar at once"],
+          ["Released", "Whatever the new owner puts there", "Only if you can buy it back from them"],
+        ],
+      },
+      { type: "h2", id: "dynamic-codes", text: "Dynamic QR codes: whose domain matters?" },
+      {
+        type: "p",
+        text: "A [dynamic QR code](/guides/static-vs-dynamic-qr-codes) holds the generator's short link, not your address. If your own domain lapses, the code still reaches the generator, and you can point it at a new site without reprinting. That's one real advantage of dynamic codes for long print runs.",
+      },
+      {
+        type: "p",
+        text: "The weak point moves to the short link's domain. If your dynamic codes use a custom short domain, that domain has to be renewed too. Bitly, for example, [says](https://support.bitly.com/hc/en-us/articles/360029870551-What-happens-when-I-downgrade-to-a-lower-subscription-plan) that if you downgrade to a plan without a custom domain, \"We won't renew the registration for your complimentary domain. When that registration expires, any links using that domain will stop working.\" The generator's own plan rules matter as well, which our [guide to expiring QR codes](/guides/do-qr-codes-expire) covers.",
+      },
+      { type: "h2", id: "protect", text: "How to protect codes you've printed" },
+      {
+        type: "ol",
+        items: [
+          "**Turn on auto-renew** at your registrar, and keep the payment card on file up to date. If the card expires, auto-renew can fail without you noticing.",
+          "**Renew for several years at once** for any domain that appears on long-lasting print: packaging, signs, engraved tags, vehicle wraps.",
+          "**Use a contact email on another domain**, such as a Gmail or Outlook address, so the registrar's warnings still reach you if the domain goes down.",
+          "**Add your own calendar reminder** a month before the expiry date. Treat the registrar's emails as a backup.",
+          "**Moving to a new domain? Keep the old one** and redirect it to the new site, so codes already in circulation keep landing somewhere useful.",
+          "**Before you print, scan the code** and read the address. It should be a domain you control. Our free [QR code scanner](/qr-code-scanner) reads a photo or screenshot of a code if you want to check one you didn't make.",
+        ],
+      },
+      { type: "h2", id: "already-lapsed", text: "Already lapsed? What to do now" },
+      {
+        type: "p",
+        text: "Look the domain up in ICANN's free [lookup tool](https://lookup.icann.org/en) and check its status. If it's expired but not yet deleted, or shows `redemptionPeriod`, contact your registrar today: you can still get it back, and your codes will work again. If it's in `pendingDelete` or already gone, register a new domain, make new codes and replace the printed ones you can reach, starting with the places that get the most scans.",
+      },
+      {
+        type: "p",
+        text: "When you make the new codes, choose static codes on a domain you'll keep. Use a dynamic code only where the destination really needs to change. Our [QR code generator](/qr-code-generator) makes static codes with no sign-up, and EndureQR's [dynamic codes](/dynamic-qr-code-generator) keep redirecting even if you cancel your plan.",
+      },
+    ],
+    faq: [
+      {
+        q: "Does a QR code stop working when the website's domain expires?",
+        a: "The code itself still scans, but the address inside it stops working. Depending on the registrar, the site may load for a few more days or stop at once. After that, people get an error or the registrar's expiry page. Once the domain is released, whoever registers it next gets your scans.",
+      },
+      {
+        q: "How long after expiry can I renew a .com domain?",
+        a: "Until your registrar deletes it, it must let you renew. After deletion, the registry keeps it in a 30-day redemption period, when you can restore it through the registrar for a fee. Five days after that, it becomes available to anyone.",
+      },
+      {
+        q: "Will my QR codes work again after I renew?",
+        a: "Yes. A static code holds your address, not a copy of the site, so it works again as soon as the domain does. It can take a short while for every network to pick up the restored settings.",
+      },
+      {
+        q: "Are dynamic QR codes safe from domain expiry?",
+        a: "From your own domain's expiry, mostly: you can point the code at a new address. But they depend on the short link's domain and on the generator's plan, so check both before you print.",
+      },
+    ],
+    relatedTools: ["url", "vcard", "text"],
+    sources: [
+      { label: "ICANN: Expired Registration Recovery Policy (ERRP)", url: "https://www.icann.org/resources/pages/errp-2013-02-28-en" },
+      { label: "ICANN: EPP status codes, what do they mean?", url: "https://www.icann.org/resources/pages/epp-status-codes-2014-06-16-en" },
+      { label: "ICANN Lookup", url: "https://lookup.icann.org/en" },
+      { label: "Bitly Support: What happens when I downgrade to a lower subscription plan?", url: "https://support.bitly.com/hc/en-us/articles/360029870551-What-happens-when-I-downgrade-to-a-lower-subscription-plan" },
+    ],
+  },
+  {
+    slug: "qr-code-on-shop-window",
+    title: "QR code on a shop window won't scan? Fixes",
+    h1: "Why QR codes on shop windows don't scan, and how to fix them",
+    description:
+      "Window QR codes fail for reasons paper doesn't: glare, decals printed for the wrong side, see-through backgrounds, tinted glass and distance. Here's each fix.",
+    category: "Fixes",
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    readMinutes: 6,
+    summary:
+      "A shop window is a great spot for a QR code: opening hours, a menu or bookings for people walking past after closing time. Glass adds five problems paper doesn't have, and each one has a fix.",
+    body: [
+      {
+        type: "p",
+        text: "A code in the window works when the shop is shut, which is exactly when people want your hours, menu or booking page. But many window codes are hard to scan, and the cause is usually the glass, not the code. Here are the five problems we'd check, in order.",
+      },
+      { type: "h2", id: "reflections", text: "1. Reflections on the glass" },
+      {
+        type: "p",
+        text: "Glass reflects the street: sky, car headlights, the shop opposite and the person holding the phone. A bright reflection across the code washes out the contrast the camera needs. Scanner maker Keyence [explains](https://www.keyence.com/ss/products/auto_id/barcode_lecture/code_verification/faq-read-error) that a reader facing a shiny surface straight on picks up an intense direct reflection, and the same thing happens to a phone in front of a window.",
+      },
+      {
+        type: "ul",
+        items: [
+          "**For people scanning:** step slightly to one side so the bright patch moves off the code, and turn the flash off.",
+          "**For the shop:** place the code where an awning or the window frame shades it, and choose a matte finish for the print. A matte sticker on the outside of the glass avoids the reflection from the glass itself.",
+        ],
+      },
+      { type: "h2", id: "mirrored", text: "2. A decal printed for the wrong side" },
+      {
+        type: "p",
+        text: "Stickers for the inside of a window are often printed on clear film that faces outward through the glass. For text and logos to read correctly from the street, the printer has to reverse the artwork. If that goes wrong, the QR code ends up mirrored.",
+      },
+      {
+        type: "p",
+        text: "Some scanners can still read a mirrored code. The open-source ZXing library, which many scanning apps are built on, [tries a mirrored reading](https://github.com/zxing/zxing/blob/master/core/src/main/java/com/google/zxing/qrcode/decoder/Decoder.java) when a normal one fails. We couldn't find Apple or Google documentation saying their phone cameras do the same, so don't rely on it.",
+      },
+      {
+        type: "ul",
+        items: [
+          "**Tell the printer how it will be mounted**, for example \"inside the glass, read from outside\", and ask for a proof.",
+          "**Test the finished decal from the street side** with an iPhone and an Android phone before you put up the whole set.",
+          "**An opaque card or poster facing out from inside** needs no reversing. Only see-through film does.",
+        ],
+      },
+      { type: "h2", id: "see-through", text: "3. A see-through background" },
+      {
+        type: "p",
+        text: "On clear vinyl, only the dark squares are printed. The light squares are just glass, so they take on whatever is behind them: a dark shop interior at night, shelves, people walking past. The code loses its contrast, and against a dark interior it can even look inverted, with light squares darker than the dark ones.",
+      },
+      {
+        type: "p",
+        text: "The QR code standard, ISO/IEC 18004, does allow \"light symbols on dark backgrounds\", but support isn't universal. GS1 UK [advises](https://gs1uk.org/knowledge-hub/qr-codes-powered-by-gs1/what-colour-can-my-qr-code-be) that \"reversing QR colours is not recommended\".",
+      },
+      {
+        type: "tip",
+        text: "Give the code a solid white background. On clear film, ask for a white layer behind the code area, or mount the code on white card. Then the light squares stay light whatever is behind the glass.",
+      },
+      { type: "h2", id: "tint-and-night", text: "4. Tinted glass and night-time" },
+      {
+        type: "p",
+        text: "Tinted or solar-control glass darkens everything behind it, including a code mounted on the inside. At night it gets harder. With the shop lights off, a code inside the glass sits in the dark, while streetlights reflect off the front. With the lights on, they can shine through thin paper or film from behind.",
+      },
+      {
+        type: "ul",
+        items: [
+          "**On tinted glass, put the code on the outside face**, or use a weatherproof outdoor sticker.",
+          "**Check it after dark** from where people actually stand. If it fails, light the code from the street side or move it closer to a light.",
+          "**Use thick, opaque material** so light from inside doesn't shine through the white squares.",
+        ],
+      },
+      { type: "h2", id: "size-and-margin", text: "5. Too small for the pavement, or squeezed by the frame" },
+      {
+        type: "p",
+        text: "People scan a window from the pavement, often a metre or two away, not from 15 cm like a table card. Use the 10:1 rule from our [print size guide](/guides/qr-code-size-for-printing): the code should be about one tenth as wide as the scanning distance, so roughly 10 to 20 cm for a typical shopfront. Our [size calculator](/qr-code-size-calculator) works it out for any distance.",
+      },
+      {
+        type: "p",
+        text: "Leave the empty margin too. DENSO WAVE, the company that invented the QR code, [states](https://www.qrcode.com/en/howto/code.html) that it needs \"a four-module wide margin at all sides\". Window frames, door handles and other stickers often crowd right up to the code and eat that margin.",
+      },
+      { type: "h2", id: "checklist", text: "Checklist before you stick it up" },
+      {
+        type: "ol",
+        items: [
+          "Dark code on a solid white background, never on bare clear film.",
+          "Printed the right way round for how it's mounted.",
+          "Matte finish, in a spot the glass doesn't fill with reflections.",
+          "About one tenth of the scanning distance wide, with a four-module margin all round.",
+          "Tested from the street on an iPhone and an Android phone, in daylight and after dark.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Make the code with our free [QR code generator](/qr-code-generator) and download it as SVG or PDF, so the printer can scale it to any size without blur. The margin is already included. For other surfaces, see our guide to [QR codes in print](/guides/qr-codes-in-print) and our post on [metal tags](/blog/qr-code-metal-tag-not-scanning).",
+      },
+    ],
+    faq: [
+      {
+        q: "Can you scan a QR code through glass?",
+        a: "Yes, if the glass is clean and clear and the reflection isn't covering the code. Tilt the phone slightly so glare moves off the code. Tinted glass and a dark shop interior make it harder.",
+      },
+      {
+        q: "Should a window QR code go on the inside or the outside of the glass?",
+        a: "Outside is easier to scan: no reflection from the glass itself and no tint. Inside is better protected from weather and tampering. If it goes inside on clear film, it must be printed reversed and have a white background.",
+      },
+      {
+        q: "How big should a QR code in a shop window be?",
+        a: "About one tenth of the distance people scan from. For people a metre or two away on the pavement, that's roughly 10 to 20 cm wide, plus a four-module empty margin all round.",
+      },
+      {
+        q: "Will a mirrored QR code scan?",
+        a: "Sometimes. The open-source ZXing library tries a mirrored reading when a normal one fails, but Apple and Google don't document this for their phone cameras, so reprint a mirrored code the right way round.",
+      },
+    ],
+    relatedTools: ["url", "location", "phone"],
+    sources: [
+      { label: "Keyence: read errors and specular reflection", url: "https://www.keyence.com/ss/products/auto_id/barcode_lecture/code_verification/faq-read-error" },
+      { label: "ZXing: QR code decoder source (mirrored reading)", url: "https://github.com/zxing/zxing/blob/master/core/src/main/java/com/google/zxing/qrcode/decoder/Decoder.java" },
+      { label: "ISO/IEC 18004:2015 preview (reflectance reversal)", url: "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_isoiec18004%7Bed3.0%7Den.pdf" },
+      { label: "GS1 UK: what colour can my QR code be?", url: "https://gs1uk.org/knowledge-hub/qr-codes-powered-by-gs1/what-colour-can-my-qr-code-be" },
+      { label: "DENSO WAVE: QR code margin (quiet zone)", url: "https://www.qrcode.com/en/howto/code.html" },
+    ],
+  },
 ];

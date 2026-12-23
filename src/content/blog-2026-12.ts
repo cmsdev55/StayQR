@@ -553,4 +553,225 @@ export const BLOG_POSTS_2026_12: BlogPost[] = [
       { label: "DENSO WAVE: QR code margin (quiet zone)", url: "https://www.qrcode.com/en/howto/code.html" },
     ],
   },
+  {
+    slug: "qr-code-in-email-signature",
+    title: "QR code in your email signature: is it worth it?",
+    h1: "Should you put a QR code in your email signature?",
+    description:
+      "A QR code in an email signature often can't be scanned or doesn't even show. Here's when it helps, when a link is better, and how to add one that works.",
+    category: "Ideas",
+    published: "2026-12-23",
+    updated: "2026-12-23",
+    readMinutes: 5,
+    summary:
+      "Most people read email on the phone they'd scan with, and some email apps hide the image entirely. A QR code in a signature still earns its place in a few situations. Here's which ones, and how to set it up so it works.",
+    body: [
+      {
+        type: "p",
+        text: "Adding a QR code to your email signature sounds like an easy win: one scan to save your contact details, book a call or open a WhatsApp chat. In practice it often fails, for two reasons that have nothing to do with the code. Here's what goes wrong, when a code is still worth it, and how to add one properly.",
+      },
+      { type: "h2", id: "same-screen", text: "Problem 1: you can't scan the screen you're reading on" },
+      {
+        type: "p",
+        text: "A phone camera can't point at its own screen. If someone reads your email on their phone, a QR code asks them to find a second device, or to take a screenshot and scan that (our [scanning guide](/guides/how-to-scan-a-qr-code) explains how on iPhone and Android). A plain link takes one tap. So for anyone reading on a phone, the QR code is the slower option.",
+      },
+      { type: "h2", id: "blocked-images", text: "Problem 2: the code may not show at all" },
+      {
+        type: "p",
+        text: "Signature images are usually pictures downloaded from the internet, and many email apps hold those back. Microsoft says classic Outlook \"is configured by default to block automatic picture downloads from the Internet\" ([Microsoft Support](https://support.microsoft.com/en-us/office/block-or-unblock-automatic-picture-downloads-in-email-messages-15e08854-6808-49b1-9a0a-50b81f2d617a)). Gmail shows images by default, but its [help centre](https://support.google.com/mail/answer/145919?hl=en) adds that if Gmail \"thinks a sender or message is suspicious, you won't see images automatically\".",
+      },
+      {
+        type: "p",
+        text: "When the image is blocked, the reader sees an empty box or just the image's description. That's why a code should never be the only way to reach you.",
+      },
+      { type: "h2", id: "when-it-helps", text: "When a QR code in a signature does make sense" },
+      {
+        type: "ul",
+        items: [
+          "**Saving your contact to a phone from a laptop.** Someone reading on a computer can scan a [contact card QR code](/qr-code-generator/vcard) and get your name, number and email in their phone's contacts in one go, with no typing. This is the strongest use.",
+          "**Emails that get printed or turned into PDFs.** Quotes, invoices, letters and statements are often printed. On paper, a link can't be tapped but a code can be scanned.",
+          "**Screens shown to other people.** On a video call or a shared screen, everyone else can scan the code with their phone.",
+          "**Recipients who use desktops all day**, such as office-based clients, where the phone is the second device anyway.",
+        ],
+      },
+      {
+        type: "p",
+        text: "If most of your recipients read on their phones, skip the code and use a clear text link such as \"Book a call\" or \"Message me on WhatsApp\".",
+      },
+      { type: "h2", id: "what-to-link", text: "What to put in the code" },
+      {
+        type: "table",
+        head: ["Goal", "Code type", "Why"],
+        rows: [
+          ["Save your details", "[Contact card (vCard)](/qr-code-generator/vcard)", "Adds you to the phone's contacts without typing"],
+          ["Start a chat", "[WhatsApp](/qr-code-generator/whatsapp)", "Opens a chat with your number, with an optional first message"],
+          ["Book a meeting or see your work", "[URL](/qr-code-generator/url)", "Opens your booking page or portfolio"],
+        ],
+      },
+      {
+        type: "tip",
+        text: "Keep the content short. A signature code is shown small, and less data means fewer, larger squares that are easier to scan from a screen.",
+      },
+      { type: "h2", id: "how-to-add", text: "How to add one that works" },
+      {
+        type: "ol",
+        items: [
+          "**Make the code** with a free generator. Ours makes [contact card](/qr-code-generator/vcard), [WhatsApp](/qr-code-generator/whatsapp) and [link](/qr-code-generator/url) codes with no sign-up and no watermark.",
+          "**Download a PNG** at least twice the size it will be shown, so it stays sharp on high-resolution screens. Keep it dark on white, with the blank margin around it.",
+          "**Add alt text** that says what the code does, such as \"QR code: save my contact details\". The W3C's [accessibility guidance](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content) asks for a text alternative for every image, and it's also what people see when the image is blocked.",
+          "**Put a text link next to it** that does the same job, so phone readers and blocked-image readers still have a way in.",
+          "**Test it.** Send an email to yourself, open it in Outlook and Gmail, on a computer and a phone, and scan the code from the computer screen.",
+        ],
+      },
+      {
+        type: "p",
+        text: "A static code made this way never expires: your contact details or link are stored in the code itself. If the link might change, point it at a page on your own website and update that page instead.",
+      },
+    ],
+    faq: [
+      {
+        q: "Is a QR code in an email signature a good idea?",
+        a: "Sometimes. It helps people reading on a computer save your contact to their phone, and it helps on printed emails and shared screens. For people reading on a phone, a tappable link is better.",
+      },
+      {
+        q: "Why doesn't my QR code show in Outlook?",
+        a: "Classic Outlook blocks automatic downloads of pictures from the internet by default, and signature images are usually downloaded that way. The reader has to choose to download pictures. Always include a text link as well.",
+      },
+      {
+        q: "What size should a QR code in an email signature be?",
+        a: "Show it at a modest size that fits the signature, but upload an image at least twice that size so it stays sharp on high-resolution screens. Keep the data short so the squares stay large.",
+      },
+      {
+        q: "Can I scan a QR code from an email on the same phone?",
+        a: "Not with the camera. Take a screenshot, then scan it from your photos with Google Lens or your phone's photo app, or upload it to an online scanner. A link is quicker.",
+      },
+    ],
+    relatedTools: ["vcard", "whatsapp", "url"],
+    sources: [
+      { label: "Microsoft Support: Block or unblock automatic picture downloads in classic Outlook email messages", url: "https://support.microsoft.com/en-us/office/block-or-unblock-automatic-picture-downloads-in-email-messages-15e08854-6808-49b1-9a0a-50b81f2d617a" },
+      { label: "Gmail Help: Turn images on or off in Gmail", url: "https://support.google.com/mail/answer/145919?hl=en" },
+      { label: "W3C: Understanding WCAG 2.2, Non-text Content", url: "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content" },
+    ],
+  },
+  {
+    slug: "qr-code-on-van",
+    title: "QR code on a van or car: size, placement and tips",
+    h1: "QR codes on vans and cars: how big, where to put them and what to link",
+    description:
+      "A QR code on a van is read from metres away, often by people walking past a parked vehicle. Here's how big to make it, where it scans best, and what to link.",
+    category: "How-to",
+    published: "2026-12-23",
+    updated: "2026-12-23",
+    readMinutes: 6,
+    summary:
+      "A vehicle QR code has to survive distance, curves, dirt and glare, and nobody should scan it while driving. Here's how to size it, place it and choose what it opens.",
+    body: [
+      {
+        type: "p",
+        text: "A van with your name on it is advertising that goes wherever you work. Adding a QR code lets people go from \"who's that?\" to your phone number or booking page in one scan. But a vehicle is a tough place for a code: it's read from a distance, its panels curve, it gets dirty, and the people around it are often driving. Here's how to make one that actually gets scanned.",
+      },
+      { type: "h2", id: "who-scans", text: "Who will actually scan it" },
+      {
+        type: "p",
+        text: "Mostly people on foot: neighbours watching you work outside a house, shoppers in a car park, passengers in other cars. Not drivers. In the UK, the Highway Code's [rule 149](https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158) says drivers \"MUST NOT use a hand-held mobile phone, or similar device, capable of interactive communication (such as a tablet) for any purpose when driving\", and many other countries have similar laws. So design for someone standing next to a parked vehicle, a few metres away.",
+      },
+      { type: "h2", id: "size", text: "How big it needs to be" },
+      {
+        type: "p",
+        text: "Use the 10:1 rule from our [print size guide](/guides/qr-code-size-for-printing): make the code about one tenth as wide as the distance people scan it from.",
+      },
+      {
+        type: "table",
+        head: ["Scanning distance", "Minimum code width"],
+        rows: [
+          ["1 m (3 ft)", "10 cm (4 in)"],
+          ["2 m (6.5 ft)", "20 cm (8 in)"],
+          ["3 m (10 ft)", "30 cm (12 in)"],
+          ["5 m (16 ft)", "50 cm (20 in)"],
+        ],
+      },
+      {
+        type: "p",
+        text: "For most vans, 20 to 30 cm on the side and rear doors is a sensible target. Our [size calculator](/qr-code-size-calculator) works out any other distance. Keep the content short, such as a phone number or a short web address, so the squares stay large.",
+      },
+      { type: "h2", id: "placement", text: "Where to put it" },
+      {
+        type: "ul",
+        items: [
+          "**On a flat panel.** Avoid door gaps, handles, fuel caps, wheel arches, ribs and rivets. A code bent around a curve or split by a door seam is much harder to read.",
+          "**At about eye level** on the side, and on the rear doors, which people see most when the vehicle is parked.",
+          "**Not on the windows.** One-way vision film is perforated with small holes, and glass reflects the sky. Our post on [QR codes on shop windows](/blog/qr-code-on-shop-window) explains why see-through backgrounds fail.",
+          "**With the blank margin intact.** DENSO WAVE, the inventor of the QR code, [says](https://www.qrcode.com/en/howto/code.html) it needs \"a four-module wide margin at all sides\". Don't let the logo, phone number or panel edge crowd it.",
+        ],
+      },
+      { type: "h2", id: "dirt-glare", text: "Dirt, weather and glare" },
+      {
+        type: "p",
+        text: "Road grime and rain spots cover parts of the code. QR codes have built-in error correction for exactly this, and DENSO WAVE [notes](https://www.qrcode.com/en/about/error_correction.html) that \"Level Q or H may be selected for factory environment where QR Code get dirty\". A van is a similar case, so choose level Q or H if your generator lets you. Our [error correction guide](/guides/qr-code-error-correction) explains the trade-off: higher levels make the code denser, so it may need to be a little bigger.",
+      },
+      {
+        type: "ul",
+        items: [
+          "**Choose a matte finish.** Gloss vinyl reflects sunlight straight into the camera. Scanner maker Keyence [explains](https://www.keyence.com/ss/products/auto_id/barcode_lecture/code_verification/faq-read-error) how direct reflection washes out a code.",
+          "**Dark code on a light background**, even on a dark van. Put the code on a white panel. GS1 UK [advises](https://gs1uk.org/knowledge-hub/qr-codes-powered-by-gs1/what-colour-can-my-qr-code-be) that \"reversing QR colours is not recommended\".",
+          "**Keep it clean.** Wipe the code when you wash the van, and replace the vinyl when it starts to fade or peel.",
+        ],
+      },
+      { type: "h2", id: "what-to-link", text: "What the code should open" },
+      {
+        type: "table",
+        head: ["You want people to", "Use"],
+        rows: [
+          ["Call you", "A [phone QR code](/qr-code-generator/phone)"],
+          ["Message you", "A [WhatsApp QR code](/qr-code-generator/whatsapp) with a first message such as \"Hi, I saw your van\""],
+          ["Book or get a quote", "A [link](/qr-code-generator/url) to your booking or quote page"],
+        ],
+      },
+      {
+        type: "p",
+        text: "A van stays on the road for years, so make sure the code keeps working. A static code holds the number or link itself and never expires. For a link, point it at a page on your own website so you can change the page without changing the van. To see how many people scan it, add campaign tags to the link, as our guide to [tracking QR code scans](/guides/track-qr-code-scans) shows.",
+      },
+      {
+        type: "tip",
+        text: "Add a few words above the code, such as \"Scan to book\" or \"Scan for a free quote\", and print the phone number as well for people who won't scan.",
+      },
+      { type: "h2", id: "checklist", text: "Before the wrap goes on" },
+      {
+        type: "ol",
+        items: [
+          "About one tenth of the scanning distance wide: 20 to 30 cm for most vans.",
+          "On a flat panel at eye level, away from seams, handles and windows.",
+          "Dark on a light, matte background, with a four-module margin.",
+          "Short content, with error correction level Q or H if available.",
+          "Printed at full size on paper first, taped to the van and scanned from 2 to 3 metres on an iPhone and an Android phone.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "How big should a QR code on a van be?",
+        a: "About one tenth of the distance people scan it from. For people standing 2 to 3 metres away, that's 20 to 30 cm wide, plus a blank margin of four squares all round.",
+      },
+      {
+        q: "Where is the best place for a QR code on a van?",
+        a: "A flat panel at eye level on the side or the rear doors, away from door seams, handles and windows. People mostly scan vans that are parked.",
+      },
+      {
+        q: "Can you put a QR code on a car window?",
+        a: "It's not a good idea. Glass reflects the sky, and perforated one-way vision film leaves holes in the code. Use a solid body panel instead.",
+      },
+      {
+        q: "Should a van QR code be static or dynamic?",
+        a: "A static code never expires and is fine for a phone number or a page on your own site. Use a dynamic code only if you need to change the destination often, and check what happens to it if you stop paying.",
+      },
+    ],
+    relatedTools: ["phone", "whatsapp", "url"],
+    sources: [
+      { label: "GOV.UK: The Highway Code, rules 103 to 158 (rule 149, mobile phones)", url: "https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158" },
+      { label: "DENSO WAVE: error correction feature", url: "https://www.qrcode.com/en/about/error_correction.html" },
+      { label: "DENSO WAVE: QR code margin (quiet zone)", url: "https://www.qrcode.com/en/howto/code.html" },
+      { label: "Keyence: read errors and specular reflection", url: "https://www.keyence.com/ss/products/auto_id/barcode_lecture/code_verification/faq-read-error" },
+      { label: "GS1 UK: what colour can my QR code be?", url: "https://gs1uk.org/knowledge-hub/qr-codes-powered-by-gs1/what-colour-can-my-qr-code-be" },
+    ],
+  },
 ];

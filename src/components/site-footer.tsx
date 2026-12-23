@@ -114,6 +114,12 @@ export function SiteFooter() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="https://startupfa.me/badges/featured-badge-small.webp" alt="EndureQR - Featured on Startup Fame" width={250} height={40} className="h-auto max-h-10 w-auto max-w-full" />
               </a>
+              <a href="https://shipscroll.com/products/endureqr" target="_blank" rel="noopener">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="https://shipscroll.com/badge/endureqr?theme=dark" alt="EndureQR on ShipScroll" width={250} height={54} className="h-10 w-auto [[data-theme=light]_&]:hidden" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="https://shipscroll.com/badge/endureqr?theme=light" alt="EndureQR on ShipScroll" width={250} height={54} className="hidden h-10 w-auto [[data-theme=light]_&]:block" />
+              </a>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:col-span-5 lg:grid-cols-5">

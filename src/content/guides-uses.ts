@@ -2090,20 +2090,20 @@ export const GUIDES_USES: Guide[] = [
   },
   {
     slug: "adobe-express-qr-code-generator",
-    title: "Adobe QR code generator: how it works, limits & expiry",
+    title: "Adobe Express QR code generator: free, limits & expiry",
     h1: "Adobe Express QR code generator: how to use it, and what it can't do",
     description:
       "How to make a QR code with Adobe Express, step by step. Are the codes free, do they expire, can you edit them, and what to use for WiFi or contact codes.",
     category: "Design",
     published: "2026-12-09",
-    updated: "2026-12-09",
+    updated: "2026-12-23",
     readMinutes: 6,
     summary:
       "Adobe Express makes free static QR codes for web links, and they don't expire. It doesn't make WiFi or contact codes, and you can't change the link later. Here's how to use it, and what InDesign and Illustrator offer instead.",
     body: [
       {
         type: "p",
-        text: "To make a QR code with Adobe, open the [Adobe Express QR code generator](https://www.adobe.com/express/feature/image/qr-code-generator), paste your web address, choose a style and colour, pick a file format and download the code. Adobe says its codes are free, static and never expire. They only hold web links, and the link can't be changed after you've made the code.",
+        text: "To make a QR code with Adobe's free QR maker, open the [Adobe Express QR code generator](https://www.adobe.com/express/feature/image/qr-code-generator), paste your web address, choose a style and colour, pick a file format and download the code. Adobe says its codes are free, static and never expire. They only hold web links, and the link can't be changed after you've made the code.",
       },
       {
         type: "table",
@@ -2114,13 +2114,13 @@ export const GUIDES_USES: Guide[] = [
           ["Static or dynamic?", "Static: the link is fixed once the code is made"],
           ["What can a code open?", "A web address only"],
           ["WiFi, contact card, SMS?", "No. Adobe says you need a different tool"],
-          ["Your own logo?", "Yes, added in the Adobe Express editor"],
+          ["Your own logo or a frame?", "Yes, dragged into the Adobe Express editor"],
           ["Account needed?", "Yes, when we tested it on 21 November 2026"],
         ],
       },
       {
         type: "p",
-        text: "The facts about Adobe Express come from its own generator page, read on 9 December 2026. The account row comes from [our test of 20 free QR code generators](/guides/free-qr-code-generators-tested): Adobe Express was one of 11 that wanted an account or an email address before we could download a code.",
+        text: "The facts about Adobe Express come from its own generator page, read on 9 December 2026 and checked again on 23 December 2026. The account row comes from [our test of 20 free QR code generators](/guides/free-qr-code-generators-tested): Adobe Express was one of 11 that wanted an account or an email address before we could download a code.",
       },
       { type: "h2", id: "steps", text: "How to make a QR code in Adobe Express" },
       {
@@ -2140,6 +2140,23 @@ export const GUIDES_USES: Guide[] = [
       {
         type: "tip",
         text: "Adobe's generator page lists PNG, JPEG and PDF downloads, while some of its other articles mention SVG. Check the format menu when you download. For print, choose PDF, or SVG if it's offered.",
+      },
+      { type: "h2", id: "logo", text: "Add your logo or a frame to an Adobe QR code" },
+      {
+        type: "p",
+        text: "Adobe says you can build a colour palette that matches your brand, \"add a custom frame, or upload your logo directly into the center of your QR code using the drag-and-drop editor\". A logo covers part of the pattern, so the code relies on its built-in error correction to fill the gap. Three rules keep it scannable:",
+      },
+      {
+        type: "ul",
+        items: [
+          "**Keep the logo small** and in the middle. Never cover the three large squares in the corners.",
+          "**Keep strong contrast.** Dark code on a light background, and brand colours that stay dark enough next to white.",
+          "**Test before you share.** Scan the finished design on an iPhone and an Android phone, from the distance people will really use.",
+        ],
+      },
+      {
+        type: "p",
+        text: "If you'd rather set the logo size and frame text outside Adobe, our free [QR code generator with logo](/qr-code-with-logo) does both and downloads SVG or PDF for print, with no sign-up. Then place the file in your Adobe design.",
       },
       { type: "h2", id: "expire", text: "Do Adobe Express QR codes expire?" },
       {

@@ -1,0 +1,33 @@
+damage,level,version,modules,max_survived,unit,trials
+centre_white,L,3,29,4,% of symbol area,1
+centre_black,L,3,29,4,% of symbol area,1
+edge_white,L,3,29,3,% of symbol width,1
+scratches,L,3,29,1,scratches (1 module wide) (median of 25),25
+speckle,L,3,29,1,% of modules flipped (median of 25),25
+scratches_data,L,3,29,0,scratches clear of the corner squares (median of 25),25
+speckle_data,L,3,29,1,% of modules flipped outside the corner squares (median of 25),25
+finder_covered,L,3,29,0,1 = still decodes,1
+centre_white,M,4,33,9.5,% of symbol area,1
+centre_black,M,4,33,8.5,% of symbol area,1
+edge_white,M,4,33,2.5,% of symbol width,1
+scratches,M,4,33,1,scratches (1 module wide) (median of 25),25
+speckle,M,4,33,1,% of modules flipped (median of 25),25
+scratches_data,M,4,33,1,scratches clear of the corner squares (median of 25),25
+speckle_data,M,4,33,2,% of modules flipped outside the corner squares (median of 25),25
+finder_covered,M,4,33,0,1 = still decodes,1
+centre_white,Q,4,33,13.5,% of symbol area,1
+centre_black,Q,4,33,13.5,% of symbol area,1
+edge_white,Q,4,33,2.5,% of symbol width,1
+scratches,Q,4,33,2,scratches (1 module wide) (median of 25),25
+speckle,Q,4,33,1.5,% of modules flipped (median of 25),25
+scratches_data,Q,4,33,2,scratches clear of the corner squares (median of 25),25
+speckle_data,Q,4,33,3,% of modules flipped outside the corner squares (median of 25),25
+finder_covered,Q,4,33,0,1 = still decodes,1
+centre_white,H,6,41,19,% of symbol area,1
+centre_black,H,6,41,19,% of symbol area,1
+edge_white,H,6,41,2,% of symbol width,1
+scratches,H,6,41,3,scratches (1 module wide) (median of 25),25
+speckle,H,6,41,1,% of modules flipped (median of 25),25
+scratches_data,H,6,41,4,scratches clear of the corner squares (median of 25),25
+speckle_data,H,6,41,3,% of modules flipped outside the corner squares (median of 25),25
+finder_covered,H,6,41,0,1 = still decodes,1

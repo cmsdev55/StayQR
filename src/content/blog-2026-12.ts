@@ -774,4 +774,268 @@ export const BLOG_POSTS_2026_12: BlogPost[] = [
       { label: "GS1 UK: what colour can my QR code be?", url: "https://gs1uk.org/knowledge-hub/qr-codes-powered-by-gs1/what-colour-can-my-qr-code-be" },
     ],
   },
+  {
+    slug: "qr-code-damage-test",
+    title: "How much damage can a QR code take? We tested it",
+    h1: "How much damage can a QR code take? We tested all four levels",
+    description:
+      "We covered, cut, scratched and dirtied QR codes at levels L, M, Q and H and decoded every one. The corner squares and scattered dirt matter far more than the 30% figure.",
+    category: "Explainers",
+    published: "2026-12-24",
+    updated: "2026-12-24",
+    readMinutes: 7,
+    summary:
+      "Level H is sold as \"30% damage tolerance\". In our test it survived a 19% sticker in the middle, failed when one corner square was covered, and gave up on scattered dirt at about 3%.",
+    body: [
+      {
+        type: "p",
+        text: "Every QR code has error correction: spare data that lets a scanner rebuild the parts it can't read. The four levels are usually quoted as L 7%, M 15%, Q 25% and H 30%, and those numbers are often read as \"you can cover 30% of the code\". We wanted to know how true that is, so we damaged codes on purpose and tried to decode every one.",
+      },
+      {
+        type: "figure",
+        src: "/blog/qr-code-damage-test.webp",
+        alt: "Four copies of the same level H QR code: one with 19% of its area covered in the centre, which scans; one with 25% covered, which fails; one with a corner square covered, which fails; and one with 2% of its squares flipped like dirt, which scans.",
+        width: 1600,
+        height: 500,
+        caption: "The same level H code, damaged four ways and decoded with jsQR. A large sticker in the middle is fine; one missing corner square is not.",
+      },
+      { type: "h2", id: "how-we-tested", text: "How we tested" },
+      {
+        type: "ul",
+        items: [
+          "**One link, four levels.** We encoded the same 45-character web address at L, M, Q and H with the open-source qrcode-generator library. Higher levels need more squares, so the codes came out at 29 × 29 (L), 33 × 33 (M and Q) and 41 × 41 (H).",
+          "**Six kinds of damage.** A white sticker in the centre, a dark stain in the centre, a strip cut off one edge, straight scratches, scattered dirt (squares flipped at random) and one corner square covered.",
+          "**Fine steps.** Centre blocks and edge strips grew in steps of 0.5%. For the random damage we ran 25 trials per level and report the median.",
+          "**One decoder.** Each image was decoded with [jsQR](https://github.com/cozmo/jsQR), the open-source decoder our [online scanner](/qr-code-scanner) uses. A result only counted if it returned the exact link.",
+        ],
+      },
+      {
+        type: "p",
+        text: "The raw results are in a [CSV file](/research/qr-code-damage-test-2026-12.csv) you can download and reuse.",
+      },
+      { type: "h2", id: "results", text: "The results" },
+      {
+        type: "table",
+        head: ["Damage (largest amount that still scanned)", "L", "M", "Q", "H"],
+        rows: [
+          ["White sticker in the centre (% of the code's area)", "4%", "9.5%", "13.5%", "19%"],
+          ["Dark stain in the centre (% of area)", "4%", "8.5%", "13.5%", "19%"],
+          ["Strip cut off one edge (% of width)", "3%", "2.5%", "2.5%", "2%"],
+          ["Straight scratches, anywhere", "1", "1", "2", "3"],
+          ["Straight scratches that miss the corner squares", "0", "1", "2", "4"],
+          ["Scattered dirt, anywhere (% of squares)", "1%", "1%", "1.5%", "1%"],
+          ["Scattered dirt outside the corner squares (% of squares)", "1%", "2%", "3%", "3%"],
+          ["One corner square fully covered", "Fails", "Fails", "Fails", "Fails"],
+        ],
+      },
+      { type: "h2", id: "not-30-percent", text: "Finding 1: 30% doesn't mean you can cover 30%" },
+      {
+        type: "p",
+        text: "The level percentages describe how many codewords (the 8-bit chunks of data) can be rebuilt, not how much of the picture you can hide. A square block in the middle cuts through codewords at its edges, and part of each code is fixed patterns and format information that error correction doesn't protect. So in our test level H survived a 19% centre block, about two thirds of its headline 30%, and the other levels showed a similar gap.",
+      },
+      {
+        type: "p",
+        text: "That's why our [logo guide](/qr-code-with-logo) pairs a logo with level H and keeps it to around 20 to 25% of the code's width. That's only 4 to 6% of the code's area, which leaves room for dirt and blur on top. A logo covering a quarter of the area is past the limit we measured even at H.",
+      },
+      { type: "h2", id: "corner-squares", text: "Finding 2: the corner squares are the weak point" },
+      {
+        type: "p",
+        text: "The three big squares in the corners, called finder patterns, are how a scanner locates the code and works out its angle. They aren't covered by error correction. When we hid just one of them, every level failed, including H with 30% correction. Cutting a strip off the edge also failed early, at only 2 to 3% of the width, because the strip ran through two corner squares. Higher levels did no better here, as the bigger codes have smaller squares, so the same strip cuts deeper into them.",
+      },
+      {
+        type: "tip",
+        text: "Never let a sticker, fold, staple, frame or price label touch a corner square. Damage in the middle is far easier for a scanner to recover from.",
+      },
+      { type: "h2", id: "dirt", text: "Finding 3: scattered dirt is worse than one big block" },
+      {
+        type: "p",
+        text: "Flipping squares at random, the way mud, rain spots or wear do, broke codes very quickly: 1 to 1.5% of all squares at any level, and 3% at best when the dirt missed the corner squares. Random dirt touches many different codewords at once, and each damaged codeword uses up correction, however small the mark. One clean block of the same size touches far fewer codewords.",
+      },
+      {
+        type: "p",
+        text: "For codes outdoors or on equipment, higher levels still help, as Q and H coped with roughly twice as much dirt as L outside the corners. But the real fix is physical: a laminated or matte surface that can be wiped, and replacing the code when it wears. Our posts on [QR codes on vans](/blog/qr-code-on-van) and [metal tags](/blog/qr-code-metal-tag-not-scanning) cover this in more detail.",
+      },
+      { type: "h2", id: "trade-off", text: "Finding 4: more protection means a denser code" },
+      {
+        type: "p",
+        text: "The same link needed 29 × 29 squares at L but 41 × 41 at H. Printed at the same size, H's squares are about 30% smaller, so it needs better print quality and a steadier camera, and it scans from less far away. That's the trade-off explained in our [error correction guide](/guides/qr-code-error-correction). If you raise the level, raise the print size too, or keep the content short.",
+      },
+      {
+        type: "table",
+        head: ["Where the code will live", "Level we'd pick"],
+        rows: [
+          ["Screens, clean indoor print, very long links", "L or M"],
+          ["Menus, flyers, packaging, general use", "M"],
+          ["Outdoors, vehicles, workshops, labels that get handled", "Q"],
+          ["A logo in the middle", "H, with the logo kept small"],
+        ],
+      },
+      { type: "h2", id: "limits", text: "What this test doesn't show" },
+      {
+        type: "ul",
+        items: [
+          "**Real cameras.** We decoded perfect digital images. A phone also has to cope with blur, glare, angles and low light, which use up some of the same margin. Our [blurry QR code test](/guides/blurry-qr-code) looks at blur on its own.",
+          "**Other scanners.** iPhone and Android cameras use different decoders from jsQR, and some are better at recovering damaged codes. Treat our numbers as a cautious guide, not exact limits.",
+          "**Every pattern.** Random damage depends on exactly where it lands, which is why we report medians. A small mark in an unlucky place can break a code that would survive a bigger one elsewhere.",
+        ],
+      },
+      { type: "h2", id: "checklist", text: "How to make a code that survives" },
+      {
+        type: "ol",
+        items: [
+          "Keep the three corner squares and the blank margin completely clear.",
+          "Use level Q for codes that will get dirty or scratched, and H only when you add a logo.",
+          "Keep any logo or sticker in the middle, and no wider than about a quarter of the code's width.",
+          "Print a little bigger when you raise the level, and use a matte or laminated finish.",
+          "Test the finished print on an iPhone and an Android phone, then check it again after a few weeks of use.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "How much of a QR code can be damaged and still scan?",
+        a: "Less than the error correction percentage suggests. In our test a level H code (30% correction) survived a 19% block in the centre, but failed when one corner square was covered or when about 3% of its squares were dirtied at random.",
+      },
+      {
+        q: "Can a QR code scan if a corner is missing?",
+        a: "Usually not. The three corner squares are how the scanner finds the code, and error correction doesn't protect them. In our test, covering one made every level fail.",
+      },
+      {
+        q: "Is level H always the best choice?",
+        a: "No. H makes the code denser, so it needs better printing and closer scanning. Use Q for codes that will get dirty and H when you put a logo in the middle.",
+      },
+      {
+        q: "Can I use your data?",
+        a: "Yes. The CSV file is free to download and reuse. Please link to this page if you publish it.",
+      },
+    ],
+    relatedTools: ["url", "vcard", "text"],
+    sources: [
+      { label: "DENSO WAVE: QR code error correction feature", url: "https://www.qrcode.com/en/about/error_correction.html" },
+      { label: "jsQR: open-source QR code decoder (GitHub)", url: "https://github.com/cozmo/jsQR" },
+      { label: "qrcode-generator: open-source QR code encoder (GitHub)", url: "https://github.com/kazuhikoarase/qrcode-generator" },
+      { label: "EndureQR: raw results of this test (CSV)", url: "https://endureqr.com/research/qr-code-damage-test-2026-12.csv" },
+    ],
+  },
+  {
+    slug: "qr-code-on-t-shirt",
+    title: "QR code on a T-shirt: size, printing and placement",
+    h1: "QR codes on T-shirts and clothing: size, printing method and placement",
+    description:
+      "Fabric stretches, folds and goes through the wash, so a QR code on a T-shirt needs more care than one on paper. Here's the size, print method and placement that work.",
+    category: "How-to",
+    published: "2026-12-24",
+    updated: "2026-12-24",
+    readMinutes: 6,
+    summary:
+      "A shirt code is read from a metre or two away, on a surface that moves. Make it big and simple, print it dark on light, keep it on a flat panel and test it on the real garment.",
+    body: [
+      {
+        type: "p",
+        text: "QR codes turn up on event T-shirts, staff uniforms, band merch and charity runs. They're a good idea: the person wearing the shirt is a walking poster. But fabric is the hardest surface a QR code can live on. It stretches, creases and curves over the body, and it goes through the wash again and again. Here's how to make a shirt code that people can actually scan.",
+      },
+      { type: "h2", id: "size", text: "How big to make it" },
+      {
+        type: "p",
+        text: "People scan a shirt from across a table, a queue or a stand, usually 1 to 2 metres away. A QR code should be about one tenth as wide as the scanning distance, as our [print size guide](/guides/qr-code-size-for-printing) explains, so:",
+      },
+      {
+        type: "table",
+        head: ["Where on the shirt", "Typical scan distance", "Code width"],
+        rows: [
+          ["Small chest print", "Up to 1 m (3 ft)", "8 to 10 cm (3 to 4 in)"],
+          ["Large front print", "1 to 1.5 m (3 to 5 ft)", "12 to 15 cm (5 to 6 in)"],
+          ["Back print", "1.5 to 2.5 m (5 to 8 ft)", "20 to 25 cm (8 to 10 in)"],
+        ],
+      },
+      {
+        type: "p",
+        text: "Keep the content short so the squares stay large. A short web address can fit in a 25 × 25 code; a long tracking link can almost double the squares across, and every square gets smaller and harder to print cleanly on cloth.",
+      },
+      { type: "h2", id: "print-method", text: "Which printing method works best" },
+      {
+        type: "table",
+        head: ["Method", "How well it holds a QR code"],
+        rows: [
+          ["Screen printing", "Good. Solid, opaque ink with crisp edges, and it lasts well in the wash. Best for runs of 20 shirts or more."],
+          ["Heat transfer vinyl", "Good for a few shirts. Very sharp edges and a flat, smooth surface. Thin vinyl can crack after many washes, so check it over time."],
+          ["Direct to garment (DTG)", "Fine on light cotton. On dark shirts it needs a white underbase, and fine detail can soften as the ink soaks into the fabric. Order a sample."],
+          ["Sublimation", "Very sharp, but only on light polyester. It doesn't work on cotton or dark fabric."],
+          ["Embroidery", "Hardest. Thread can't make sharp square corners, so the code must be large, short and tested with a sew-out first."],
+        ],
+      },
+      {
+        type: "p",
+        text: "Whichever method you use, send the printer a vector file (SVG or PDF) rather than a screenshot, so the edges stay sharp at any size. Our guide to [QR codes in print](/guides/qr-codes-in-print) has a checklist for the print shop.",
+      },
+      { type: "h2", id: "placement", text: "Where to put it on the shirt" },
+      {
+        type: "ul",
+        items: [
+          "**On a flat panel.** The upper chest and the upper back stay the flattest when someone moves. Avoid the stomach, where the fabric folds when people sit, and the sides, which curve away from view.",
+          "**Away from seams, pockets and buttons.** A seam through the code splits it into two pieces at different angles.",
+          "**Not across a stretch zone on fitted tops.** Stretch makes squares uneven. A loose fit or a less stretchy panel holds the code's shape.",
+          "**Keep the corners clear.** The three big corner squares are how a phone finds the code. In our [QR code damage test](/blog/qr-code-damage-test), covering just one made every code fail, so keep them away from collars, hems and fold lines.",
+        ],
+      },
+      { type: "h2", id: "colour", text: "Colour, dark shirts and the margin" },
+      {
+        type: "p",
+        text: "Print the code dark on a light background. GS1 UK, the barcode standards body, [advises](https://gs1uk.org/knowledge-hub/qr-codes-powered-by-gs1/what-colour-can-my-qr-code-be) that \"reversing QR colours is not recommended\", and many phone cameras struggle with a light code on a dark shirt. On a black or navy shirt, print a white or pale panel first and put a dark code on top of it.",
+      },
+      {
+        type: "p",
+        text: "That panel also gives you the blank margin. DENSO WAVE, the inventor of the QR code, [says](https://www.qrcode.com/en/howto/code.html) a code needs \"a four-module wide margin at all sides\". A busy shirt design or a printed pattern running right up to the code takes that margin away.",
+      },
+      { type: "h2", id: "error-correction", text: "Error correction for creases and wear" },
+      {
+        type: "p",
+        text: "Creases, wrinkles and fading damage a code in small scattered spots, which is the hardest kind of damage to recover from. Choose error correction level Q if your generator offers it. Our [error correction guide](/guides/qr-code-error-correction) explains the trade-off: higher levels add squares, so keep the link short or make the print slightly bigger.",
+      },
+      {
+        type: "tip",
+        text: "To make the print last, wash the shirt inside out on a cool cycle and don't iron directly over the code.",
+      },
+      { type: "h2", id: "what-to-link", text: "What the code should open" },
+      {
+        type: "p",
+        text: "A printed shirt can be worn for years, so the link has to keep working. Point a static code at a page on your own website, such as your event page, shop or donation page, so you can update the page without reprinting the shirts. Static codes never expire. To see how many people scan it, add campaign tags to the link, as our guide to [tracking QR code scans](/guides/track-qr-code-scans) shows. You can also link to an [Instagram profile](/qr-code-generator/instagram) for a band or brand.",
+      },
+      { type: "h2", id: "checklist", text: "Before you print the whole run" },
+      {
+        type: "ol",
+        items: [
+          "Short link, error correction level Q, exported as SVG or PDF.",
+          "About one tenth of the scanning distance wide: 8 to 15 cm on the front, 20 to 25 cm on the back.",
+          "Dark code on a light panel, with a four-square blank margin.",
+          "On the upper chest or upper back, away from seams, pockets and folds.",
+          "One sample shirt printed, worn, washed once and scanned on an iPhone and an Android phone before the full order.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Do QR codes work on T-shirts?",
+        a: "Yes, if the code is big enough, printed dark on a light background and placed on a flat part of the shirt. Fabric folds and stretches, so always test a sample shirt before ordering the full run.",
+      },
+      {
+        q: "How big should a QR code be on a shirt?",
+        a: "About 8 to 10 cm for a small chest print scanned up close, 12 to 15 cm for a large front print, and 20 to 25 cm on the back, plus a blank margin of four squares.",
+      },
+      {
+        q: "Can you put a QR code on a black T-shirt?",
+        a: "Yes, but print a white or pale panel behind it and keep the code itself dark. A white code printed straight onto black fabric is reversed, which many phone cameras find hard to read.",
+      },
+      {
+        q: "Can you embroider a QR code?",
+        a: "It's possible but difficult, because thread rounds off the square corners. Use a very short link, make the code large, and test a sew-out before ordering.",
+      },
+    ],
+    relatedTools: ["url", "instagram", "text"],
+    sources: [
+      { label: "DENSO WAVE: QR code margin (quiet zone)", url: "https://www.qrcode.com/en/howto/code.html" },
+      { label: "DENSO WAVE: error correction feature", url: "https://www.qrcode.com/en/about/error_correction.html" },
+      { label: "GS1 UK: what colour can my QR code be?", url: "https://gs1uk.org/knowledge-hub/qr-codes-powered-by-gs1/what-colour-can-my-qr-code-be" },
+    ],
+  },
 ];

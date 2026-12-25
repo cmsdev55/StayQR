@@ -1038,4 +1038,127 @@ export const BLOG_POSTS_2026_12: BlogPost[] = [
       { label: "GS1 UK: what colour can my QR code be?", url: "https://gs1uk.org/knowledge-hub/qr-codes-powered-by-gs1/what-colour-can-my-qr-code-be" },
     ],
   },
+  {
+    slug: "linkedin-business-card",
+    title: "LinkedIn Business Card: how to get it, limits & fixes",
+    h1: "LinkedIn Business Card: how to get it, what it can't do, and how to fix that",
+    description:
+      "LinkedIn's new Business Card lives in your phone's wallet and shares your profile with a scan. Here's how to set it up, what it leaves out, and how to add your phone and email.",
+    category: "Explainers",
+    published: "2026-12-24",
+    updated: "2026-12-24",
+    readMinutes: 6,
+    summary:
+      "LinkedIn's Business Card is a free, designable card with a QR code that you can keep in Apple or Google Wallet. It shares your profile, not your phone number or email, and it works best when the other person uses LinkedIn too.",
+    body: [
+      {
+        type: "p",
+        text: "LinkedIn has turned its little-known profile QR code into a digital business card. In LinkedIn's words, \"You can now design and personalize your LinkedIn business card to express who you are professionally, add it to your digital wallet, and easily stay connected with people you meet in person. Rolling out globally over the coming months.\" Here's how to get it, what it's good at, and where it falls short.",
+      },
+      { type: "h2", id: "what-it-is", text: "What the LinkedIn Business Card is" },
+      {
+        type: "p",
+        text: "It's a card made from your LinkedIn profile, with your photo, headline and a QR code. You can change its look, keep it in Apple Wallet or Google Wallet, and show the QR code to someone you meet so they can scan it and get your LinkedIn details. It's free for every member. [Social Media Today](https://www.socialmediatoday.com/news/linkedin-adds-digital-business-cards/833306/) notes that LinkedIn first added profile QR codes in 2018, and this is the same idea with design options and wallet storage added.",
+      },
+      { type: "h2", id: "how-to-get-it", text: "How to get your LinkedIn Business Card" },
+      {
+        type: "p",
+        text: "These steps are from [Digital Trends](https://www.digitaltrends.com/social-media/linkedin-now-lets-you-make-your-own-snazzy-business-card-heres-how-to-make-one/), based on LinkedIn's announcement:",
+      },
+      {
+        type: "ol",
+        items: [
+          "Open the LinkedIn mobile app, tap your **profile photo** in the top-left corner, then tap the **QR code** at the top of your profile.",
+          "Tap the **Edit** icon and change the layout, font, colours, pattern, stickers and doodle. Swipe the card to check both sides, then tap **Save**.",
+          "Tap **Add to Wallet** and follow the steps to save it to Apple Wallet or Google Wallet.",
+          "To share it, show your QR code and let the other person scan it. To swap cards in one scan, tap **More**, then **Share settings**, and turn on **Auto-swap when you scan**.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Swapping cards doesn't send a connection request or follow anyone. Cards you collect are under the business card icon in the bottom-right corner, or in **My Network**, **Manage my network**, **Business Cards**. If you can't see the card yet, update the app: it's rolling out gradually, and for now it's only in the mobile app, in English.",
+      },
+      { type: "h2", id: "limits", text: "What the LinkedIn Business Card can't do" },
+      {
+        type: "ul",
+        items: [
+          "**No phone number or email.** The design options are layout, font, colours, pattern, stickers and doodle. There's nowhere to add a number, an email address or your website, so the card only leads to your LinkedIn profile.",
+          "**It's built for LinkedIn members.** Digital card maker Wave Connect [reports](https://wavecnct.com/blogs/linkedin-business-card-vs-digital-business-card) that when it opened a card's QR code in a browser that wasn't signed in to LinkedIn, it got LinkedIn's sign-in page. Customers, suppliers and neighbours who don't use LinkedIn may not see your details at all.",
+          "**It doesn't save you to their phone's contacts.** Collected cards stay inside LinkedIn, so when someone wants to call or message you, they have to open the app and find you.",
+          "**Mobile app only, English only, for now.** LinkedIn says it will reach more devices and languages later, but you can't make or edit the card on a computer yet.",
+          "**Notes cost extra.** LinkedIn brought back private notes about your connections at the same time, but [SocialDay](https://socialday.live/features/linkedin-ships-free-digital-business-card-with-wallet-integration-while-locking) reports they're only for Premium Business and Premium All-in-One subscribers.",
+        ],
+      },
+      { type: "h2", id: "add-phone-email", text: "How to share your phone, email and LinkedIn in one scan" },
+      {
+        type: "p",
+        text: "If you want people to be able to call, email and find you on LinkedIn, use a contact card QR code, also called a vCard code. It holds your name, phone, email, company, website and LinkedIn profile inside the code itself. When someone scans it with a normal phone camera, iPhone and Android offer to save you straight to their contacts. They don't need LinkedIn, an app or even an internet connection.",
+      },
+      {
+        type: "p",
+        text: "Our free [contact card QR code generator](/qr-code-generator/vcard) has a LinkedIn field: type your username or paste your profile link and it's saved with the contact. There's no sign-up, no watermark, and the code never expires.",
+      },
+      {
+        type: "table",
+        head: ["", "LinkedIn Business Card", "Contact card (vCard) QR code"],
+        rows: [
+          ["Who can open it", "Works best for LinkedIn members", "Any phone camera, no account needed"],
+          ["Phone and email", "No", "Yes"],
+          ["Saves to phone contacts", "No, it stays in LinkedIn", "Yes, in one tap"],
+          ["Needs internet", "Yes, to open LinkedIn", "No, the details are inside the code"],
+          ["Updates when you change jobs", "Yes, it follows your profile", "No, make a new code"],
+          ["For printed cards", "Built for screens and wallets", "Download SVG or PDF for print"],
+          ["Cost", "Free", "Free"],
+        ],
+      },
+      {
+        type: "p",
+        text: "Many people will want both: the LinkedIn card for quick swaps with other members at events, and a contact card QR code on paper business cards, badges and slides for everyone else.",
+      },
+      { type: "h2", id: "paper-card", text: "How to put LinkedIn on a paper business card" },
+      {
+        type: "ol",
+        items: [
+          "**Set a custom profile URL first.** In LinkedIn, open your profile and choose Edit public profile & URL, so your address is a short linkedin.com/in/yourname rather than your name and a string of numbers.",
+          "**Write the short address in text,** without https:// or www, so people can type it if they don't scan.",
+          "**Add one QR code.** Use a [LinkedIn QR code](/qr-code-generator/linkedin) if you only want people to find your profile, or a [contact card code](/qr-code-generator/vcard) with your LinkedIn link if you want them to save your phone and email too.",
+          "**Size it for a card:** at least 2 to 2.5 cm (about 1 in) wide, with a blank margin around it. Our [business card QR code guide](/guides/qr-code-business-card) covers layout and printing.",
+          "**Test a printed proof** on an iPhone and an Android phone before ordering the full box.",
+        ],
+      },
+      {
+        type: "tip",
+        text: "One code per card is clearest. If you print two, label them, for example \"Save my contact\" and \"Connect on LinkedIn\", so people know which to scan.",
+      },
+    ],
+    faq: [
+      {
+        q: "Does LinkedIn have a digital business card?",
+        a: "Yes. The LinkedIn Business Card is made from your profile, has a QR code, and can be added to Apple Wallet or Google Wallet. It's free and rolling out to members in the LinkedIn mobile app, in English for now.",
+      },
+      {
+        q: "How do I find my LinkedIn Business Card?",
+        a: "In the LinkedIn mobile app, tap your profile photo, then the QR code at the top of your profile. If you don't see it, update the app, as it's still rolling out.",
+      },
+      {
+        q: "Can I add my phone number to my LinkedIn Business Card?",
+        a: "No. Its edit options cover the design, not contact details. To share your phone and email as well, use a contact card (vCard) QR code that includes your LinkedIn link.",
+      },
+      {
+        q: "Can people without LinkedIn scan my LinkedIn Business Card?",
+        a: "They can scan the code, but they may be asked to sign in to LinkedIn before seeing your details. A contact card QR code works for anyone, with no account.",
+      },
+      {
+        q: "Is the LinkedIn Business Card free?",
+        a: "Yes, for every member. Private notes about your connections, which LinkedIn launched at the same time, need a Premium subscription.",
+      },
+    ],
+    relatedTools: ["vcard", "linkedin", "url"],
+    sources: [
+      { label: "Social Media Today: LinkedIn adds digital business cards", url: "https://www.socialmediatoday.com/news/linkedin-adds-digital-business-cards/833306/" },
+      { label: "Digital Trends: how to make a LinkedIn Business Card", url: "https://www.digitaltrends.com/social-media/linkedin-now-lets-you-make-your-own-snazzy-business-card-heres-how-to-make-one/" },
+      { label: "SocialDay: LinkedIn's free business card and Premium-only notes", url: "https://socialday.live/features/linkedin-ships-free-digital-business-card-with-wallet-integration-while-locking" },
+      { label: "Wave Connect: LinkedIn Business Card vs digital business card apps", url: "https://wavecnct.com/blogs/linkedin-business-card-vs-digital-business-card" },
+    ],
+  },
 ];

@@ -175,7 +175,7 @@ export const QR_TYPE_PAGES: QrTypePage[] = [
       "Create a vCard QR code that saves your name, phone, email and company to contacts in one scan. Free, no sign-up, no watermark, and the code never expires.",
     h1: "vCard QR code generator",
     intro:
-      "A vCard QR code stores a contact card, with your name, phone, email, company, job title, website and address, in the vCard 3.0 text format defined in RFC 2426. When scanned, iPhone and Android phones show the details and offer to save them to contacts, with no internet needed. The details are fixed once printed, and each extra field adds modules, so include only what people need.",
+      "A vCard QR code stores a contact card, with your name, phone, email, company, job title, website, LinkedIn profile and address, in the vCard 3.0 text format defined in RFC 2426. When scanned, iPhone and Android phones show the details and offer to save them to contacts, with no internet needed. The details are fixed once printed, and each extra field adds modules, so include only what people need.",
     steps: [
       { title: "Fill in your details", body: "Enter your name, phone, email, company, job title, website and address. Leave out anything you don't want strangers to have." },
       { title: "Check the formats", body: "Write your phone number with the + and country code so it works for contacts abroad, and double-check the spelling of your email address." },
@@ -197,7 +197,8 @@ export const QR_TYPE_PAGES: QrTypePage[] = [
     ],
     faq: [
       { q: "What is a vCard QR code?", a: "It's a QR code that contains a contact card in the vCard format. When scanned, the phone shows the details and offers to add them to contacts." },
-      { q: "Which fields can I include?", a: "First and last name, phone, email, company, job title, website, and a street address with city, postcode and country. Fill in only what you want to share." },
+      { q: "Which fields can I include?", a: "First and last name, phone, email, company, job title, website, LinkedIn profile, and a street address with city, postcode and country. Fill in only what you want to share." },
+      { q: "Can I add my LinkedIn profile?", a: "Yes. Type your LinkedIn username or paste your profile link in the LinkedIn field, and it is saved with the contact alongside your phone and email. Unlike LinkedIn's own Business Card, the person scanning doesn't need a LinkedIn account." },
       { q: "Does it work on iPhone and Android?", a: "Yes. The built-in camera on both reads vCard codes and offers to save the contact. EndureQR uses vCard 3.0, which contacts apps widely support." },
       { q: "Can I update my details after printing?", a: "Not in a vCard code, because the details are stored in the pattern. Make a new code when your details change, or use a URL code that points to an online profile you can edit." },
       { q: "Does the person scanning need internet?", a: "No. The details are inside the code, so they can be saved with no connection." },
@@ -784,7 +785,7 @@ export const QR_TYPE_PAGES: QrTypePage[] = [
       "Check your public profile settings so people who aren't logged in can still see your name and headline.",
       "On a CV, keep the code at least 2 cm (0.8 in) wide and write your profile address next to it.",
       "On a stand, print the code large enough to scan from a step back, with your name above it.",
-      "One code per card is clearest. If people also need your phone and email, a vCard code with your LinkedIn link in the website field covers both.",
+      "One code per card is clearest. If people also need your phone and email, a [contact card (vCard) code](/qr-code-generator/vcard) with your LinkedIn profile in the LinkedIn field covers both.",
     ],
     faq: [
       { q: "How do I find my LinkedIn profile URL?", a: "Open your profile and check Contact info or the address bar. It looks like linkedin.com/in/your-name." },
@@ -798,17 +799,18 @@ export const QR_TYPE_PAGES: QrTypePage[] = [
       { type: "h2", id: "linkedin-app-qr-code", text: "Where is my QR code in the LinkedIn app?" },
       {
         type: "p",
-        text: "LinkedIn has its own profile QR code in the mobile app. Tap the **QR code icon in the search bar** at the top of the home screen, and the **My code** tab shows yours; the **Scan** tab reads other people's. There's no QR option on the LinkedIn website, and the built-in code only opens personal profiles, in LinkedIn's own design.",
+        text: "LinkedIn has turned its profile QR code into the **LinkedIn Business Card**, which it is rolling out to members over the coming months. In the mobile app, tap your **profile photo**, then the **QR code at the top of your profile** to open your card. You can change its design and add it to Apple Wallet or Google Wallet. It's in the mobile app only, in English for now, and it doesn't hold your phone number or email. Our guide to the [LinkedIn Business Card](/blog/linkedin-business-card) covers its limits and how to work around them.",
       },
       {
         type: "table",
-        head: ["", "LinkedIn app code", "EndureQR generator"],
+        head: ["", "LinkedIn Business Card", "EndureQR generator"],
         rows: [
-          ["Opens", "Your personal profile", "A profile, company page, post, event or newsletter"],
+          ["Opens", "Your personal profile, in LinkedIn", "A profile, company page, post, event or newsletter"],
+          ["Phone and email", "No", "Yes, with a [contact card code](/qr-code-generator/vcard) that also holds your LinkedIn link"],
           ["Made on", "Phone app only", "Phone or computer, no account needed"],
-          ["Design", "LinkedIn's layout", "Your colours, your logo, dot styles and a frame with text"],
-          ["Download", "Image saved from the app", "PNG, JPEG, SVG or PDF up to 4096 px, sharp for print"],
-          ["Change the link later", "No", "Yes, with a dynamic code"],
+          ["Design", "LinkedIn's layouts, colours and stickers", "Your colours, your logo, dot styles and a frame with text"],
+          ["Download", "Card in the app or your phone's wallet", "PNG, JPEG, SVG or PDF up to 4096 px, sharp for print"],
+          ["Change the link later", "Updates with your profile", "Yes, with a dynamic code"],
         ],
       },
       { type: "h2", id: "which-linkedin-link", text: "Which LinkedIn link should the QR code open?" },

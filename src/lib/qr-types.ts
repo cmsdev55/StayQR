@@ -158,13 +158,14 @@ export const QR_TYPES: QrTypeDef[] = [
       { name: "email", label: "Email", kind: "email", half: true },
       { name: "company", label: "Company", kind: "text", half: true },
       { name: "title", label: "Job title", kind: "text", half: true },
-      { name: "website", label: "Website", kind: "url" },
+      { name: "website", label: "Website", kind: "url", half: true },
+      { name: "linkedin", label: "LinkedIn", kind: "text", placeholder: "maria-lopez", hint: "Your LinkedIn username or profile link. It's saved with the contact.", half: true },
       { name: "street", label: "Street", kind: "text" },
       { name: "city", label: "City", kind: "text", half: true },
       { name: "zip", label: "Postcode", kind: "text", half: true },
       { name: "country", label: "Country", kind: "text" },
     ],
-    defaults: { first: "Maria", last: "Lopez", phone: "+44 20 7946 0321", email: "maria@osteria.co", company: "Osteria Rossa", title: "Owner", website: "osteria.co", street: "", city: "London", zip: "", country: "United Kingdom" },
+    defaults: { first: "Maria", last: "Lopez", phone: "+44 20 7946 0321", email: "maria@osteria.co", company: "Osteria Rossa", title: "Owner", website: "osteria.co", linkedin: "", street: "", city: "London", zip: "", country: "United Kingdom" },
     encode: (v) => {
       if (!v.first && !v.last) return "";
       const lines = [
@@ -177,6 +178,8 @@ export const QR_TYPES: QrTypeDef[] = [
         v.phone && `TEL;TYPE=CELL:${digits(v.phone)}`,
         v.email && `EMAIL:${v.email.trim()}`,
         v.website && `URL:${withScheme(v.website)}`,
+        // A second URL line: iPhone and Android contacts both keep every URL in a vCard 3.0 card.
+        v.linkedin?.trim() && `URL:${social("https://www.linkedin.com/in/")(v.linkedin)}`,
         (v.street || v.city || v.zip || v.country) && `ADR;TYPE=WORK:;;${vEscape(v.street ?? "")};${vEscape(v.city ?? "")};;${vEscape(v.zip ?? "")};${vEscape(v.country ?? "")}`,
         "END:VCARD",
       ];

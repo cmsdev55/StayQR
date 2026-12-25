@@ -22,7 +22,7 @@ export const TERMS: LegalDoc = {
   title: "Terms of Service",
   description: "Plain-English EndureQR terms: plans, 14-day refunds, acceptable use, what keeps working after you cancel, and 90 days' notice if the service ever closes.",
   effective: LEGAL_EFFECTIVE,
-  updated: "21 December 2026",
+  updated: "24 December 2026",
   summary: [
     "Free static codes are yours to use however you like, with no account and no attribution.",
     "Dynamic codes keep redirecting to their last destination after you cancel, as described in section 6.",
@@ -54,6 +54,7 @@ export const TERMS: LegalDoc = {
       body: [
         "A **static** code stores its content inside the pattern. Once downloaded it works without EndureQR, and we have no way to change, track or disable it. You may use static codes for any lawful purpose, including commercial use, without credit to us.",
         "A **dynamic** code points to an EndureQR short link that redirects to a destination you choose. You can change the destination while your plan includes editing.",
+        "A **digital business card** is a dynamic code that opens a card page we host with the details you enter. Anyone with the code or link can see the card and save its details, so only add information you're happy to share, and only add someone else's details with their permission. Card pages are hidden from search engines.",
         "You keep all rights in the content, logos and designs you add. You give us the limited permission we need to host, display and redirect them for you.",
       ],
     },
@@ -122,7 +123,7 @@ export const PRIVACY: LegalDoc = {
   title: "Privacy Policy",
   description: "Our free generator runs in your browser, so what you type never reaches us. See what scan data dynamic codes record, how long we keep it and your rights.",
   effective: LEGAL_EFFECTIVE,
-  updated: "21 December 2026",
+  updated: "24 December 2026",
   summary: [
     "The free generator runs in your browser. What you type and the logos you upload never reach our servers.",
     "For scans of dynamic codes we record anonymous facts: time, approximate city, device type. We don't build profiles of the people who scan.",
@@ -148,6 +149,7 @@ export const PRIVACY: LegalDoc = {
         "**Account data:** your name, email address, organisation name, settings and, if you use a password, a secure hash of it.",
         "**Billing data:** your plan, order history and the country used for tax. Card and payment details are handled by Polar; we never see your full card number.",
         "**Code data:** the destinations, names, folders and designs of the dynamic codes you create.",
+        "**Business card data:** the details and photo you add to a digital business card. We show them on the card page to anyone who scans its code or opens its link, and we delete them when you delete the card or your account.",
         "**Scan data:** when a dynamic code is scanned, we record the time, the approximate location to city level, device type, operating system and browser. We use the IP address only to work out the approximate location, then discard it; we don't store full IP addresses with scan records.",
         "**Messages:** what you send when you email us.",
       ],

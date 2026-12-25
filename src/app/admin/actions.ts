@@ -206,9 +206,11 @@ export async function deleteUserAction(id: string, confirmEmail: string): Promis
     if (confirmEmail.trim().toLowerCase() !== u.email.toLowerCase()) throw new AdminError("Type the account's email exactly to confirm.");
     const subs = await db()<{ id: string }[]>`select id from public.subscriptions where user_id = ${id} and status in ('active', 'on_trial', 'past_due')`;
     for (const s of subs) await cancelSubscription(id, s.id); // throws (and stops) if Polar refuses
+    // business cards hold personal details, so they're deleted with the account; link codes stay
+    const cards = await db()`delete from public.codes where user_id = ${id} and design ? 'card'`;
     const [{ n }] = await db()<{ n: number }[]>`select count(*)::int as n from public.codes where user_id = ${id}`;
     await db()`delete from public.profiles where id = ${id}`;
-    await logAdmin(admin, "account.delete", u, { cancelled_subscriptions: subs.map((s) => s.id), codes_kept: n });
+    await logAdmin(admin, "account.delete", u, { cancelled_subscriptions: subs.map((s) => s.id), codes_kept: n, cards_deleted: cards.count });
   });
   if (res.ok) redirect("/admin/users?deleted=1");
   return res;

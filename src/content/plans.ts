@@ -11,12 +11,16 @@ export const PRO = {
 export const LIFETIME = 79;
 /** Dynamic codes a free account may create and edit, with every Pro feature except folders and bulk. */
 export const FREE_DYNAMIC_CODES = 1;
+/** Digital business cards a free account may create and edit, on top of its dynamic code. */
+export const FREE_CARDS = 1;
 export const YEARLY_SAVING = Math.round((1 - PRO.yearly / (PRO.monthly * 12)) * 100); // 39%
 
 export const PLAN_FEATURES = {
-  free: [`Unlimited static QR codes, ${QR_TYPES.length} types`, "1 dynamic code: edit it after printing, see its scans", "Your logo and a call-to-action frame", "PNG, SVG, JPEG and PDF up to 4096 px", "No watermark, no sign-up for static codes"],
+  free: [`Unlimited static QR codes, ${QR_TYPES.length} types`, "1 dynamic code: edit it after printing, see its scans",
+    "1 digital business card with Save contact", "Your logo and a call-to-action frame", "PNG, SVG, JPEG and PDF up to 4096 px", "No watermark, no sign-up for static codes"],
   pro: [
     "Unlimited dynamic QR codes",
+    "Unlimited digital business cards",
     "Unlimited scans, no caps",
     "Edit the destination after printing",
     "Analytics: devices, cities, time of day",
@@ -39,6 +43,7 @@ export const MATRIX: { group: string; rows: { label: string; free: string | bool
     rows: [
       { label: "Static QR codes", free: "Unlimited", pro: "Unlimited", lifetime: "Unlimited" },
       { label: "Dynamic QR codes", free: "1", pro: "Unlimited", lifetime: "Unlimited" },
+      { label: "Digital business cards", free: "1", pro: "Unlimited", lifetime: "Unlimited" },
       { label: "Scans per month", free: "Unlimited", pro: "Unlimited", lifetime: "Unlimited" },
       { label: "Edit destination after printing", free: true, pro: true, lifetime: true },
       { label: "Codes keep working after you cancel", free: true, pro: true, lifetime: true },

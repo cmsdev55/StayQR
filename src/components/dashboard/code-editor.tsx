@@ -18,6 +18,10 @@ import { SegmentedToggle, Toggle } from "@/components/ui/toggle";
 import type { DashCode, Folder, Plan } from "@/lib/dashboard-types";
 import { BG_SWATCHES, CORNER_STYLES, DEFAULT_DESIGN, DOT_STYLES, FG_SWATCHES, FRAME_STYLES, scanWarning, type FrameStyle, type QrDesign } from "@/lib/qr-design";
 import { cn } from "@/lib/utils";
+import { Card3D } from "@/components/card/card-3d";
+import { CardView } from "@/components/card/card-view";
+import { CARD_SIZES, downloadCard, type CardSize } from "@/lib/card-print";
+import { CARD_ACCENTS, EMPTY_CARD, cardName, cardProblem, type CardData } from "@/lib/card";
 
 type Draft = {
   name: string;
@@ -30,6 +34,7 @@ type Draft = {
   reason: string;
   back: string;
   design: QrDesign;
+  card: CardData;
 };
 
 const LOGO_MAX_BYTES = 200 * 1024; // stored with the code, so smaller than the free generator's limit
@@ -45,12 +50,14 @@ const toDraft = (c: DashCode | null): Draft => ({
   reason: c?.pauseMessage ?? "",
   back: c?.pauseUntil ?? "",
   design: c?.design ?? DEFAULT_DESIGN,
+  card: c?.card ?? EMPTY_CARD,
 });
 
 /** Create or edit a dynamic code. Calm by design: solid cards, 40px controls, one lime action (Save). */
-export function CodeEditor({ code, folders, plan, shortHost }: { code: DashCode | null; folders: Folder[]; plan: Plan; shortHost: string }) {
+export function CodeEditor({ code, folders, plan, shortHost, kind = "code" }: { code: DashCode | null; folders: Folder[]; plan: Plan; shortHost: string; kind?: "code" | "card" }) {
   const router = useRouter();
   const isNew = !code;
+  const isCard = code ? !!code.card : kind === "card";
   const initial = useMemo(() => toDraft(code), [code]);
   const [draft, setDraft] = useState(initial);
   const [saved, setSaved] = useState(initial);
@@ -60,11 +67,13 @@ export function CodeEditor({ code, folders, plan, shortHost }: { code: DashCode 
   const [saving, start] = useTransition();
   const preview = useRef<QrPreviewHandle>(null);
   const fileRef = useRef<HTMLInputElement>(null);
-  const readOnly = !plan.canEdit;
+  const readOnly = isCard ? !plan.canEditCards : !plan.canEdit;
+  const [printSize, setPrintSize] = useState<CardSize>("us");
+  const [exporting, setExporting] = useState<string | null>(null);
 
   // a destination typed on /dynamic-qr-code-generator before signing up fills the first new code
   useEffect(() => {
-    if (!isNew) return;
+    if (!isNew || isCard) return;
     try {
       const pending = localStorage.getItem(PENDING_DESTINATION_KEY);
       if (pending) {
@@ -72,9 +81,10 @@ export function CodeEditor({ code, folders, plan, shortHost }: { code: DashCode 
         localStorage.removeItem(PENDING_DESTINATION_KEY);
       }
     } catch {}
-  }, [isNew]);
+  }, [isNew, isCard]);
   const dirty = JSON.stringify(draft) !== JSON.stringify(saved);
   const set = <K extends keyof Draft>(k: K) => (v: Draft[K]) => setDraft((d) => ({ ...d, [k]: v }));
+  const setCard = <K extends keyof CardData>(k: K) => (v: CardData[K]) => setDraft((d) => ({ ...d, card: { ...d.card, [k]: v } }));
   const setDesign = <K extends keyof QrDesign>(k: K) => (v: QrDesign[K]) => setDraft((d) => ({ ...d, design: { ...d.design, [k]: v } }));
   // a new code's short link doesn't exist yet: preview with a same-length placeholder so the pattern looks right
   const shortUrl = `https://${code?.shortUrl ?? `${shortHost}/r/xxxxxx`}`;
@@ -97,9 +107,14 @@ export function CodeEditor({ code, folders, plan, shortHost }: { code: DashCode 
   const save = () =>
     start(async () => {
       setError(null);
+      if (isCard) {
+        const problem = cardProblem(draft.card);
+        if (problem) return setError(problem);
+      }
       const r = await saveCodeAction(code?.id ?? null, {
-        name: draft.name,
-        destination: draft.destination,
+        name: draft.name.trim() || (isCard ? `Business card · ${cardName(draft.card) || draft.card.company}` : ""),
+        destination: isCard ? "" : draft.destination,
+        card: isCard ? draft.card : undefined,
         iosUrl: draft.smart ? draft.ios : "",
         androidUrl: draft.smart ? draft.android : "",
         folderId: draft.folderId || null,
@@ -136,10 +151,10 @@ export function CodeEditor({ code, folders, plan, shortHost }: { code: DashCode 
           All codes
         </Link>
         <div className="mt-3 flex flex-wrap items-center gap-3">
-          <h1 className="font-display text-h4 font-semibold text-fg sm:text-[26px]">{draft.name || "Untitled code"}</h1>
+          <h1 className="font-display text-h4 font-semibold text-fg sm:text-[26px]">{draft.name || (isCard ? cardName(draft.card) || "New business card" : "Untitled code")}</h1>
           {isNew ? <Badge>Draft</Badge> : code.disabled ? <Badge variant="warning">Disabled</Badge> : draft.paused ? <Badge variant="warning">Paused</Badge> : <Badge variant="accent">Active</Badge>}
         </div>
-        <p className="mt-1 text-fg-subtle">{isNew ? "New dynamic code" : `Created ${code.created} · edited ${code.updated}`}</p>
+        <p className="mt-1 text-fg-subtle">{isNew ? (isCard ? "New digital business card" : "New dynamic code") : `Created ${code.created} · edited ${code.updated}`}</p>
         {code?.disabled && (
           <p role="alert" className="mt-4 rounded-sm bg-danger/[0.08] px-4 py-3 text-fg">
             EndureQR disabled this code after its link was reported as harmful. Scanners see a warning page. Contact {COMPANY.email.abuse} if you think this is a mistake.
@@ -147,8 +162,11 @@ export function CodeEditor({ code, folders, plan, shortHost }: { code: DashCode 
         )}
         {readOnly && <div className="mt-6"><PlanNotice plan={plan} /></div>}
 
-        <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="mt-6 grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
           <fieldset disabled={readOnly} className="flex min-w-0 flex-col gap-4">
+            {isCard ? (
+              <CardFields card={draft.card} set={setCard} onError={setError} />
+            ) : (
             <Panel title="Destination" desc="Where the code sends people. Change it any time: the printed code stays the same.">
               <Input
                 size="sm"
@@ -176,10 +194,11 @@ export function CodeEditor({ code, folders, plan, shortHost }: { code: DashCode 
                 </div>
               </div>
             </Panel>
+            )}
 
             <Panel title="Details">
               <div className="grid gap-4 sm:grid-cols-2">
-                <Input size="sm" label="Name" value={draft.name} onChange={(e) => set("name")(e.target.value)} placeholder="Table tent · dinner menu" hint="Only you see this." />
+                <Input size="sm" label="Name" value={draft.name} onChange={(e) => set("name")(e.target.value)} placeholder={isCard ? "My business card" : "Table tent · dinner menu"} hint="Only you see this." />
                 <div className="flex flex-col gap-2">
                   <label htmlFor="folder" className="text-body-sm font-medium text-fg">Folder</label>
                   <select id="folder" value={draft.folderId} onChange={(e) => set("folderId")(e.target.value)} className={cn(fieldClass, "h-10 px-3 text-body-sm")}>
@@ -233,7 +252,7 @@ export function CodeEditor({ code, folders, plan, shortHost }: { code: DashCode 
                 <div>
                   <p className="font-medium text-fg">{draft.paused ? "Paused" : "Active"}</p>
                   <p className="mt-0.5 text-fg-muted">
-                    {draft.paused ? "Scanners see a friendly page with your message instead of the link." : "Scans go straight to your destination."}
+                    {draft.paused ? "Scanners see a friendly page with your message instead of the link." : isCard ? "Scans open your card." : "Scans go straight to your destination."}
                   </p>
                 </div>
                 <Toggle size="sm" label="Pause this code" checked={draft.paused} onChange={set("paused")} className="mt-1" />
@@ -284,7 +303,7 @@ export function CodeEditor({ code, folders, plan, shortHost }: { code: DashCode 
                   </button>
                 )}
               </div>
-              <p className="mt-2 text-[12px] text-fg-subtle">The code points here, so you can change the destination without reprinting.</p>
+              <p className="mt-2 text-[12px] text-fg-subtle">{isCard ? "The code points here, so you can change your card without reprinting." : "The code points here, so you can change the destination without reprinting."}</p>
               {code ? (
                 <div className="mt-4 grid grid-cols-4 gap-2">
                   {(["png", "svg", "jpeg", "pdf"] as const).map((f) => (
@@ -295,6 +314,58 @@ export function CodeEditor({ code, folders, plan, shortHost }: { code: DashCode 
                 <p className="mt-4 text-[12px] text-fg-subtle">Downloads unlock once the code is created, so you never print a placeholder.</p>
               )}
             </div>
+            {isCard && (
+              <div className="rounded-md border border-line bg-bg-raised p-5">
+                <p className="text-body-sm font-medium text-fg">Printed card</p>
+                <p className="mt-0.5 text-[12px] text-fg-subtle">Front and back, with your QR code on the back. Drag to turn it.</p>
+                <Card3D card={draft.card} qrData={shortUrl} size={printSize} className="mt-4" />
+                <SegmentedToggle label="Card size" size="sm" className="mt-4 w-full [&>button]:flex-1 [&>button]:justify-center [&>button]:px-1" options={CARD_SIZES.map((c) => ({ value: c.value, label: c.label }))} value={printSize} onChange={(v) => setPrintSize(v as CardSize)} />
+                {code ? (
+                  <>
+                    <div className="mt-3 grid grid-cols-3 gap-2">
+                      {(["front", "back", "pdf"] as const).map((w) => (
+                        <Button
+                          key={w}
+                          variant={w === "pdf" ? "primary" : "secondary"}
+                          size="sm"
+                          className="px-0"
+                          disabled={!!exporting}
+                          onClick={async () => {
+                            setExporting(w);
+                            try {
+                              await downloadCard(saved.card, shortUrl, printSize, w, `endureqr-card-${code.slug}`);
+                            } finally {
+                              setExporting(null);
+                            }
+                          }}
+                        >
+                          {exporting === w ? "…" : w === "pdf" ? "Print PDF" : w === "front" ? "Front PNG" : "Back PNG"}
+                        </Button>
+                      ))}
+                    </div>
+                    <p className="mt-2 text-[12px] text-fg-subtle">The PDF has both sides at 300 dpi with a 3 mm bleed, ready for any print shop.{dirty ? " Save first to print your latest changes." : ""}</p>
+                  </>
+                ) : (
+                  <p className="mt-3 text-[12px] text-fg-subtle">Print files unlock once the card is created, so the QR code is the real one.</p>
+                )}
+              </div>
+            )}
+            {isCard && (
+              <div className="rounded-md border border-line bg-bg-raised p-4">
+                <div className="flex items-center justify-between gap-3 px-1 pb-3">
+                  <p className="text-body-sm font-medium text-fg">Card page</p>
+                  {code && (
+                    <Link href={`/c/${code.slug}`} target="_blank" className="inline-flex items-center gap-1 text-body-sm font-medium text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg">
+                      Open card
+                      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden><path d="M4 2h6v6M10 2L3 9" /></svg>
+                    </Link>
+                  )}
+                </div>
+                <div className="rounded-md bg-[#F4F5F7] p-3">
+                  <CardView card={draft.card} shareUrl={shortUrl} preview />
+                </div>
+              </div>
+            )}
             {code && (
               <div className="rounded-md border border-line bg-bg-raised p-5">
                 <p className="text-fg-muted">Scans · last 30 days</p>
@@ -324,7 +395,7 @@ export function CodeEditor({ code, folders, plan, shortHost }: { code: DashCode 
             </p>
             <div className="flex shrink-0 gap-2">
               {!isNew && <Button variant="ghost" size="sm" onClick={() => { setDraft(saved); setError(null); }}>Discard</Button>}
-              <Button size="sm" onClick={save} disabled={!draft.destination.trim() || saving}>{saving ? "Saving" : isNew ? "Create code" : "Save changes"}</Button>
+              <Button size="sm" onClick={save} disabled={(isCard ? !(draft.card.first || draft.card.last || draft.card.company).trim() : !draft.destination.trim()) || saving}>{saving ? "Saving" : isNew ? (isCard ? "Create card" : "Create code") : "Save changes"}</Button>
             </div>
           </div>
         </div>
@@ -342,5 +413,93 @@ function Panel({ title, desc, children }: { title: string; desc?: string; childr
       {desc && <p className="mt-1 text-fg-muted">{desc}</p>}
       <div className="mt-5">{children}</div>
     </section>
+  );
+}
+
+/** Square photo or logo, cropped to the centre and resized to 320 px JPEG so it stays small in the database. */
+function resizePhoto(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const side = Math.min(img.naturalWidth, img.naturalHeight);
+      const out = 320;
+      const c = document.createElement("canvas");
+      c.width = c.height = out;
+      const ctx = c.getContext("2d")!;
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(0, 0, out, out);
+      ctx.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, out, out);
+      URL.revokeObjectURL(url);
+      resolve(c.toDataURL("image/jpeg", 0.82));
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error("That image couldn't be read."));
+    };
+    img.src = url;
+  });
+}
+
+function CardFields({ card, set, onError }: { card: CardData; set: <K extends keyof CardData>(k: K) => (v: CardData[K]) => void; onError: (e: string | null) => void }) {
+  const photoRef = useRef<HTMLInputElement>(null);
+  const onPhoto = async (file?: File) => {
+    onError(null);
+    if (!file) return;
+    if (!/^image\/(png|jpeg|webp)$/.test(file.type)) return onError("Use a JPG, PNG or WebP photo.");
+    if (file.size > 15 * 1024 * 1024) return onError("Choose a photo under 15 MB.");
+    try {
+      set("photo")(await resizePhoto(file));
+    } catch (e) {
+      onError((e as Error).message);
+    }
+  };
+  const field = (k: Exclude<keyof CardData, "photo" | "accent" | "bio">, label: string, extra: Partial<React.ComponentProps<typeof Input>> = {}) => (
+    <Input size="sm" label={label} value={card[k]} onChange={(e) => set(k)(e.target.value)} {...extra} />
+  );
+  return (
+    <>
+      <Panel title="Your card" desc="What people see when they scan. Change it any time: the printed code stays the same.">
+        <div className="grid gap-4 sm:grid-cols-2">
+          {field("first", "First name", { autoComplete: "given-name" })}
+          {field("last", "Last name", { autoComplete: "family-name" })}
+          {field("title", "Job title", { placeholder: "Owner", autoComplete: "organization-title" })}
+          {field("company", "Company", { autoComplete: "organization" })}
+          <div className="flex flex-col gap-2 sm:col-span-2">
+            <label htmlFor="card-bio" className="text-body-sm font-medium text-fg">Short intro</label>
+            <textarea id="card-bio" rows={3} maxLength={280} value={card.bio} onChange={(e) => set("bio")(e.target.value)} placeholder="One or two lines about what you do." className={cn(fieldClass, "px-3 py-2.5 text-body-sm")} />
+          </div>
+        </div>
+        <div className="mt-5 grid gap-4 border-t border-line pt-5 sm:grid-cols-2">
+          <div className="flex flex-col gap-2">
+            <p className="text-body-sm font-medium text-fg">Photo or logo</p>
+            <div className="flex items-center gap-3">
+              {card.photo ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={card.photo} alt="" className="size-10 rounded-full border border-line object-cover" />
+              ) : (
+                <span className="grid size-10 place-items-center rounded-full border border-dashed border-line-strong text-fg-subtle" aria-hidden>+</span>
+              )}
+              <input ref={photoRef} type="file" accept="image/png,image/jpeg,image/webp" className="sr-only" id="card-photo" onChange={(e) => onPhoto(e.target.files?.[0])} />
+              <Button type="button" variant="secondary" size="sm" onClick={() => photoRef.current?.click()}>{card.photo ? "Replace" : "Upload"}</Button>
+              {card.photo && <button type="button" onClick={() => set("photo")(undefined)} className="h-9 rounded-sm px-2 text-fg-muted hover:text-fg">Remove</button>}
+            </div>
+            <p className="text-[12px] text-fg-subtle">Optional. Cropped to a circle.</p>
+          </div>
+          <SwatchPicker compact label="Card colour" value={card.accent} onChange={(v) => set("accent")(v)} swatches={CARD_ACCENTS} />
+        </div>
+      </Panel>
+      <Panel title="Contact details" desc="Fill in only what you want to share. Each one becomes a button on your card and is saved with the contact.">
+        <div className="grid gap-4 sm:grid-cols-2">
+          {field("phone", "Phone", { type: "tel", placeholder: "+44 20 7946 0321", autoComplete: "tel", hint: "Include the + and country code." })}
+          {field("whatsapp", "WhatsApp", { type: "tel", placeholder: "+44 7700 900123", hint: "Full international number." })}
+          {field("email", "Email", { type: "email", autoComplete: "email", spellCheck: false })}
+          {field("website", "Website", { inputMode: "url", placeholder: "yourwebsite.com", spellCheck: false })}
+          {field("linkedin", "LinkedIn", { placeholder: "username or profile link", spellCheck: false })}
+          {field("instagram", "Instagram", { placeholder: "username", spellCheck: false })}
+          <div className="sm:col-span-2">{field("address", "Address", { placeholder: "Street, city", autoComplete: "street-address" })}</div>
+        </div>
+      </Panel>
+    </>
   );
 }

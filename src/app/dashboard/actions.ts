@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { endSession, getUser, requireUser } from "@/lib/server/auth";
 import { cancelSubscription, portalUrl, resumeSubscription, switchPlan } from "@/lib/server/billing";
-import { FREE_DYNAMIC_CODES } from "@/content/plans";
+import { FREE_CARDS, FREE_DYNAMIC_CODES } from "@/content/plans";
 import * as codes from "@/lib/server/codes";
 import { db } from "@/lib/server/db";
 import { getPlan } from "@/lib/server/plan";
@@ -13,17 +13,19 @@ import { dbZone } from "@/lib/server/timezone";
 export type Result<T = undefined> = { ok: true; data?: T } | { ok: false; error: string };
 
 const FREE_LIMIT = `The free plan includes ${FREE_DYNAMIC_CODES} dynamic code. Upgrade to Pro for unlimited codes.`;
+const FREE_CARD_LIMIT = `The free plan includes ${FREE_CARDS} business card. Upgrade to Pro for unlimited cards.`;
 
 /**
  * Signed in and allowed to do this; anything else becomes a friendly error. "edit" covers existing codes, "create" a
  * new one (free accounts get FREE_DYNAMIC_CODES), "pro" folders and bulk create.
  */
-async function editor(need: "edit" | "create" | "pro" = "edit") {
+async function editor(need: "edit" | "create" | "pro" = "edit", kind: "code" | "card" = "code") {
   const user = await requireUser();
   const plan = await getPlan(user.id);
   if (need === "pro" && !plan.pro) throw new codes.InputError(plan.lapsed ? "Your plan has ended. Resume a plan to use folders and bulk create." : "Folders and bulk create are part of Pro.");
-  if (need === "create" && !plan.canCreate) throw new codes.InputError(plan.lapsed ? "Your plan has ended. Your codes keep working; resume a plan to add more." : FREE_LIMIT);
-  if (!plan.canEdit) throw new codes.InputError(plan.lapsed ? "Your plan has ended. Your codes keep working; resume a plan to edit them." : FREE_LIMIT);
+  const [canCreate, canEdit, limit] = kind === "card" ? [plan.canCreateCard, plan.canEditCards, FREE_CARD_LIMIT] : [plan.canCreate, plan.canEdit, FREE_LIMIT];
+  if (need === "create" && !canCreate) throw new codes.InputError(plan.lapsed ? "Your plan has ended. Your codes keep working; resume a plan to add more." : limit);
+  if (!canEdit) throw new codes.InputError(plan.lapsed ? "Your plan has ended. Your codes keep working; resume a plan to edit them." : limit);
   return { user, plan };
 }
 
@@ -42,15 +44,17 @@ async function attempt<T>(fn: () => Promise<T>): Promise<Result<T>> {
 
 export async function saveCodeAction(id: string | null, input: codes.CodeInput): Promise<Result<string>> {
   return attempt(async () => {
-    const { user, plan } = await editor(id ? "edit" : "create");
+    const kind = input.card ? "card" : "code";
+    const { user, plan } = await editor(id ? "edit" : "create", kind);
     if (id) await codes.updateCode(user.id, id, input);
     const savedId = id ?? (await codes.createCode(user.id, input));
     if (!id && !plan.pro) {
       // two free creates racing: keep the first, undo the extra
-      const [{ n }] = await db()<{ n: number }[]>`select count(*)::int as n from public.codes where user_id = ${user.id}`;
-      if (n > FREE_DYNAMIC_CODES) {
+      const [{ n }] = await db()<{ n: number }[]>`
+        select count(*)::int as n from public.codes where user_id = ${user.id} and (design ? 'card') = ${kind === "card"}`;
+      if (n > (kind === "card" ? FREE_CARDS : FREE_DYNAMIC_CODES)) {
         await codes.deleteCode(user.id, savedId);
-        throw new codes.InputError(FREE_LIMIT);
+        throw new codes.InputError(kind === "card" ? FREE_CARD_LIMIT : FREE_LIMIT);
       }
     }
     revalidatePath("/dashboard", "layout");
@@ -164,8 +168,8 @@ export async function updateNameAction(name: string): Promise<Result> {
 }
 
 /**
- * Delete the account (Privacy: "How long we keep it"). Subscriptions are cancelled first. Codes are detached, not
- * deleted, so printed codes keep redirecting; sessions, folders, billing mirrors and the profile go with the account.
+ * Delete the account (Privacy: "How long we keep it"). Subscriptions are cancelled first. Link codes are detached, not
+ * deleted, so printed codes keep redirecting; business cards are deleted, as they hold personal details; sessions, folders, billing mirrors and the profile go with the account.
  */
 export async function deleteAccountAction(confirm: string): Promise<Result> {
   return attempt(async () => {
@@ -174,6 +178,8 @@ export async function deleteAccountAction(confirm: string): Promise<Result> {
     const subs = await db()<{ id: string }[]>`select id from public.subscriptions where user_id = ${user.id} and status in ('active', 'on_trial', 'past_due')`;
     for (const s of subs) await cancelSubscription(user.id, s.id);
     await endSession();
+    // business cards hold personal details, so they go with the account instead of staying online (Privacy)
+    await db()`delete from public.codes where user_id = ${user.id} and design ? 'card'`;
     await db()`delete from public.profiles where id = ${user.id}`; // sessions, tokens, folders and billing rows cascade
     redirect("/?account=deleted");
   });

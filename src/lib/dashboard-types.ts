@@ -1,4 +1,5 @@
 /** Shapes shared by the dashboard's server loaders and client components. */
+import type { CardData } from "@/lib/card";
 import type { QrDesign } from "@/lib/qr-design";
 
 export type Folder = { id: string; name: string; count: number };
@@ -23,6 +24,8 @@ export type DashCode = {
   created: string; // "12 Mar 2026"
   updated: string; // "2 hours ago"
   design: QrDesign;
+  /** Set when the code is a digital business card. */
+  card: CardData | null;
 };
 
 export type Plan = {
@@ -37,6 +40,10 @@ export type Plan = {
   canEdit: boolean;
   /** May create another dynamic code. */
   canCreate: boolean;
+  /** May edit business cards (a paid plan, or a free account within its free card). */
+  canEditCards: boolean;
+  /** May create another business card. */
+  canCreateCard: boolean;
   /** Had a plan that has ended: codes keep working, editing is paused. */
   lapsed: boolean;
 };

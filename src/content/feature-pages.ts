@@ -12,7 +12,8 @@ export type FeatureSlug =
   | "bulk-qr-code-generator"
   | "qr-code-generator-no-watermark"
   | "qr-code-generator-no-expiration"
-  | "qr-code-generator-no-sign-up";
+  | "qr-code-generator-no-sign-up"
+  | "digital-business-card";
 
 export type FeaturePage = {
   slug: FeatureSlug;
@@ -1121,6 +1122,124 @@ export const FEATURE_PAGES: FeaturePage[] = [
     ],
     relatedTools: ["url", "wifi", "vcard", "text"],
     relatedGuides: ["free-qr-code-generators-tested", "are-qr-codes-safe", "static-vs-dynamic-qr-codes"],
+  },
+
+  // ── 8. Digital business card ─────────────────────────────────────────
+  {
+    slug: "digital-business-card",
+    title: "Free Digital Business Card with a QR Code",
+    description:
+      "Make a free digital business card with a QR code. People scan it to call, email, WhatsApp or save you to contacts, with no app. Edit it any time after printing.",
+    eyebrow: "Digital business cards",
+    h1: "A free *digital business card* with a QR code",
+    intro:
+      "Your digital business card is a page with your photo, name, job and every way to reach you, opened by scanning a QR code. People tap to call, email, message you on WhatsApp or save you straight to their phone's contacts. It opens in any phone's browser, with no app and no account for the person scanning. Your first card is free, and you can change it any time without reprinting the code.",
+    tool: false,
+    cta: { label: "Make your free card", href: "/signup?next=%2Fdashboard%2Fcodes%2Fnew%3Ftype%3Dcard" },
+    benefits: [
+      {
+        title: "Opens for everyone",
+        body: "The card opens in the phone's browser. The person scanning doesn't need an app, an account or any particular social network.",
+      },
+      {
+        title: "Save contact in one tap",
+        body: "A Save contact button adds your name, numbers, email, website and photo to their contacts, so they can find you later.",
+      },
+      {
+        title: "Change it after printing",
+        body: "New job, new number? Edit the card and the printed QR code shows the new details on the next scan.",
+      },
+    ],
+    steps: [
+      { title: "Create a free account", body: "Sign up with your email. Your free plan includes one digital business card and one dynamic QR code." },
+      { title: "Add your details", body: "Name, job title, company, a short intro, phone, WhatsApp, email, website, LinkedIn, Instagram and address. Fill in only what you want to share." },
+      { title: "Add a photo and colour", body: "Upload a photo or logo, choose your card colour and check the live preview as you type." },
+      { title: "Download the QR code", body: "Download PNG, SVG, JPEG or PDF for your printed cards, badges and slides, or show the code on your phone screen." },
+    ],
+    body: [
+      { type: "h2", id: "what-is-it", text: "What is a digital business card?" },
+      {
+        type: "p",
+        text: "A digital business card is a business card that lives online. Instead of a name and number printed on paper, you share a link or a QR code that opens a page with all your details and one-tap buttons to contact you. You can still print the QR code on a paper card, so people who prefer paper get both.",
+      },
+      {
+        type: "p",
+        text: "EndureQR cards are built for the person receiving them. The card opens in a normal browser on any iPhone or Android phone. There's nothing to install, and nobody has to sign in to see your details.",
+      },
+      { type: "h2", id: "whats-on-the-card", text: "What you can put on your card" },
+      {
+        type: "table",
+        head: ["Field", "What it does when tapped"],
+        rows: [
+          ["Phone", "Calls you"],
+          ["WhatsApp", "Opens a chat with you"],
+          ["Email", "Starts an email to you"],
+          ["Website", "Opens your site"],
+          ["LinkedIn and Instagram", "Opens your profile"],
+          ["Address", "Opens it in maps"],
+          ["Save contact", "Adds everything, with your photo, to their contacts"],
+        ],
+      },
+      {
+        type: "p",
+        text: "Every card can also show its own QR code on screen, so you can let someone scan it from your phone, and a Share button sends the card link through any messaging app.",
+      },
+      { type: "h2", id: "card-or-vcard", text: "Digital card or contact QR code?" },
+      {
+        type: "p",
+        text: "There are two ways to put your contact details in a QR code, and both are free on EndureQR.",
+      },
+      {
+        type: "table",
+        head: ["", "Digital business card", "Contact card (vCard) QR code"],
+        rows: [
+          ["What the code holds", "A short link to your card page", "Your details themselves"],
+          ["Change details after printing", "Yes", "No, make a new code"],
+          ["Photo, intro and buttons", "Yes", "No"],
+          ["See how many scans", "Yes", "No"],
+          ["Works with no internet", "No, it opens a web page", "Yes"],
+          ["Account needed to make it", "Yes, free", "No"],
+        ],
+      },
+      {
+        type: "p",
+        text: "If your details rarely change and you want something that works offline, the free [contact card QR code generator](/qr-code-generator/vcard) is enough. If you want a card you can update, with your photo and scan counts, use a digital business card.",
+      },
+      { type: "h2", id: "where-to-use", text: "Where to use it" },
+      {
+        type: "ul",
+        items: [
+          "**Paper business cards.** Print the QR code on the back. Our [business card QR code guide](/guides/qr-code-business-card) covers size and layout: at least 2 to 2.5 cm wide, with a blank margin around it.",
+          "**Events and trade shows.** Show the card's QR on your phone screen, or print it on your badge or stand.",
+          "**Email signatures and slides.** Add the code as an image, or link to your card directly.",
+          "**Shop counters, vans and invoices.** Anywhere a customer might want to save your number for later.",
+        ],
+      },
+      {
+        type: "p",
+        text: "LinkedIn now has its own business card, but it can't share a phone number or email and works best for LinkedIn members. Our guide to the [LinkedIn Business Card](/blog/linkedin-business-card) compares the two.",
+      },
+      { type: "h2", id: "privacy", text: "Privacy" },
+      {
+        type: "p",
+        text: "Your card is only shown to people who scan its code or open its link. Card pages are hidden from search engines, and you choose every field that appears. Scan counts record the date, device type and approximate city, never IP addresses. You can pause the card or delete it at any time.",
+      },
+      { type: "h2", id: "pricing", text: "Pricing" },
+      {
+        type: "p",
+        text: "Your first digital business card is free, with no time limit, alongside your free dynamic QR code. For more cards, for example one per person on your team, [Pro](/pricing) includes unlimited cards and dynamic codes for $3.99 a month or $29 a year. Cards keep working if you cancel.",
+      },
+    ],
+    faq: [
+      { q: "Is the digital business card really free?", a: "Yes. Your free account includes one digital business card with no time limit, plus one dynamic QR code. Pro adds unlimited cards." },
+      { q: "Does the person scanning need an app?", a: "No. The card opens in their phone's browser, and they don't need an account. The Save contact button works on iPhone and Android." },
+      { q: "Can I change my card after printing the QR code?", a: "Yes. Edit the card in your dashboard and the same printed code shows the new details on the next scan." },
+      { q: "Can I see who scanned my card?", a: "You see how many scans it gets, with the date, device type and approximate city. No names or IP addresses are recorded." },
+      { q: "Will my card show up on Google?", a: "No. Card pages are hidden from search engines, so only people with the code or link see them." },
+      { q: "What happens if I stop paying for Pro?", a: "Your cards and codes keep working. If you have more cards than the free plan includes, editing them pauses until you resume a plan." },
+    ],
+    relatedTools: ["vcard", "linkedin", "whatsapp"],
+    relatedGuides: ["qr-code-business-card", "static-vs-dynamic-qr-codes", "track-qr-code-scans"],
   },
 ];
 

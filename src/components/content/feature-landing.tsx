@@ -1,4 +1,8 @@
 import type { Metadata } from "next";
+import { Card3D } from "@/components/card/card-3d";
+import { CardView } from "@/components/card/card-view";
+import { EMPTY_CARD } from "@/lib/card";
+import { cn } from "@/lib/utils";
 import { AD_SLOTS, AdSlot } from "@/components/ads/ad-slot";
 import { PaymentMethods } from "@/components/billing/payment-methods";
 import { Block } from "@/components/content/blocks";
@@ -50,7 +54,8 @@ export function FeatureLanding({ slug }: { slug: FeatureSlug }) {
       />
 
       <section aria-labelledby="feature-title" className="noise bg-grid relative isolate overflow-hidden pb-16 pt-28 sm:pt-36 lg:pb-24">
-        <div className="mx-auto max-w-container px-4 sm:px-6">
+        <div className={cn("mx-auto max-w-container px-4 sm:px-6", p.slug === "digital-business-card" && "xl:grid xl:grid-cols-[minmax(0,1fr)_360px] xl:items-start xl:gap-x-16")}>
+          <div className="min-w-0">
           <Breadcrumbs items={crumbs} />
           <SectionHeading as="h1" id="feature-title" immediate className="mt-6" eyebrow={p.eyebrow} title={p.h1} intro={p.intro} />
           {p.slug === "dynamic-qr-code-generator" && <DynamicTry />}
@@ -60,7 +65,17 @@ export function FeatureLanding({ slug }: { slug: FeatureSlug }) {
               <ButtonLink href="/pricing" size="lg" variant="secondary">See pricing</ButtonLink>
             </div>
           )}
-          {!p.tool && <PaymentMethods className="mt-5" />}
+          {!p.tool && p.slug !== "digital-business-card" && <PaymentMethods className="mt-5" />}
+          </div>
+          {p.slug === "digital-business-card" && (
+            <div className="fade-up mx-auto mt-14 w-full max-w-[360px] xl:mt-0" style={{ ["--d" as string]: "460ms" }}>
+              <p className="mb-4 text-center font-mono text-[11px] uppercase tracking-[0.08em] text-fg-subtle">Example card · drag it round</p>
+              <Card3D card={SAMPLE_CARD} qrData="https://endureqr.com/digital-business-card" autoSpin />
+              <div className="mt-8 hidden xl:block">
+                <CardView card={SAMPLE_CARD} shareUrl="https://endureqr.com/digital-business-card" preview />
+              </div>
+            </div>
+          )}
           {p.tool && (
             <div id="generator" className="mt-12 scroll-mt-24">
               <h2 className="sr-only">Make your QR code</h2>
@@ -140,3 +155,18 @@ export function FeatureLanding({ slug }: { slug: FeatureSlug }) {
     </main>
   );
 }
+
+/** The example on /digital-business-card: a made-up person, with a reserved Ofcom drama number. */
+const SAMPLE_CARD = {
+  ...EMPTY_CARD,
+  first: "Maria",
+  last: "Lopez",
+  title: "Owner",
+  company: "Osteria Rossa",
+  bio: "Family trattoria in London. Bookings and private dining.",
+  phone: "+44 20 7946 0321",
+  whatsapp: "+44 7700 900123",
+  email: "maria@osteria.co",
+  website: "osteria.co",
+  accent: "#B8F24A",
+};

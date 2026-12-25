@@ -1,4 +1,5 @@
 import "server-only";
+import { cardLinks, cardProblem, cleanCard, type CardData } from "@/lib/card";
 import type { DashCode, Folder } from "@/lib/dashboard-types";
 import { CORNER_STYLES, DEFAULT_DESIGN, DOT_STYLES, ECL_LEVELS, FRAME_STYLES, TRANSPARENT, type QrDesign } from "@/lib/qr-design";
 import { newSlug } from "@/lib/slug";
@@ -14,7 +15,7 @@ type CodeRow = {
   android_url: string | null;
   folder_id: string | null;
   folder_name: string | null;
-  design: Partial<QrDesign>;
+  design: Partial<QrDesign> & { card?: unknown };
   paused: boolean;
   pause_message: string | null;
   pause_until: Date | null;
@@ -81,6 +82,7 @@ function toDash(r: CodeRow, spark: number[]): DashCode {
     created: dayLabel(r.created_at),
     updated: ago(r.updated_at),
     design: cleanDesign(r.design),
+    card: r.design?.card ? cleanCard(r.design.card) : null,
   };
 }
 
@@ -178,13 +180,25 @@ export type CodeInput = {
   pauseMessage?: string;
   pauseUntil?: string;
   design?: Partial<QrDesign>;
+  /** Set for a digital business card: the code then opens the card page and `destination` is ignored. */
+  card?: CardData;
 };
 
+/** The card page a business-card code opens. */
+export const cardPageUrl = (slug: string) => `${env.siteUrl}/c/${slug}`;
+
 async function clean(userId: string, input: CodeInput) {
-  const destination = normaliseUrl(input.destination, "Destination");
-  const ios = input.iosUrl?.trim() ? normaliseUrl(input.iosUrl, "iPhone link") : null;
-  const android = input.androidUrl?.trim() ? normaliseUrl(input.androidUrl, "Android link") : null;
-  await assertSafe([destination, ios, android].filter((u): u is string => !!u));
+  const card = input.card ? cleanCard(input.card) : null;
+  if (card) {
+    const problem = cardProblem(card);
+    if (problem) throw new InputError(problem);
+    await assertSafe(cardLinks(card));
+  }
+  // a card's destination is its own page, filled in once the slug is known
+  const destination = card ? "" : normaliseUrl(input.destination, "Destination");
+  const ios = !card && input.iosUrl?.trim() ? normaliseUrl(input.iosUrl, "iPhone link") : null;
+  const android = !card && input.androidUrl?.trim() ? normaliseUrl(input.androidUrl, "Android link") : null;
+  if (!card) await assertSafe([destination, ios, android].filter((u): u is string => !!u));
   let folderId: string | null = null;
   if (input.folderId) {
     const [f] = await db()`select id from public.folders where id = ${input.folderId} and user_id = ${userId}`;
@@ -200,17 +214,19 @@ async function clean(userId: string, input: CodeInput) {
     paused: !!input.paused,
     pause_message: input.paused ? (input.pauseMessage ?? "").trim().slice(0, 160) || null : null,
     pause_until: input.paused ? until : null,
-    design: cleanDesign(input.design),
+    design: card ? { ...cleanDesign(input.design), card } : cleanDesign(input.design),
+    card,
   };
 }
 
 export async function createCode(userId: string, input: CodeInput) {
   const v = await clean(userId, input);
   for (let attempt = 0; attempt < 5; attempt++) {
+    const slug = newSlug();
     try {
       const [row] = await db()<{ id: string }[]>`
         insert into public.codes (user_id, slug, name, destination, ios_url, android_url, folder_id, design, paused, pause_message, pause_until)
-        values (${userId}, ${newSlug()}, ${v.name}, ${v.destination}, ${v.ios_url}, ${v.android_url}, ${v.folder_id}, ${db().json(v.design)}, ${v.paused}, ${v.pause_message}, ${v.pause_until})
+        values (${userId}, ${slug}, ${v.name}, ${v.card ? cardPageUrl(slug) : v.destination}, ${v.ios_url}, ${v.android_url}, ${v.folder_id}, ${db().json(v.design)}, ${v.paused}, ${v.pause_message}, ${v.pause_until})
         returning id`;
       return row.id;
     } catch (e) {
@@ -222,8 +238,12 @@ export async function createCode(userId: string, input: CodeInput) {
 
 export async function updateCode(userId: string, id: string, input: CodeInput) {
   const v = await clean(userId, input);
+  // a code stays what it was created as: a link code can't become a card or the other way round
+  const [cur] = await db()<{ slug: string; is_card: boolean }[]>`select slug, design ? 'card' as is_card from public.codes where id = ${id} and user_id = ${userId}`;
+  if (!cur) throw new InputError("That code doesn't exist any more.");
+  if (cur.is_card !== !!v.card) throw new InputError(cur.is_card ? "This code is a business card. Edit the card details instead." : "This code is a link code and can't become a card.");
   const res = await db()`
-    update public.codes set name = ${v.name}, destination = ${v.destination}, ios_url = ${v.ios_url}, android_url = ${v.android_url},
+    update public.codes set name = ${v.name}, destination = ${v.card ? cardPageUrl(cur.slug) : v.destination}, ios_url = ${v.ios_url}, android_url = ${v.android_url},
            folder_id = ${v.folder_id}, design = ${db().json(v.design)}, paused = ${v.paused}, pause_message = ${v.pause_message},
            pause_until = ${v.pause_until}, updated_at = now()
      where id = ${id} and user_id = ${userId}`;

@@ -110,7 +110,7 @@ export function CodesList({ codes, folders, plan, initialQuery = "" }: { codes: 
 
       <section aria-labelledby="codes-title" className="min-w-0">
         {((plan.lapsed && !plan.canEdit) || (plan.tier === "pro" && plan.status === "cancelled")) && <PlanNotice plan={plan} />}
-        {!plan.pro && plan.canEdit && !plan.canCreate && <FreeNotice />}
+        {!plan.pro && plan.canEdit && !plan.canCreate && <FreeNotice card={plan.canCreateCard} />}
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 id="codes-title" className="font-display text-h4 font-semibold text-fg sm:text-[26px]">
@@ -127,6 +127,7 @@ export function CodesList({ codes, folders, plan, initialQuery = "" }: { codes: 
                 <button type="button" onClick={() => folderAction("delete")} className="h-9 rounded-sm px-3 font-medium text-fg-muted hover:bg-danger/10 hover:text-danger">Delete folder</button>
               </>
             )}
+            {plan.canCreateCard && <ButtonLink href="/dashboard/codes/new?type=card" variant="secondary" size="sm">New business card</ButtonLink>}
             {plan.pro && <ButtonLink href="/dashboard/codes/bulk" variant="secondary" size="sm">Bulk create</ButtonLink>}
             <a href="/api/export/codes" className="inline-flex h-10 items-center rounded-sm px-3 font-medium text-fg-muted transition-colors hover:bg-glass-strong hover:text-fg">Export CSV</a>
           </div>
@@ -213,7 +214,8 @@ export function CodesList({ codes, folders, plan, initialQuery = "" }: { codes: 
                           <Link href={`/dashboard/codes/${c.id}`} className="block truncate font-medium text-fg after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:rounded-sm focus-visible:after:ring-2 focus-visible:after:ring-accent">
                             {c.name || "Untitled code"}
                           </Link>
-                          <p className="truncate text-[12px] text-fg-subtle">{c.folderName ?? "No folder"} · edited {c.updated}</p>
+                          {c.card && <span className="sr-only">Business card</span>}
+                          <p className="truncate text-[12px] text-fg-subtle">{c.card ? "Business card · " : ""}{c.folderName ?? "No folder"} · edited {c.updated}</p>
                         </div>
                       </div>
                     </td>
@@ -246,6 +248,7 @@ export function CodesList({ codes, folders, plan, initialQuery = "" }: { codes: 
                     <StatusBadge code={c} />
                   </div>
                   <p className="mt-4 truncate font-medium text-fg">{c.name || "Untitled code"}</p>
+                  {c.card && <p className="text-[12px] text-fg-subtle">Business card</p>}
                   <p className="truncate font-mono text-[12px] text-fg-subtle">{c.destination.replace(/^https?:\/\//, "")}</p>
                   <div className="mt-4 flex items-end justify-between gap-3 border-t border-line pt-3">
                     <div>
@@ -268,11 +271,11 @@ export function CodesList({ codes, folders, plan, initialQuery = "" }: { codes: 
 const fmt = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "");
 
 /** Free account that has used its one dynamic code. */
-function FreeNotice() {
+function FreeNotice({ card }: { card: boolean }) {
   return (
     <div role="status" className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-md border border-line bg-bg-raised px-4 py-3">
       <p className="text-fg">
-        Your free dynamic code is in use. <span className="text-fg-muted">Upgrade to Pro for unlimited codes, folders and bulk create.</span>
+        Your free dynamic code is in use. <span className="text-fg-muted">Upgrade to Pro for unlimited codes, folders and bulk create.{card ? " You can still make one free business card." : ""}</span>
       </p>
       <ButtonLink href="/dashboard/billing" size="sm" variant="secondary">See plans</ButtonLink>
     </div>
@@ -308,6 +311,7 @@ function EmptyState({ plan }: { plan: Plan }) {
         {plan.canCreate ? (
           <>
             <ButtonLink href="/dashboard/codes/new">Create a code</ButtonLink>
+            {plan.canCreateCard && <ButtonLink href="/dashboard/codes/new?type=card" variant="secondary">Make a business card</ButtonLink>}
             {plan.pro && <ButtonLink href="/dashboard/codes/bulk" variant="secondary">Bulk create from CSV</ButtonLink>}
           </>
         ) : (

@@ -12,6 +12,7 @@ const COLUMNS = [
     title: "Product",
     links: [
       { href: "/dynamic-qr-code-generator", label: "Dynamic QR codes" },
+      { href: "/digital-business-card", label: "Digital business card" },
       { href: "/app-download-qr-code", label: "App download QR" },
       { href: "/bulk-qr-code-generator", label: "Bulk QR generator" },
       { href: "/pricing", label: "Pricing" },

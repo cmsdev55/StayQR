@@ -97,12 +97,12 @@ export default function Customize() {
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
         <View style={{ paddingHorizontal: 20, paddingTop: 8 }}>
           <Header title={`${typeName(def)} code`} />
-          <View style={{ marginTop: 14, height: 260, borderRadius: R.card, backgroundColor: C.raised, borderWidth: 1, borderColor: C.line, alignItems: "center", justifyContent: "center" }}>
+          <View style={{ marginTop: 14, height: 260, paddingBottom: filled && !dynamic ? 0 : 18, borderRadius: R.card, backgroundColor: C.raised, borderWidth: 1, borderColor: C.line, alignItems: "center", justifyContent: "center" }}>
             <View style={{ opacity: filled || dynamic ? 1 : 0.6, padding: isTransparent(design.bg) || design.frame === "circle" || design.frame === "label" ? 12 : 0, borderRadius: 16, backgroundColor: isTransparent(design.bg) ? "#FFFFFF" : "transparent" }}>
-              <ArtworkView art={art} size={design.frame && design.frame !== "none" ? 196 : 210} />
+              <ArtworkView art={art} size={design.frame && design.frame !== "none" ? 188 : 200} />
             </View>
-            {!filled && !dynamic ? <Text style={{ position: "absolute", bottom: 10, fontFamily: F.mono, fontSize: 11, letterSpacing: 0.9, color: C.subtle }}>SAMPLE · ADD YOUR DETAILS</Text> : null}
-            {dynamic ? <Text style={{ position: "absolute", bottom: 10, fontFamily: F.mono, fontSize: 11, letterSpacing: 0.9, color: C.subtle }}>YOUR SHORT LINK GOES HERE</Text> : null}
+            {!filled && !dynamic ? <Text style={{ position: "absolute", bottom: 8, fontFamily: F.mono, fontSize: 11, letterSpacing: 0.9, color: C.subtle }}>SAMPLE · ADD YOUR DETAILS</Text> : null}
+            {dynamic ? <Text style={{ position: "absolute", bottom: 8, fontFamily: F.mono, fontSize: 11, letterSpacing: 0.9, color: C.subtle }}>YOUR SHORT LINK GOES HERE</Text> : null}
           </View>
           <Segmented<Tab>
             style={{ marginTop: 14 }}

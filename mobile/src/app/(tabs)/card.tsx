@@ -123,7 +123,7 @@ function BigCard({ card }: { card: DashCode }) {
           </View>
         )}
         <View style={{ flex: 1 }}>
-          <Text numberOfLines={1} style={{ fontFamily: F.display, fontSize: 22, letterSpacing: -0.14, color: C.ink }}>{name}</Text>
+          <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} style={{ fontFamily: F.display, fontSize: 22, letterSpacing: -0.14, color: C.ink }}>{name}</Text>
           {sub ? <Text numberOfLines={1} style={{ marginTop: 2, fontFamily: F.body, fontSize: 14, color: "#4A5263" }}>{sub}</Text> : null}
         </View>
       </View>

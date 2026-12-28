@@ -10,6 +10,7 @@ import { Button, Header, Loading, Mono, Panel, RoundButton, Row, Switch } from "
 import type { Analytics } from "@/lib/api";
 import { fileStem, setDraft } from "@/lib/draft";
 import { fmt, hostOf } from "@/lib/format";
+import { usePull } from "@/lib/pull";
 import { useAnalytics, useCode, useDeleteCode, useUpdateCode } from "@/lib/queries";
 import { C, F } from "@/theme";
 
@@ -31,6 +32,7 @@ export default function CodeDetail() {
   const code = useCode(id);
   const [range, setRange] = useState<7 | 30 | 90>(30);
   const stats = useAnalytics(range, id);
+  const pull = usePull(() => Promise.all([code.refetch(), stats.refetch()]));
   const update = useUpdateCode(id);
   const del = useDeleteCode();
 
@@ -76,7 +78,7 @@ export default function CodeDetail() {
       <View style={{ paddingHorizontal: 20, paddingTop: 8 }}>
         <Header title={c.name || c.shortUrl} right={<RoundButton icon={I.dots} label="More options" onPress={() => Alert.alert(c.name, c.shortUrl, [{ text: "Copy short link", onPress: () => Share.share({ message: c.qrValue }) }, { text: "Delete", style: "destructive", onPress: remove }, { text: "Cancel", style: "cancel" }])} />} />
       </View>
-      <ScrollView contentContainerStyle={{ padding: 20, paddingTop: 14, gap: 14, paddingBottom: 40 }} refreshControl={<RefreshControl tintColor={C.muted} refreshing={stats.isRefetching} onRefresh={() => { code.refetch(); stats.refetch(); }} />}>
+      <ScrollView contentContainerStyle={{ padding: 20, paddingTop: 14, gap: 14, paddingBottom: 40 }} refreshControl={<RefreshControl tintColor={C.muted} {...pull} />}>
         <Panel style={{ padding: 14, flexDirection: "row", gap: 14, alignItems: "center" }}>
           <QrTile value={c.qrValue} design={c.design} size={92} />
           <View style={{ flex: 1, minWidth: 0 }}>

@@ -7,6 +7,7 @@ import { Icon, I } from "@/components/icon";
 import { Button, Empty, Label, Panel } from "@/components/ui";
 import { useAuth } from "@/lib/auth";
 import { fmt, initials } from "@/lib/format";
+import { usePull } from "@/lib/pull";
 import { useCodes } from "@/lib/queries";
 import { C, F } from "@/theme";
 
@@ -18,6 +19,7 @@ const greeting = () => {
 export default function Home() {
   const { user } = useAuth();
   const codes = useCodes("link");
+  const pull = usePull(() => codes.refetch());
   const list = codes.data ?? [];
   const total = list.reduce((a, c) => a + c.scans30, 0);
   const first = user?.name?.split(" ")[0];
@@ -26,7 +28,7 @@ export default function Home() {
     <SafeAreaView edges={["top"]} style={{ flex: 1, backgroundColor: C.bg }}>
       <ScrollView
         contentContainerStyle={{ padding: 20, paddingTop: 12, paddingBottom: 32 }}
-        refreshControl={user ? <RefreshControl tintColor={C.muted} refreshing={codes.isRefetching} onRefresh={() => void codes.refetch()} /> : undefined}>
+        refreshControl={user ? <RefreshControl tintColor={C.muted} {...pull} /> : undefined}>
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
           <View style={{ flex: 1 }}>
             <Text style={{ fontFamily: F.body, fontSize: 14, color: C.muted }}>{greeting()}{first ? `, ${first}` : ""}</Text>
@@ -73,11 +75,11 @@ export default function Home() {
             </Panel>
           </>
         ) : codes.isLoading ? null : (
-          <Empty
+          <View style={{ marginTop: 10 }}><Empty
             title="No dynamic codes yet"
             body="Make a code whose link you can change any time, and see every scan. Your first one is free."
             action={<Button kind="secondary" title="Make a dynamic code" onPress={() => router.push({ pathname: "/create", params: { mode: "dynamic" } })} />}
-          />
+          /></View>
         )}
       </ScrollView>
     </SafeAreaView>

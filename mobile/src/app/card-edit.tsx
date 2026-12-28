@@ -13,17 +13,17 @@ import { C, F } from "@/theme";
 
 type Key = Exclude<keyof CardData, "photo" | "accent">;
 const FIELDS: { k: Key; label: string; placeholder?: string; kb?: "email-address" | "phone-pad" | "url"; multiline?: boolean; half?: boolean }[] = [
-  { k: "first", label: "First name", half: true },
-  { k: "last", label: "Last name", half: true },
+  { k: "first", label: "First name", half: true, placeholder: "Aisha" },
+  { k: "last", label: "Last name", half: true, placeholder: "Rahman" },
   { k: "title", label: "Job title", placeholder: "Product Designer" },
-  { k: "company", label: "Company" },
+  { k: "company", label: "Company", placeholder: "Company or studio" },
   { k: "phone", label: "Phone", kb: "phone-pad", placeholder: "+44 7700 900123" },
   { k: "whatsapp", label: "WhatsApp", kb: "phone-pad", placeholder: "With country code" },
-  { k: "email", label: "Email", kb: "email-address" },
+  { k: "email", label: "Email", kb: "email-address", placeholder: "you@company.com" },
   { k: "website", label: "Website", kb: "url", placeholder: "yoursite.com" },
   { k: "linkedin", label: "LinkedIn", placeholder: "Username or profile link" },
   { k: "instagram", label: "Instagram", placeholder: "Username" },
-  { k: "address", label: "Address" },
+  { k: "address", label: "Address", placeholder: "Street, city" },
   { k: "bio", label: "About you", multiline: true, placeholder: "One or two lines people see on your card" },
 ];
 

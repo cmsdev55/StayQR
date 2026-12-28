@@ -8,6 +8,7 @@ import { Icon, I } from "@/components/icon";
 import { Button, Empty, Panel } from "@/components/ui";
 import { useAuth } from "@/lib/auth";
 import { fmt } from "@/lib/format";
+import { usePull } from "@/lib/pull";
 import { useCodes } from "@/lib/queries";
 import { C, F } from "@/theme";
 
@@ -16,6 +17,7 @@ type Filter = "All" | "Live" | "Paused" | "Cards";
 export default function Codes() {
   const { user, plan } = useAuth();
   const codes = useCodes();
+  const pull = usePull(() => codes.refetch());
   const [q, setQ] = useState("");
   const [filter, setFilter] = useState<Filter>("All");
 
@@ -75,7 +77,7 @@ export default function Codes() {
         ListHeaderComponent={head}
         contentContainerStyle={{ padding: 20, paddingTop: 12, paddingBottom: 32 }}
         keyboardDismissMode="on-drag"
-        refreshControl={user ? <RefreshControl tintColor={C.muted} refreshing={codes.isRefetching} onRefresh={() => void codes.refetch()} /> : undefined}
+        refreshControl={user ? <RefreshControl tintColor={C.muted} {...pull} /> : undefined}
         ListEmptyComponent={
           !user ? (
             <Empty

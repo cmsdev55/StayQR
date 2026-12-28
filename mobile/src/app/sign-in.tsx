@@ -1,4 +1,4 @@
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { Alert, KeyboardAvoidingView, Platform, Text, View } from "react-native";
 
@@ -11,7 +11,9 @@ import { C, F } from "@/theme";
 export default function SignIn() {
   const { signIn } = useAuth();
   const config = useConfig();
-  const [email, setEmail] = useState("");
+  // coming from sign-up ("I've confirmed it"), the email is already filled in
+  const params = useLocalSearchParams<{ email?: string }>();
+  const [email, setEmail] = useState(params.email ?? "");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);

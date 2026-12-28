@@ -56,7 +56,7 @@ export default function SignUp() {
         {info ? <Muted style={{ marginTop: 12 }}>{info}</Muted> : null}
         {error ? <Text style={{ marginTop: 12, color: C.dangerText, fontFamily: F.body }}>{error}</Text> : null}
         <View style={{ marginTop: "auto", gap: 10, paddingBottom: 12 }}>
-          <Button title="I've confirmed it: sign in" onPress={() => router.replace("/sign-in")} />
+          <Button title="I've confirmed it: sign in" onPress={() => router.replace({ pathname: "/sign-in", params: { email: email.trim() } })} />
           <Button kind="ghost" title="Send the link again" onPress={resend} />
         </View>
       </Screen>

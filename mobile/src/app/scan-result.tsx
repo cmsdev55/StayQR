@@ -47,6 +47,9 @@ export default function ScanResult() {
   const danger = r?.verdict === "danger";
   const tone = r ? TONE[r.verdict] : null;
 
+  // Open (and copy / share) the link that is in the code, not the final address the check found: the
+  // route is shown above, and going through it keeps the code owner's scan count and any iPhone /
+  // Android split (decided at the short link) working.
   const openLink = async (url: string) => {
     await WebBrowser.openBrowserAsync(url, { controlsColor: C.accent, toolbarColor: C.raised }).catch(() => Linking.openURL(url));
   };
@@ -141,14 +144,14 @@ export default function ScanResult() {
               <>
                 <Button kind="light" title="Go back to safety" onPress={() => router.dismissTo("/home")} />
                 <Button kind="secondary" title="Report this code" onPress={() => WebBrowser.openBrowserAsync(`${SITE_URL}/contact`)} />
-                <Pressable onPress={() => Alert.alert("Open anyway?", "This site is listed as dangerous. Only open it if you are sure.", [{ text: "Cancel", style: "cancel" }, { text: "Open", style: "destructive", onPress: () => openLink(r!.finalUrl) }])} style={{ height: 44, alignItems: "center", justifyContent: "center" }}>
+                <Pressable onPress={() => Alert.alert("Open anyway?", "This site is listed as dangerous. Only open it if you are sure.", [{ text: "Cancel", style: "cancel" }, { text: "Open", style: "destructive", onPress: () => openLink(parsed.url!) }])} style={{ height: 44, alignItems: "center", justifyContent: "center" }}>
                   <Text style={{ fontFamily: F.medium, fontSize: 14, color: C.dangerText, textDecorationLine: "underline" }}>Open anyway</Text>
                 </Pressable>
               </>
             ) : (
               <>
-                <Button title="Open link" icon={I.external} style={{ flexDirection: "row-reverse" }} disabled={check.isLoading} onPress={() => openLink(r?.finalUrl ?? parsed.url!)} />
-                <Actions onCopy={() => copy(r?.finalUrl ?? parsed.url!)} onShare={() => Share.share({ message: r?.finalUrl ?? parsed.url! })} onAgain={again} />
+                <Button title="Open link" icon={I.external} style={{ flexDirection: "row-reverse" }} disabled={check.isLoading} onPress={() => openLink(parsed.url!)} />
+                <Actions onCopy={() => copy(parsed.url!)} onShare={() => Share.share({ message: parsed.url! })} onAgain={again} />
               </>
             )
           ) : (

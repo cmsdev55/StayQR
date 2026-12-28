@@ -90,7 +90,7 @@ export default function CardEdit() {
           <View style={{ flexDirection: "row", gap: 10, marginTop: 6 }}>
             {FIELDS.filter((f) => f.half).map((f) => (
               <View key={f.k} style={{ flex: 1 }}>
-                <Field label={f.label} value={card[f.k]} onChangeText={(v) => set(f.k, v)} autoCapitalize="words" />
+                <Field label={f.label} value={card[f.k]} onChangeText={(v) => set(f.k, v)} placeholder={f.placeholder} autoCapitalize="words" />
               </View>
             ))}
           </View>

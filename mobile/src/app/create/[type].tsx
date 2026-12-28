@@ -78,7 +78,8 @@ export default function Customize() {
       if (err.code === "upgrade_required" || err.code === "plan_ended") {
         Alert.alert("You've used your free dynamic code", `${err.message}\n\nYou can still make this as a static code: free and unlimited.`, [
           { text: "OK", style: "cancel" },
-          { text: "Make it static", onPress: () => router.replace({ pathname: "/create/[type]", params: { type: def.slug, mode: "static" } }) },
+          // same screen, so what they typed and the design stay
+          { text: "Make it static", onPress: () => router.setParams({ mode: "static" }) },
         ]);
       } else setError(err.message);
     }

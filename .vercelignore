@@ -4,5 +4,5 @@
 design-screenshots
 docs/evidence
 .env.local
-api
-mobile
+/api
+/mobile

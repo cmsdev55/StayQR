@@ -121,6 +121,12 @@ export function SiteFooter() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="https://shipscroll.com/badge/endureqr?theme=light" alt="EndureQR on ShipScroll" width={250} height={54} className="hidden h-10 w-auto [[data-theme=light]_&]:block" />
               </a>
+              <a href="https://toastlaunch.com/products/endureqr" data-toastlaunch="endureqr" target="_blank" rel="noopener">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="https://toastlaunch.com/badges/live/endureqr/dark.svg" alt="Featured on ToastLaunch" width={220} height={54} className="h-10 w-auto [[data-theme=light]_&]:hidden" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="https://toastlaunch.com/badges/live/endureqr/light.svg" alt="Featured on ToastLaunch" width={220} height={54} className="hidden h-10 w-auto [[data-theme=light]_&]:block" />
+              </a>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:col-span-5 lg:grid-cols-5">

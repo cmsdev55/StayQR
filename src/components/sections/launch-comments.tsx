@@ -1,24 +1,15 @@
 import { SectionHeading } from "@/components/ui/section-heading";
 import { LAUNCH_COMMENTS, LAUNCH_SOURCE } from "@/content/launch-comments";
 
-/** What people said on our StartupBase launch: name and words only, linked to the source. No stars, no markup. */
+/**
+ * What people said about EndureQR (from our launch; source in content/launch-comments.ts). Name and words only, no
+ * stars, no markup, and never labelled as customer reviews: these people commented, they didn't necessarily buy.
+ */
 export function LaunchComments() {
   return (
     <section aria-labelledby="launch-comments-title" className="border-t border-line py-24 lg:py-32">
       <div className="mx-auto max-w-container px-4 sm:px-6">
-        <SectionHeading
-          id="launch-comments-title"
-          eyebrow={`From our ${LAUNCH_SOURCE.name} launch`}
-          title="What people *say.*"
-          intro={
-            <>
-              Comments people left when EndureQR launched on {LAUNCH_SOURCE.name}.{" "}
-              <a href={LAUNCH_SOURCE.url} target="_blank" rel="noopener" className="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg">
-                Read the full discussion
-              </a>
-            </>
-          }
-        />
+        <SectionHeading id="launch-comments-title" eyebrow="Feedback" title="What people *say.*" intro="What people have said about EndureQR." />
         <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {LAUNCH_COMMENTS.map((c) => (
             <li key={c.name}>

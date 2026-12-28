@@ -57,7 +57,7 @@ export const PROFILES: { name: string; url: string }[] = [
 export const PROVIDERS = [
   { name: "Vercel", role: "website hosting and delivery, and cookieless visit statistics (Vercel Web Analytics)" },
   { name: "Railway", role: "database hosting" },
-  { name: "Resend", role: "account emails (confirmation and password reset)" },
+  { name: "Resend", role: "account and customer emails (confirmation, password reset, purchase thank-you, renewal reminders and review requests)" },
   { name: "Polar", role: "checkout, payments, tax and invoices (merchant of record)" },
   { name: "Google", role: "optional sign-in with a Google account, and AdSense advertising on our public pages (never the dashboard or scan pages)" },
   { name: "Microsoft", role: "usage analytics on public pages (Microsoft Clarity)" },

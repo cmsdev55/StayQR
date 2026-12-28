@@ -123,7 +123,7 @@ export const PRIVACY: LegalDoc = {
   title: "Privacy Policy",
   description: "Our free generator runs in your browser, so what you type never reaches us. See what scan data dynamic codes record, how long we keep it and your rights.",
   effective: LEGAL_EFFECTIVE,
-  updated: "24 December 2026",
+  updated: "28 December 2026",
   summary: [
     "The free generator runs in your browser. What you type and the logos you upload never reach our servers.",
     "For scans of dynamic codes we record anonymous facts: time, approximate city, device type. We don't build profiles of the people who scan.",
@@ -152,13 +152,15 @@ export const PRIVACY: LegalDoc = {
         "**Business card data:** the details and photo you add to a digital business card. We show them on the card page to anyone who scans its code or opens its link, and we delete them when you delete the card or your account.",
         "**Scan data:** when a dynamic code is scanned, we record the time, the approximate location to city level, device type, operating system and browser. We use the IP address only to work out the approximate location, then discard it; we don't store full IP addresses with scan records.",
         "**Messages:** what you send when you email us.",
+        "**Reviews:** if you write a review, its rating and text and the name and role you choose to show. After a check for spam and abuse, we show it on endureqr.com.",
       ],
     },
     {
       id: "use",
       title: "How we use it, and why we're allowed to",
       body: [
-        "**To provide the Service** (create and redirect codes, show analytics, manage your account and send service emails): necessary to perform our contract with you.",
+        "**To provide the Service** (create and redirect codes, show analytics, manage your account and send service emails, such as a thank-you after you buy and a reminder a few days before each Pro renewal): necessary to perform our contract with you.",
+        "**To ask for a review:** about two weeks after your first payment we send one email asking you to review EndureQR. This is our legitimate interest in hearing from customers; every such email has an unsubscribe link, and unsubscribing doesn't affect emails about your account. Showing a review you write: your consent, given when you submit it, which you can withdraw by deleting the review in your dashboard.",
         "**To keep the Service safe** (detect phishing and abuse, prevent fraud, investigate security issues): our legitimate interest in protecting you, people who scan codes, and us.",
         "**To improve the Service** using aggregated, non-identifying statistics: our legitimate interest. Usage analytics with Microsoft Clarity: your consent in the EEA, the UK and Switzerland, and our legitimate interest elsewhere, which you can object to at any time.",
         "**To show ads** on our public pages, such as the free generators, guides and blog: with your consent where the law requires it (see Cookies and advertising).",
@@ -205,6 +207,7 @@ export const PRIVACY: LegalDoc = {
         "**Scan analytics:** 12 months on Pro, and for as long as your account exists on Lifetime.",
         "**Order records:** held by Polar and by us for as long as tax law requires, usually up to 7 years.",
         "**Emails with us:** up to 2 years after the conversation ends.",
+        "**Reviews:** until you delete the review or your account.",
       ],
     },
     {

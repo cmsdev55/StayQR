@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { CtaBand } from "@/components/sections/cta-band";
+import { CustomerReviews } from "@/components/sections/customer-reviews";
+import { LaunchComments } from "@/components/sections/launch-comments";
 import { Faq } from "@/components/sections/faq";
 import { Pricing } from "@/components/sections/pricing";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -23,7 +25,7 @@ const BILLING_FAQ = [
   FAQ[2],
 ];
 
-export default function PricingPage() {
+export default async function PricingPage() {
   return (
     <main>
       <JsonLd data={pageGraph(webPageLd({ path: "/pricing", name: "EndureQR pricing", description: String(metadata.description), about: APP_ID }))} />
@@ -65,6 +67,9 @@ export default function PricingPage() {
           </div>
         </div>
       </section>
+
+      <CustomerReviews />
+      <LaunchComments />
 
       <Faq items={BILLING_FAQ} title="Billing *questions.*" />
       <CtaBand />

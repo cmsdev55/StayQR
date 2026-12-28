@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { logAdmin, requireAdmin } from "@/lib/server/admin";
 import { cancelSubscription, resumeSubscription, revokeSubscription, switchPlan } from "@/lib/server/billing";
 import { db } from "@/lib/server/db";
+import { deleteReview, setReviewStatus, type ReviewStatus } from "@/lib/server/reviews";
 
 export type AdminResult = { ok: true; message?: string } | { ok: false; error: string };
 
@@ -214,4 +215,29 @@ export async function deleteUserAction(id: string, confirmEmail: string): Promis
   });
   if (res.ok) redirect("/admin/users?deleted=1");
   return res;
+}
+
+// ── Reviews ────────────────────────────────────────────────────────────────
+
+const REVIEW_DONE: Record<ReviewStatus, string> = { approved: "Published on the pricing page.", rejected: "Hidden from the site.", pending: "Moved back to pending." };
+
+/** Approve, reject or re-queue a customer review. Public pages showing reviews are rebuilt straight away. */
+export async function setReviewStatusAction(reviewId: string, status: ReviewStatus): Promise<AdminResult> {
+  return act(null, async (admin) => {
+    const r = await setReviewStatus(reviewId, status);
+    if (!r) throw new AdminError("That review no longer exists.");
+    await logAdmin(admin, `review.${status}`, { id: r.user_id, email: r.email }, { review: reviewId });
+    revalidatePath("/pricing");
+    return REVIEW_DONE[status];
+  });
+}
+
+export async function deleteReviewAdminAction(reviewId: string): Promise<AdminResult> {
+  return act(null, async (admin) => {
+    const r = await deleteReview(reviewId);
+    if (!r) throw new AdminError("That review no longer exists.");
+    await logAdmin(admin, "review.delete", { id: r.user_id, email: r.email }, { review: reviewId });
+    revalidatePath("/pricing");
+    return "Review deleted.";
+  });
 }

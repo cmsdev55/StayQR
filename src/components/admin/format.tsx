@@ -29,6 +29,10 @@ export const ACTION_LABEL: Record<string, string> = {
   "code.disable": "Disabled a code",
   "code.enable": "Re-enabled a code",
   "users.export": "Exported users (CSV)",
+  "review.approved": "Approved a review",
+  "review.rejected": "Rejected a review",
+  "review.pending": "Moved a review back to pending",
+  "review.delete": "Deleted a review",
 };
 
 /** A short, readable line from an action's details. */

@@ -6,7 +6,7 @@ import { env } from "./env";
  * Transactional email through Resend (RESEND_API_KEY + EMAIL_FROM). Without a key (local development) the message
  * is printed to the server log so the links can still be followed.
  */
-export async function sendEmail(to: string, subject: string, text: string, html: string) {
+export async function sendEmail(to: string, subject: string, text: string, html: string, headers?: Record<string, string>) {
   if (!env.resendKey) {
     console.log(`\n✉️  [email not sent: RESEND_API_KEY unset] to=${to}\n   ${subject}\n${text.replace(/^/gm, "   ")}\n`);
     return;
@@ -14,7 +14,7 @@ export async function sendEmail(to: string, subject: string, text: string, html:
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${env.resendKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: env.emailFrom, to: [to], subject, text, html, reply_to: COMPANY.email.hello }),
+    body: JSON.stringify({ from: env.emailFrom, to: [to], subject, text, html, reply_to: COMPANY.email.hello, ...(headers ? { headers } : {}) }),
     signal: AbortSignal.timeout(10000),
   });
   if (!res.ok) throw new Error(`Resend failed: ${res.status} ${(await res.text()).slice(0, 200)}`);
@@ -37,6 +37,8 @@ type Mail = {
   note: string;
   /** Why they got this email, and what to do if it wasn't them. */
   reason: string;
+  /** Opt-out link for emails that aren't strictly about the account (review requests). Also sent as List-Unsubscribe. */
+  unsubscribe?: { url: string; oneClickUrl: string; label: string };
 };
 
 /**
@@ -84,7 +86,7 @@ function layout(m: Mail) {
           <a href="${esc(m.cta.url)}" style="color:${C.ink};word-break:break-all">${esc(m.cta.url)}</a>
         </td>
       </tr></table>
-      <p style="margin:24px 0 0;padding-top:20px;border-top:1px solid ${C.line};font:13px/1.6 ${FONT};color:${C.subtle}">${esc(m.reason)}</p>
+      <p style="margin:24px 0 0;padding-top:20px;border-top:1px solid ${C.line};font:13px/1.6 ${FONT};color:${C.subtle}">${esc(m.reason)}${m.unsubscribe ? ` ${link(m.unsubscribe.url, esc(m.unsubscribe.label))}.` : ""}</p>
     </td></tr>
     <tr><td align="center" style="padding:28px 16px 0;font:12px/1.7 ${FONT};color:${C.subtle}">
       <strong style="color:${C.muted}">EndureQR</strong> &middot; QR codes that keep working, even if you leave.<br>
@@ -100,11 +102,84 @@ function layout(m: Mail) {
 
 /** Plain-text twin of the HTML, for clients that prefer it and for spam filters. */
 const plain = (m: Mail) =>
-  [m.greeting ? `Hi ${m.greeting},` : "", ...m.paragraphs, `${m.cta.label}:\n${m.cta.url}`, m.note, "—", m.reason, `EndureQR · ${env.siteUrl}`]
+  [m.greeting ? `Hi ${m.greeting},` : "", ...m.paragraphs, `${m.cta.label}:\n${m.cta.url}`, m.note, "—", m.reason,
+    m.unsubscribe ? `${m.unsubscribe.label}: ${m.unsubscribe.url}` : "", `EndureQR · ${env.siteUrl}`]
     .filter(Boolean)
     .join("\n\n");
 
-const send = (to: string, subject: string, m: Mail) => sendEmail(to, subject, plain(m), layout(m));
+const send = (to: string, subject: string, m: Mail) =>
+  sendEmail(to, subject, plain(m), layout(m), m.unsubscribe
+    // RFC 8058 one-click unsubscribe: Gmail and Apple Mail show their own "Unsubscribe" button for it
+    ? { "List-Unsubscribe": `<${m.unsubscribe.oneClickUrl}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" }
+    : undefined);
+
+/** First name only: "Hi Sara," reads better than "Hi Sara Khan,", and a blank name means no greeting line. */
+const firstName = (name?: string | null) => name?.trim().split(/\s+/)[0] || null;
+
+export type PaidPlan = "pro-monthly" | "pro-yearly" | "lifetime";
+const PLAN_LABEL: Record<PaidPlan, string> = { "pro-monthly": "Pro (monthly)", "pro-yearly": "Pro (yearly)", lifetime: "Lifetime" };
+
+/** After the first payment of a subscription, or a Lifetime purchase. */
+export function thanksEmail(to: string, plan: PaidPlan, name?: string | null) {
+  const site = env.siteUrl;
+  const lifetime = plan === "lifetime";
+  return send(to, lifetime ? "Thank you for buying EndureQR Lifetime" : "Thank you for subscribing to EndureQR Pro", {
+    preview: lifetime ? "Your Lifetime plan is active. No renewals, ever." : "Your Pro plan is active. Here's how to get the most from it.",
+    heading: "Thank you for choosing EndureQR",
+    greeting: firstName(name),
+    paragraphs: [
+      `Your EndureQR ${PLAN_LABEL[plan]} plan is active. You can now create unlimited dynamic QR codes and digital business cards, change where they point after printing, and see every scan.`,
+      "A good first step: create a dynamic code, print a test copy and scan it with two different phones before you print in bulk.",
+      lifetime
+        ? "Lifetime never renews, so there is nothing more to pay. Your codes keep working for as long as EndureQR runs."
+        : "Your printed codes keep working even if you cancel one day, so you never have to worry about a dead QR code on your menu or packaging.",
+      "If anything is unclear or not working, just reply to this email. A real person reads every reply.",
+    ],
+    cta: { label: "Open your dashboard", url: `${site}/dashboard` },
+    note: "Your receipts and invoices are on your billing page in the dashboard.",
+    reason: `You're receiving this because you bought EndureQR ${PLAN_LABEL[plan]} with ${to}.`,
+  });
+}
+
+/** Sent once, about two weeks after someone first paid. The only marketing-style email, so it carries an unsubscribe link. */
+export function reviewRequestEmail(to: string, plan: PaidPlan, unsubscribe: { url: string; oneClickUrl: string }, name?: string | null) {
+  const site = env.siteUrl;
+  return send(to, "How is EndureQR working for you?", {
+    preview: "Two minutes, and it helps other small businesses decide.",
+    heading: "Would you review EndureQR?",
+    greeting: firstName(name),
+    paragraphs: [
+      `You've been using EndureQR ${PLAN_LABEL[plan]} for a little while now, and we'd love to know how it's going.`,
+      "Could you take two minutes to write a short review? Honest reviews, good or bad, help other people decide, and they tell us what to fix next.",
+    ],
+    cta: { label: "Write a review", url: `${site}/dashboard/review?from=email` },
+    note: "We show reviews on endureqr.com with the name you choose. We publish low ratings too.",
+    reason: "We only ask once.",
+    unsubscribe: { ...unsubscribe, label: "Don't want emails like this? Unsubscribe" },
+  });
+}
+
+/** A few days before a Pro subscription renews: monthly 3 days ahead, yearly 7 days ahead. */
+export function renewalReminderEmail(
+  to: string,
+  r: { plan: "pro-monthly" | "pro-yearly"; date: string; amount: string },
+  name?: string | null,
+) {
+  const site = env.siteUrl;
+  return send(to, `Your EndureQR Pro plan renews on ${r.date}`, {
+    preview: `${r.amount} on ${r.date}. Nothing to do if you'd like to keep it.`,
+    heading: "Your plan renews soon",
+    greeting: firstName(name),
+    paragraphs: [
+      `A quick reminder: your EndureQR ${PLAN_LABEL[r.plan]} plan renews on ${r.date}. We'll charge ${r.amount} to the payment method you have on file.`,
+      "There's nothing to do if you'd like to keep it. To switch between monthly and yearly, update your card or cancel, open your billing page. If you cancel, your printed codes keep working.",
+      "Is something not working, or is a feature missing? Reply to this email and tell us. We read every reply, and we'd rather fix it than lose you.",
+    ],
+    cta: { label: "Manage billing", url: `${site}/dashboard/billing` },
+    note: `We send this reminder ${r.plan === "pro-yearly" ? "a week" : "a few days"} before every renewal.`,
+    reason: `You're receiving this because ${to} has an EndureQR Pro subscription.`,
+  });
+}
 
 export function verifyEmail(to: string, url: string, name?: string | null) {
   return send(to, "Confirm your email for EndureQR", {

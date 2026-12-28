@@ -3,6 +3,7 @@ import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { LIFETIME, PRO } from "@/content/plans";
 import { db } from "./db";
 import { billingMode, env } from "./env";
+import { sendThanks } from "./lifecycle";
 
 export type PlanKey = "pro-monthly" | "pro-yearly" | "lifetime";
 export const PLAN_KEYS: PlanKey[] = ["pro-monthly", "pro-yearly", "lifetime"];
@@ -148,6 +149,8 @@ type Order = {
   status: string; // pending | paid | refunded | partially_refunded
   product_id: string | null;
   subscription_id: string | null;
+  /** purchase | subscription_create | subscription_cycle | subscription_update | subscription_meter_cycle */
+  billing_reason?: string;
   customer_id: string;
   customer?: Customer;
   total_amount?: number;
@@ -156,6 +159,9 @@ type Order = {
   metadata?: Meta;
 };
 type Event = { type: string; timestamp?: string; data: Record<string, unknown> & { customer?: Customer; customer_id?: string; metadata?: Meta } };
+
+/** A redelivered old order (Polar retries for days) shouldn't thank someone weeks after they paid. */
+const fresh = (at: Date) => Date.now() - at.getTime() < 3 * 86400000;
 
 const ts = (v: unknown) => (typeof v === "string" && v ? new Date(v) : null);
 
@@ -230,6 +236,8 @@ async function handle(e: Event) {
       insert into public.invoices (id, user_id, description, total_cents, currency, status, created_at)
       values (${`inv-${order.id}`}, ${userId}, ${PLAN_NAME[plan ?? "pro-monthly"]}, ${cents}, ${currency}, 'paid', ${at})
       on conflict (id) do nothing`;
+    // thank only for the first payment (renewals and plan switches are subscription_cycle / _update)
+    if (order.billing_reason === "subscription_create" && plan && plan !== "lifetime" && fresh(at)) await sendThanks(userId, plan, order.subscription_id);
     return;
   }
   if (plan !== "lifetime") throw new Error(`Unknown one-time product ${order.product_id}`);
@@ -241,6 +249,7 @@ async function handle(e: Event) {
     insert into public.invoices (id, user_id, description, total_cents, currency, status, created_at)
     values (${`order-${order.id}`}, ${userId}, ${PLAN_NAME.lifetime}, ${cents}, ${currency}, 'paid', ${at})
     on conflict (id) do update set status = excluded.status`;
+  if (fresh(at)) await sendThanks(userId, "lifetime", order.id);
   // Lifetime replaces Pro: stop future renewals (the credit was applied at checkout)
   const subs = await sql<{ id: string }[]>`select id from public.subscriptions where user_id = ${userId} and status in ('active', 'on_trial', 'past_due')`;
   for (const s of subs) await cancelSubscription(userId, s.id).catch((err) => console.error("lifetime: cancel pro failed", s.id, err));

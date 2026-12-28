@@ -9,6 +9,7 @@ import { FinalCta } from "@/components/sections/final-cta";
 import { Generator } from "@/components/sections/generator";
 import { Hero } from "@/components/sections/hero";
 import { IndustriesMarquee } from "@/components/sections/industries";
+import { LaunchComments } from "@/components/sections/launch-comments";
 import { NeverDies } from "@/components/sections/never-dies";
 import { Pricing } from "@/components/sections/pricing";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -26,6 +27,7 @@ export default function Home() {
       <Generator />
       <Features />
       <Compare />
+      <LaunchComments />
       <Pricing />
       <FreeTools />
       <section id="industries" aria-labelledby="industries-title" className="relative overflow-hidden border-t border-line py-24 lg:py-40">

@@ -54,9 +54,16 @@ test("sign up, confirm email, sign in", async () => {
   assert.equal((await call("POST", "/v1/auth/signup", { body: { email, password } })).status, 409);
   const [tok] = await sql`select count(*)::int as n from public.auth_tokens where kind = 'verify'`;
   assert.equal(tok.n, 1, "verification link issued in the website's table");
+  const linkId = async () => (await sql`select id from public.auth_tokens where kind = 'verify'`)[0].id;
+  const first = await linkId();
+  const quiet = await call("POST", "/v1/auth/login", { body: { email, password, platform: "ios", quiet: true } });
+  assert.equal(quiet.status, 403);
+  assert.equal(quiet.json.error.code, "email_unverified");
+  assert.equal(await linkId(), first, "a quiet check sends no new link");
   const early = await call("POST", "/v1/auth/login", { body: { email, password, platform: "ios" } });
   assert.equal(early.status, 403);
   assert.equal(early.json.error.code, "email_unverified");
+  assert.notEqual(await linkId(), first, "a real sign-in try sends a fresh link");
   assert.equal((await call("POST", "/v1/auth/login", { body: { email, password: "wrong password", platform: "ios" } })).status, 401);
   await sql`update public.profiles set email_verified_at = now() where lower(email) = ${email}`;
   const ok = await call("POST", "/v1/auth/login", { body: { email, password, platform: "ios" } });

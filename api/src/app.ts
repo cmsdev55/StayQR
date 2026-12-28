@@ -77,9 +77,10 @@ app.post("/v1/scan/check", async (c) => {
 const client = z.enum(["ios", "android"]);
 const ua = (c: { req: { header(n: string): string | undefined } }) => c.req.header("user-agent") ?? null;
 
+/** `app=1` tells the website's verify page the account was made in the app, so it offers "Open the EndureQR app". */
 async function sendVerification(userId: string, email: string, name: string | null) {
   const token = await issueToken(userId, "verify");
-  await verifyEmail(email, `${env.siteUrl}/auth/verify?token=${token}`, name).catch((e) => console.error("verify email failed", e));
+  await verifyEmail(email, `${env.siteUrl}/auth/verify?token=${token}&app=1`, name).catch((e) => console.error("verify email failed", e));
 }
 
 async function signedIn(userId: string, platform: Client, userAgent: string | null, created = false) {
@@ -105,8 +106,12 @@ app.post("/v1/auth/signup", async (c) => {
   return c.json({ needsVerification: true, email }, 201);
 });
 
+/**
+ * `quiet`: the app's "Check your email" screen tries to sign in each time it comes back to the front, to
+ * pick up the moment the link was clicked. Those tries must not send another email each time.
+ */
 app.post("/v1/auth/login", async (c) => {
-  const b = await body(c, z.object({ email: z.string(), password: z.string().max(200), platform: client }));
+  const b = await body(c, z.object({ email: z.string(), password: z.string().max(200), platform: client, quiet: z.boolean().optional() }));
   const email = normaliseEmail(b.email);
   if (!validEmail(email) || !b.password) throw bad("Enter your email and password.");
   const emailKey = `login:email:${email}`;
@@ -120,6 +125,7 @@ app.post("/v1/auth/login", async (c) => {
   }
   await clearAttempts(emailKey);
   if (!user.verified) {
+    if (b.quiet) throw new ApiError(403, "email_unverified", `Confirm your email first: open the link we sent to ${email}.`, { email });
     if (!(await tooMany([{ key: `verify:email:${email}`, max: 3 }], 60))) await sendVerification(user.id, email, user.name);
     throw new ApiError(403, "email_unverified", `Confirm your email first. We sent a new link to ${email}.`, { email });
   }

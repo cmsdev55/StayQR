@@ -12,7 +12,8 @@ type Auth = {
   ready: boolean;
   user: User | null;
   plan: Plan | null;
-  signIn: (email: string, password: string) => Promise<void>;
+  /** `quiet`: an automatic check that must not email a fresh confirmation link when the account isn't confirmed yet. */
+  signIn: (email: string, password: string, opts?: { quiet?: boolean }) => Promise<void>;
   signOut: () => Promise<void>;
   /** After deleting the account: forget the session locally without calling the API. */
   forget: () => Promise<void>;
@@ -60,8 +61,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [forget, refresh]);
 
   const signIn = useCallback(
-    async (email: string, password: string) => {
-      const s = await api<Session>("/v1/auth/login", { body: { email, password, platform: PLATFORM }, auth: false });
+    async (email: string, password: string, opts?: { quiet?: boolean }) => {
+      const s = await api<Session>("/v1/auth/login", { body: { email, password, platform: PLATFORM, quiet: opts?.quiet || undefined }, auth: false });
       await SecureStore.setItemAsync(KEY, s.token);
       setToken(s.token);
       setUser(s.user);

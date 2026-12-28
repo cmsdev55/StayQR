@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from "expo-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Alert, KeyboardAvoidingView, Platform, Text, View } from "react-native";
 
 import { Button, Field, Header, Muted, Screen, TextLink } from "@/components/ui";
@@ -9,10 +9,15 @@ import { useConfig } from "@/lib/queries";
 import { C, F } from "@/theme";
 
 export default function SignIn() {
-  const { signIn } = useAuth();
+  const { signIn, user } = useAuth();
   const config = useConfig();
-  // coming from sign-up ("I've confirmed it"), the email is already filled in
-  const params = useLocalSearchParams<{ email?: string }>();
+  // coming from sign-up, or from the website's "Open the EndureQR app" after confirming (verified=1), the email is filled in
+  const params = useLocalSearchParams<{ email?: string; verified?: string }>();
+  const verified = params.verified === "1";
+  // the sign-up screen underneath may already have signed in when the app came back to the front
+  useEffect(() => {
+    if (verified && user) router.dismissTo("/home");
+  }, [verified, user]);
   const [email, setEmail] = useState(params.email ?? "");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -50,8 +55,8 @@ export default function SignIn() {
     <Screen edges={["top", "bottom"]} scroll>
       <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined}>
         <Header close />
-        <Text style={{ marginTop: 20, fontFamily: F.display, fontSize: 34, letterSpacing: -0.35, color: C.text }}>Welcome back</Text>
-        <Muted style={{ marginTop: 8, fontSize: 15 }}>Your codes from endureqr.com are here too.</Muted>
+        <Text style={{ marginTop: 20, fontFamily: F.display, fontSize: 34, letterSpacing: -0.35, color: C.text }}>{verified ? "Email confirmed" : "Welcome back"}</Text>
+        <Muted style={{ marginTop: 8, fontSize: 15 }}>{verified ? "Your account is ready. Sign in to start." : "Your codes from endureqr.com are here too."}</Muted>
 
         {social?.apple || social?.google ? (
           <View style={{ marginTop: 26, gap: 10 }}>

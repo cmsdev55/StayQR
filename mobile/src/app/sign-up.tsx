@@ -1,16 +1,22 @@
 import { router } from "expo-router";
 import * as WebBrowser from "expo-web-browser";
-import { useState } from "react";
-import { KeyboardAvoidingView, Platform, Text, View } from "react-native";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { AppState, KeyboardAvoidingView, Platform, Text, View } from "react-native";
 
 import { I } from "@/components/icon";
 import { Button, Field, Header, Muted, Notice, Screen } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
+import { useAuth } from "@/lib/auth";
 import { SITE_URL } from "@/lib/site";
 import { C, F } from "@/theme";
 
-/** Same rules as the website: the account opens once the emailed link is clicked, then the user signs in. */
+/**
+ * Same rules as the website: the account opens once the emailed link is clicked. While "Check your email" is
+ * showing, the app tries to sign in each time it comes back to the front (people leave to open their mail), so
+ * clicking the link and returning is enough. The password only lives in this screen's memory for that.
+ */
 export default function SignUp() {
+  const { signIn } = useAuth();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -43,20 +49,56 @@ export default function SignUp() {
     }
   };
   const [info, setInfo] = useState<string | null>(null);
+  const [checking, setChecking] = useState(false);
+  const trying = useRef(false);
+
+  /** true once signed in; `quiet` checks never email another link. */
+  const trySignIn = useCallback(
+    async (shown: boolean) => {
+      if (!sent || trying.current) return false;
+      trying.current = true;
+      if (shown) setChecking(true);
+      try {
+        await signIn(sent, password, { quiet: true });
+        router.dismissTo("/home");
+        return true;
+      } catch (e) {
+        if (!shown) return false;
+        const err = e as ApiError;
+        if (err.code === "email_unverified") {
+          setInfo(null);
+          setError("We can't see the confirmation yet. Open the link in the email, then come back here.");
+        } else router.replace({ pathname: "/sign-in", params: { email: sent } });
+        return false;
+      } finally {
+        trying.current = false;
+        if (shown) setChecking(false);
+      }
+    },
+    [sent, password, signIn],
+  );
+
+  useEffect(() => {
+    if (!sent) return;
+    const sub = AppState.addEventListener("change", (s) => {
+      if (s === "active") trySignIn(false);
+    });
+    return () => sub.remove();
+  }, [sent, trySignIn]);
 
   if (sent) {
     return (
       <Screen edges={["top", "bottom"]}>
         <Header close />
         <Text style={{ marginTop: 20, fontFamily: F.display, fontSize: 34, letterSpacing: -0.35, color: C.text }}>Check your email</Text>
-        <Muted style={{ marginTop: 8, fontSize: 15 }}>We sent a link to {sent}. Open it to confirm your account, then sign in here.</Muted>
+        <Muted style={{ marginTop: 8, fontSize: 15 }}>We sent a link to {sent}. Open it to confirm your account, then come back here: you&apos;ll be signed in.</Muted>
         <View style={{ marginTop: 20 }}>
           <Notice icon={I.shieldOk}>The link works for 24 hours. Check your spam folder if it isn&apos;t there in a minute.</Notice>
         </View>
         {info ? <Muted style={{ marginTop: 12 }}>{info}</Muted> : null}
         {error ? <Text style={{ marginTop: 12, color: C.dangerText, fontFamily: F.body }}>{error}</Text> : null}
         <View style={{ marginTop: "auto", gap: 10, paddingBottom: 12 }}>
-          <Button title="I've confirmed it: sign in" onPress={() => router.replace({ pathname: "/sign-in", params: { email: email.trim() } })} />
+          <Button title="I've confirmed it: sign in" loading={checking} onPress={() => trySignIn(true)} />
           <Button kind="ghost" title="Send the link again" onPress={resend} />
         </View>
       </Screen>

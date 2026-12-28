@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { Marquee } from "@/components/ui/marquee";
 import type { LaunchComment } from "@/content/launch-comments";
 
@@ -40,34 +39,18 @@ function Card({ c }: { c: LaunchComment }) {
   );
 }
 
-/** Two rows of comment cards moving in opposite directions, with a pause button (reduced motion: a static grid). */
+/** Two rows of comment cards moving in opposite directions, slowing on hover (reduced motion: a static grid). */
 export function LaunchCommentsCarousel({ items }: { items: LaunchComment[] }) {
-  const [paused, setPaused] = useState(false);
   const rows = [items.filter((_, i) => i % 2 === 0), items.filter((_, i) => i % 2 === 1)];
   return (
     <div className="relative">
       <div className="[mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]">
-        <Marquee speed={30} paused={paused} gap={16}>
+        <Marquee speed={30} gap={16}>
           {rows[0].map((c) => <Card key={c.name} c={c} />)}
         </Marquee>
-        <Marquee speed={24} reverse paused={paused} gap={16} className="mt-4">
+        <Marquee speed={24} reverse gap={16} className="mt-4">
           {rows[1].map((c) => <Card key={c.name} c={c} />)}
         </Marquee>
-      </div>
-      <div className="mx-auto mt-8 flex max-w-container justify-end px-4 sm:px-6">
-        <button
-          type="button"
-          onClick={() => setPaused((p) => !p)}
-          aria-pressed={paused}
-          className="inline-flex h-9 items-center gap-2 rounded-full border border-line px-3.5 font-mono text-[12px] text-fg-muted transition-colors duration-fast ease-stay hover:border-line-strong hover:text-fg motion-reduce:hidden"
-        >
-          {paused ? (
-            <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden><path d="M2 1l7 4-7 4z" /></svg>
-          ) : (
-            <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden><path d="M2 1h2v8H2zM6 1h2v8H6z" /></svg>
-          )}
-          {paused ? "Play" : "Pause"} motion
-        </button>
       </div>
     </div>
   );

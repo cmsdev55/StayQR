@@ -46,7 +46,15 @@ export type Plan = {
   canCreateCard: boolean;
   /** Had a plan that has ended: codes keep working, editing is paused. */
   lapsed: boolean;
+  /**
+   * Where the current plan is billed: "web" (Polar, or a Lifetime order) or an app store, where only the user can
+   * cancel or change it (in their phone's settings). Null on the free plan.
+   */
+  source: BillingSource | null;
 };
+
+export type BillingSource = "web" | "app_store" | "play_store";
+export const STORE_NAME: Record<Exclude<BillingSource, "web">, string> = { app_store: "the App Store", play_store: "Google Play" };
 
 export type Range = 7 | 30 | 90;
 

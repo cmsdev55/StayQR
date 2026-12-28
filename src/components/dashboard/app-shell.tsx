@@ -21,13 +21,15 @@ const fmtDate = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString(
 
 /** Sidebar plan card: what you have, and the one next step that matters. */
 function PlanCard({ plan }: { plan: Plan }) {
+  // bought in the app: resuming or switching happens in the phone's settings, which the billing page explains
+  const inStore = plan.source === "app_store" || plan.source === "play_store";
   const [title, sub, dot, link]: [string, string, boolean, { href: string; label: string } | null] =
     plan.tier === "lifetime"
       ? ["Lifetime", "Paid once. No renewals.", true, null]
       : plan.tier === "pro" && plan.status === "cancelled"
-        ? [`Pro · ${plan.plan === "pro-monthly" ? "monthly" : "yearly"}`, `Ends ${fmtDate(plan.endsAt)}`, false, { href: "/dashboard/billing", label: "Resume plan" }]
+        ? [`Pro · ${plan.plan === "pro-monthly" ? "monthly" : "yearly"}`, `Ends ${fmtDate(plan.endsAt)}`, false, { href: "/dashboard/billing", label: inStore ? "Manage subscription" : "Resume plan" }]
         : plan.tier === "pro"
-          ? [`Pro · ${plan.plan === "pro-monthly" ? "monthly" : "yearly"}`, plan.renewsAt ? `Renews ${fmtDate(plan.renewsAt)}` : "Active", true, { href: "/dashboard/billing", label: "Switch to lifetime" }]
+          ? [`Pro · ${plan.plan === "pro-monthly" ? "monthly" : "yearly"}`, plan.renewsAt ? `Renews ${fmtDate(plan.renewsAt)}` : "Active", true, { href: "/dashboard/billing", label: inStore ? "Manage subscription" : "Switch to lifetime" }]
           : plan.lapsed
             ? ["Plan ended", "Your codes still work.", false, { href: "/dashboard/billing", label: "Resume to edit" }]
             : ["No plan yet", "Pick a plan to make dynamic codes.", false, { href: "/dashboard/billing", label: "See plans" }];

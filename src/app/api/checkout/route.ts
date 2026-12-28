@@ -20,6 +20,10 @@ export async function GET(req: Request) {
   if (!user) return go(`/signup?plan=${plan}`);
 
   const current = await getPlan(user.id);
+  // paying through an app store: a web purchase (even Lifetime) would charge twice while the store keeps renewing
+  if ((current.source === "app_store" || current.source === "play_store") && current.status !== "cancelled") {
+    return go("/dashboard/billing?checkout=store");
+  }
   if (current.tier === "lifetime" || (current.tier === "pro" && plan !== "lifetime" && current.status !== "cancelled")) {
     return go("/dashboard/billing");
   }

@@ -8,6 +8,7 @@ import { FREE_CARDS, FREE_DYNAMIC_CODES } from "@/content/plans";
 import * as codes from "@/lib/server/codes";
 import { db } from "@/lib/server/db";
 import { getPlan } from "@/lib/server/plan";
+import { STORE_NAME } from "@/lib/dashboard-types";
 import { dbZone } from "@/lib/server/timezone";
 
 export type Result<T = undefined> = { ok: true; data?: T } | { ok: false; error: string };
@@ -107,6 +108,11 @@ export async function bulkCreateAction(rows: { name: string; destination: string
 
 async function ownSub() {
   const user = await requireUser();
+  // a plan bought in the app is cancelled or changed only in the phone's settings; never touch an old web row instead
+  const { source } = await getPlan(user.id);
+  if (source === "app_store" || source === "play_store") {
+    throw new codes.InputError(`Your plan is billed through ${STORE_NAME[source]}. Manage or cancel it in your phone's subscription settings.`);
+  }
   const [s] = await db()<{ id: string }[]>`
     select id from public.subscriptions where user_id = ${user.id} and status not in ('expired') order by updated_at desc limit 1`;
   if (!s) throw new codes.InputError("You don't have a subscription to change.");

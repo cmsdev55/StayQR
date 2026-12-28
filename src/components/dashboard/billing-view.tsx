@@ -10,7 +10,7 @@ import { Toast } from "@/components/dashboard/toast";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { LIFETIME, PRO, YEARLY_SAVING } from "@/content/plans";
-import type { Plan } from "@/lib/dashboard-types";
+import { STORE_NAME, type Plan } from "@/lib/dashboard-types";
 import { cn } from "@/lib/utils";
 
 export type BillingProps = {
@@ -24,6 +24,22 @@ export type BillingProps = {
   checkout: string | null;
   testMode: boolean;
 };
+
+/** Plans bought in the app: only the store can change, cancel or refund them. */
+const STORE = {
+  app_store: {
+    company: "Apple",
+    manageUrl: "https://apps.apple.com/account/subscriptions",
+    steps: "On your iPhone or iPad: Settings → your name → Subscriptions → EndureQR.",
+    refunds: "reportaproblem.apple.com",
+  },
+  play_store: {
+    company: "Google",
+    manageUrl: "https://play.google.com/store/account/subscriptions",
+    steps: "On your phone: Play Store → your profile picture → Payments & subscriptions → Subscriptions → EndureQR.",
+    refunds: "your Google Play order history",
+  },
+} as const;
 
 const fmt = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "—");
 
@@ -60,6 +76,8 @@ export function BillingView({ plan, card, hasPortal, invoices, codes, scans30, c
   const cancelled = plan.tier === "pro" && plan.status === "cancelled";
   const period = plan.plan === "pro-monthly" ? "monthly" : "yearly";
   const lifetimePrice = Math.max(0, LIFETIME - creditCents / 100);
+  const store = plan.source === "app_store" || plan.source === "play_store" ? plan.source : null;
+  const storeInfo = store ? STORE[store] : null;
 
   return (
     <div className="max-w-[960px]">
@@ -68,6 +86,11 @@ export function BillingView({ plan, card, hasPortal, invoices, codes, scans30, c
       {testMode && (
         <p role="note" className="mt-4 rounded-sm border border-dashed border-warning/40 bg-warning/[0.06] px-4 py-3 text-fg-muted">
           <span className="font-medium text-warning">Local development.</span> Polar isn&apos;t configured, so checkout is simulated and no money moves.
+        </p>
+      )}
+      {checkout === "store" && store && (
+        <p role="alert" className="mt-4 rounded-sm bg-warning/[0.08] px-4 py-3 text-fg">
+          You already pay for EndureQR through {STORE_NAME[store]}, so we didn&apos;t start a second payment. To switch to a plan bought here, cancel it there first, then come back once it shows as ending.
         </p>
       )}
       {checkout === "unavailable" && <p role="alert" className="mt-4 rounded-sm bg-danger/[0.08] px-4 py-3 text-fg">Checkout isn&apos;t available right now. Please try again later or email {COMPANY.email.hello}.</p>}
@@ -81,16 +104,25 @@ export function BillingView({ plan, card, hasPortal, invoices, codes, scans30, c
               <div>
                 <p className="text-fg-muted">Current plan</p>
                 <h2 id="plan-title" className="mt-1 text-[24px] font-semibold text-fg">{plan.tier === "lifetime" ? "Lifetime" : `Pro · ${period}`}</h2>
+                {store && <p className="mt-1 text-fg-muted">Bought in the EndureQR app, billed through {STORE_NAME[store]}.</p>}
               </div>
               {cancelled ? <Badge variant="warning">Ends {fmt(plan.endsAt)}</Badge> : plan.status === "past_due" ? <Badge variant="warning">Payment due</Badge> : <Badge variant="accent"><span className="size-1.5 rounded-full bg-current" /> Active</Badge>}
             </div>
             <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-line pt-5">
-              <div><dt className="text-fg-subtle">Price</dt><dd className="mt-0.5 font-medium text-fg">{plan.tier === "lifetime" ? `$${LIFETIME} once` : period === "monthly" ? `$${PRO.monthly} / month` : `$${PRO.yearly} / year`}</dd></div>
+              <div><dt className="text-fg-subtle">Price</dt><dd className="mt-0.5 font-medium text-fg">{storeInfo ? `Billed by ${storeInfo.company}` : plan.tier === "lifetime" ? `$${LIFETIME} once` : period === "monthly" ? `$${PRO.monthly} / month` : `$${PRO.yearly} / year`}</dd></div>
               <div><dt className="text-fg-subtle">{plan.tier === "lifetime" ? "Renews" : cancelled ? "Access until" : "Renews on"}</dt><dd className="mt-0.5 font-medium text-fg">{plan.tier === "lifetime" ? "Never" : fmt(cancelled ? plan.endsAt : plan.renewsAt)}</dd></div>
               <div><dt className="text-fg-subtle">Dynamic codes</dt><dd className="mt-0.5 font-medium text-fg">{codes} <span className="font-normal text-fg-subtle">of unlimited</span></dd></div>
               <div><dt className="text-fg-subtle">Scans · 30 days</dt><dd className="mt-0.5 font-medium text-fg">{scans30.toLocaleString("en-US")} <span className="font-normal text-fg-subtle">of unlimited</span></dd></div>
             </dl>
-            {plan.tier === "pro" && (
+            {storeInfo && (
+              <div className="mt-6">
+                <a href={storeInfo.manageUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center rounded-sm border border-line px-3.5 font-medium text-fg transition-colors hover:border-line-strong hover:bg-glass-strong">
+                  Manage in {STORE_NAME[store!].replace(/^the /, "")}
+                </a>
+                <p className="mt-3 max-w-[52ch] text-[13px] text-fg-subtle">{storeInfo.steps} Changes made there show up here within a few minutes.</p>
+              </div>
+            )}
+            {plan.tier === "pro" && !store && (
               <div className="mt-6 flex flex-wrap gap-2">
                 {cancelled ? (
                   <Button size="sm" disabled={busy} onClick={() => run(resumePlanAction, "Welcome back. Your plan will renew.")}>Resume plan</Button>
@@ -103,7 +135,15 @@ export function BillingView({ plan, card, hasPortal, invoices, codes, scans30, c
             )}
           </section>
 
-          {plan.tier === "pro" && (
+          {plan.tier === "pro" && store && !cancelled && (
+            <section className="rounded-md border border-line bg-bg-raised p-5 sm:p-6" aria-labelledby="life-title">
+              <h2 id="life-title" className="text-[20px] font-semibold text-fg">Want Lifetime?</h2>
+              <p className="mt-1 text-fg-muted">
+                Lifetime is a one-time purchase, so you don&apos;t pay twice: first cancel your subscription in {STORE_NAME[store]}, then come back here and buy Lifetime. You keep Pro until the paid period ends.
+              </p>
+            </section>
+          )}
+          {plan.tier === "pro" && (!store || cancelled) && (
             <section className="relative overflow-hidden rounded-md border border-line bg-bg-raised p-5 sm:p-6" aria-labelledby="life-title">
               <span aria-hidden className="pointer-events-none absolute inset-0 rounded-md [box-shadow:inset_0_0_0_1px_rgb(var(--accent)/0.3)]" />
               <Badge variant="accent">Best value</Badge>
@@ -121,7 +161,7 @@ export function BillingView({ plan, card, hasPortal, invoices, codes, scans30, c
         </div>
       )}
 
-      {card?.last4 && (
+      {card?.last4 && !store && (
         <section className="mt-4 rounded-md border border-line bg-bg-raised p-5 sm:p-6" aria-labelledby="pm-title">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-4">
@@ -174,7 +214,19 @@ export function BillingView({ plan, card, hasPortal, invoices, codes, scans30, c
         )}
       </section>
 
-      {plan.tier === "pro" && !cancelled && (
+      {plan.tier === "pro" && !cancelled && storeInfo && (
+        <section className="mt-4 rounded-md border border-line bg-bg-raised p-5 sm:p-6" aria-labelledby="cancel-title">
+          <h2 id="cancel-title" className="font-semibold text-fg">Cancel plan</h2>
+          <p className="mt-1 max-w-[60ch] text-fg-muted">
+            Only {storeInfo.company} can cancel a subscription bought in the app. {storeInfo.steps} {codes === 0 ? "Any codes you make keep" : codes === 1 ? "Your code keeps" : `All ${codes} of your codes keep`} working after you cancel, and you keep editing and analytics until {fmt(plan.renewsAt)}.
+          </p>
+          <a href={storeInfo.manageUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex h-10 items-center rounded-sm border border-line px-4 font-medium text-fg-muted transition-colors hover:border-line-strong hover:text-fg">
+            Cancel in {STORE_NAME[store!].replace(/^the /, "")}
+          </a>
+        </section>
+      )}
+
+      {plan.tier === "pro" && !cancelled && !store && (
         <section className="mt-4 rounded-md border border-line bg-bg-raised p-5 sm:p-6" aria-labelledby="cancel-title">
           <h2 id="cancel-title" className="font-semibold text-fg">Cancel plan</h2>
           <p className="mt-1 max-w-[60ch] text-fg-muted">
@@ -212,7 +264,8 @@ export function BillingView({ plan, card, hasPortal, invoices, codes, scans30, c
       )}
 
       <p className="mt-6 text-[13px] text-fg-subtle">
-        Refunds: email {COMPANY.email.hello} within 14 days of your first payment or a Lifetime purchase. Prices are before tax; Polar adds any VAT or sales tax at checkout.
+        {storeInfo && <>Refunds for purchases made in the app are handled by {storeInfo.company}: request one at {storeInfo.refunds}. For purchases made on endureqr.com: </>}
+        {storeInfo ? "email" : "Refunds: email"} {COMPANY.email.hello} within 14 days of your first payment or a Lifetime purchase. Prices are before tax; Polar adds any VAT or sales tax at checkout.
       </p>
 
       <Toast message={toast} />

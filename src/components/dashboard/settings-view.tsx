@@ -7,8 +7,9 @@ import { deleteAccountAction, updateNameAction } from "@/app/dashboard/actions";
 import { Toast } from "@/components/dashboard/toast";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { STORE_NAME } from "@/lib/dashboard-types";
 
-export function SettingsView({ name: initialName, email, timezone, hasPassword }: { name: string; email: string; timezone: string; hasPassword: boolean }) {
+export function SettingsView({ name: initialName, email, timezone, hasPassword, storePlan = null, signIn = "Google" }: { name: string; email: string; timezone: string; hasPassword: boolean; storePlan?: "app_store" | "play_store" | null; signIn?: string }) {
   const [name, setName] = useState(initialName);
   const [confirm, setConfirm] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -39,7 +40,7 @@ export function SettingsView({ name: initialName, email, timezone, hasPassword }
 
       <section className="mt-4 rounded-md border border-line bg-bg-raised p-5 sm:p-6" aria-labelledby="pw-title">
         <h2 id="pw-title" className="font-semibold text-fg">{hasPassword ? "Change password" : "Set a password"}</h2>
-        <p className="mt-1 text-fg-muted">{hasPassword ? "Other devices are signed out when you change it." : "You sign in with Google. Add a password to log in with email as well."}</p>
+        <p className="mt-1 text-fg-muted">{hasPassword ? "Other devices are signed out when you change it." : `You sign in with ${signIn}. Add a password to log in with email as well.`}</p>
         <form action={pwAction} className="mt-5 grid gap-4 sm:grid-cols-2">
           {hasPassword && <Input size="sm" label="Current password" name="current" type="password" autoComplete="current-password" required />}
           <Input size="sm" label="New password" name="password" type="password" autoComplete="new-password" required minLength={8} hint="At least 8 characters." error={pw?.error} />
@@ -64,6 +65,12 @@ export function SettingsView({ name: initialName, email, timezone, hasPassword }
         <p className="mt-1 max-w-[62ch] text-fg-muted">
           We cancel any subscription and delete your account, folders and billing details. Your printed codes keep redirecting to their last destination, but nobody can edit them again. This can&apos;t be undone.
         </p>
+        {storePlan && (
+          <p role="note" className="mt-4 max-w-[62ch] rounded-sm border border-warning/40 bg-warning/[0.06] px-4 py-3 text-fg-muted">
+            <span className="font-medium text-warning">Cancel your app subscription first.</span> Your Pro plan is billed through {STORE_NAME[storePlan]}, and only you can stop it there.
+            Deleting your account here doesn&apos;t stop {storePlan === "app_store" ? "Apple" : "Google"} from charging you. {storePlan === "app_store" ? "On your iPhone: Settings → your name → Subscriptions → EndureQR → Cancel." : "On your phone: Play Store → your profile picture → Payments & subscriptions → Subscriptions → EndureQR → Cancel."}
+          </p>
+        )}
         <div className="mt-4 flex flex-wrap items-end gap-3">
           <Input size="sm" label="Type DELETE to confirm" value={confirm} onChange={(e) => setConfirm(e.target.value)} error={error ?? undefined} className="w-[220px]" />
           <button

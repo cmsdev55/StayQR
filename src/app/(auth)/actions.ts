@@ -67,11 +67,14 @@ export async function signInAction(_: AuthState, form: FormData): Promise<AuthSt
   const emailKey = `login:email:${email}`;
   if (await tooMany([{ key: emailKey, max: 10 }, { key: `login:ip:${await clientIp()}`, max: 40 }], 15)) return { error: SLOW_DOWN };
 
-  const [user] = await db()<{ id: string; name: string | null; password_hash: string | null; google_sub: string | null; verified: boolean }[]>`
-    select id, name, password_hash, google_sub, email_verified_at is not null as verified from public.profiles where lower(email) = ${email}`;
+  const [user] = await db()<{ id: string; name: string | null; password_hash: string | null; google_sub: string | null; apple_sub: string | null; verified: boolean }[]>`
+    select id, name, password_hash, google_sub, apple_sub, email_verified_at is not null as verified from public.profiles where lower(email) = ${email}`;
   const ok = await verifyPassword(password, user?.password_hash ?? DUMMY_HASH); // same work whether or not the account exists
   if (!user || !ok) {
-    return { error: user && !user.password_hash && user.google_sub ? "This account uses Google sign-in. Use “Continue with Google”." : "That email and password don't match." };
+    if (user && !user.password_hash && user.google_sub) return { error: "This account uses Google sign-in. Use “Continue with Google”." };
+    // made in the mobile app with Sign in with Apple, which the website doesn't offer: a reset link sets a password
+    if (user && !user.password_hash && user.apple_sub) return { error: "This account uses Sign in with Apple in the EndureQR app. To log in here, use “Forgot password?” to set a password." };
+    return { error: "That email and password don't match." };
   }
   await clearAttempts(emailKey);
   if (!user.verified) {

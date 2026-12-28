@@ -1115,6 +1115,10 @@ export const BLOG_POSTS_2026_12: BlogPost[] = [
         type: "p",
         text: "Many people will want both: the LinkedIn card for quick swaps with other members at events, and a contact card QR code on paper business cards, badges and slides for everyone else.",
       },
+      {
+        type: "p",
+        text: "If you'd like a card you can update after printing, a [digital business card](/digital-business-card) does both jobs: its page opens for anyone, its Save contact button adds your phone, email and LinkedIn to their address book, and you can change the details without reprinting the QR code.",
+      },
       { type: "h2", id: "paper-card", text: "How to put LinkedIn on a paper business card" },
       {
         type: "ol",
@@ -1159,6 +1163,239 @@ export const BLOG_POSTS_2026_12: BlogPost[] = [
       { label: "Digital Trends: how to make a LinkedIn Business Card", url: "https://www.digitaltrends.com/social-media/linkedin-now-lets-you-make-your-own-snazzy-business-card-heres-how-to-make-one/" },
       { label: "SocialDay: LinkedIn's free business card and Premium-only notes", url: "https://socialday.live/features/linkedin-ships-free-digital-business-card-with-wallet-integration-while-locking" },
       { label: "Wave Connect: LinkedIn Business Card vs digital business card apps", url: "https://wavecnct.com/blogs/linkedin-business-card-vs-digital-business-card" },
+    ],
+  },
+  {
+    slug: "how-to-make-a-digital-business-card",
+    title: "How to make a digital business card (free, with QR)",
+    h1: "How to make a digital business card that works on any phone",
+    description:
+      "Make a digital business card that opens on any phone, saves to contacts in one tap and prints on paper. What to include, the steps and free options compared.",
+    category: "How-to",
+    published: "2026-12-28",
+    updated: "2026-12-28",
+    readMinutes: 7,
+    summary:
+      "A digital business card is a small web page with your details that opens from a QR code or a link. The good ones open for anyone, save to contacts in one tap, and can be updated after you've printed the code.",
+    body: [
+      {
+        type: "p",
+        text: "A paper card ends up in a drawer. A digital business card ends up in the other person's phone, which is the whole point of handing one over. It's a page with your name, job, phone, email and links, opened by scanning a QR code or tapping a link, with a button that saves you as a contact. Here's what to put on one, how to make it for free, and how the main options compare.",
+      },
+      { type: "h2", id: "what-makes-a-good-one", text: "What a good digital business card does" },
+      {
+        type: "ul",
+        items: [
+          "**It opens for everyone.** No app, no account and no sign-in for the person scanning. If they hit a login screen, you've lost them.",
+          "**It saves to contacts in one tap.** Reading your details is nice; having them in the phone's address book is what makes people call you later.",
+          "**It can change after printing.** New job, new number, new website: the printed QR code should keep working and show the new details.",
+          "**It works on paper too.** You'll still meet people at a stand or a meeting. The same card should print as a normal card with the QR code on the back.",
+        ],
+      },
+      { type: "h2", id: "what-to-include", text: "What to put on it" },
+      {
+        type: "table",
+        head: ["Field", "Tips"],
+        rows: [
+          ["Name and job title", "Your name as people will search for it in their contacts. Add the company if you have one."],
+          ["Mobile number", "Always with the country code, such as +44 7700 900123, so it works when someone abroad saves it."],
+          ["WhatsApp", "Only if you want messages there. It should be the same international number format."],
+          ["Email", "A work address you check every day."],
+          ["Website and LinkedIn", "Your own site first. LinkedIn is useful, but not everyone you meet uses it."],
+          ["Short bio", "One or two lines: what you do and for whom. It reminds people where they met you."],
+          ["Photo", "A clear head-and-shoulders photo or your logo. People remember faces better than names."],
+          ["Address", "Only for a shop, office or studio people visit. Leave out your home address."],
+        ],
+      },
+      { type: "h2", id: "steps", text: "How to make one for free with EndureQR" },
+      {
+        type: "ol",
+        items: [
+          "[Create a free account](/signup?next=%2Fdashboard%2Fcodes%2Fnew%3Ftype%3Dcard). The free plan includes one digital business card.",
+          "Choose **New business card** and fill in your details. The preview beside the form shows the card page as people will see it.",
+          "Add a photo and pick a card colour. Photos are resized automatically, so the page stays quick to open.",
+          "Click **Create card**. You get a page link and a QR code that opens it. Every scan is counted.",
+          "Turn the 3D preview to check the front and back, then download the print files if you want paper cards too.",
+          "Scan the code with an iPhone and an Android phone, tap **Save contact** on each, and check the details look right in the address book.",
+        ],
+      },
+      {
+        type: "p",
+        text: "When something changes, edit the card in your dashboard. The QR code stays the same, so printed cards, email signatures and slides that already carry it show the new details on the next scan. The [digital business card page](/digital-business-card) shows what the card looks like and what's included.",
+      },
+      { type: "h2", id: "print", text: "Printing it as a normal business card" },
+      {
+        type: "p",
+        text: "Paper isn't dead, it just works better as a way in to the digital card. The download gives you the front with your details, the back with the QR code and \"Scan to save my contact\", and a two-page print PDF with 3 mm bleed for a print shop. You can pick the US size (3.5 × 2 in) or the UK and European size (85 × 55 mm). For QR code size and placement on a printed card, see our guide to [putting a QR code on a business card](/guides/qr-code-business-card).",
+      },
+      { type: "h2", id: "options", text: "Other ways to share your contact, compared" },
+      {
+        type: "table",
+        head: ["Option", "Opens for anyone", "Edit after printing", "Good for"],
+        rows: [
+          ["Hosted card page (like EndureQR's)", "Yes, in any browser", "Yes", "Printed cards, signatures, events, sharing a link"],
+          ["[vCard QR code](/qr-code-generator/vcard)", "Yes, no internet needed", "No, the details are in the code", "A card you'll never need to change"],
+          ["NameDrop on iPhone", "Only between nearby iPhones or Apple Watches", "Uses your current contact card", "Meeting another iPhone user in person"],
+          ["[LinkedIn Business Card](/blog/linkedin-business-card)", "LinkedIn members", "Yes, from your profile", "Networking with people already on LinkedIn"],
+        ],
+      },
+      {
+        type: "p",
+        text: "NameDrop is built into the iPhone, but [Apple's guide](https://support.apple.com/en-gb/guide/iphone/iph1b6c664b7/ios) describes it as a way to share contact information \"with a nearby iPhone or Apple Watch\": you hold the two devices close together. It doesn't help with Android users, with people you meet at a distance, or with anything printed. A vCard QR code works offline and needs no account, but the details are fixed into the pattern, so a new phone number means new cards.",
+      },
+      { type: "h2", id: "on-iphone", text: "Making a digital business card on an iPhone" },
+      {
+        type: "p",
+        text: "You don't need an app. Open the sign-up page in Safari, create the card on your phone and add a photo straight from your camera roll. To show it at a meeting, open your card's page and let the other person scan the QR code from the \"Show QR code\" section, or tap Share to send the link by message or AirDrop.",
+      },
+      { type: "h2", id: "privacy", text: "Privacy: what you're publishing" },
+      {
+        type: "p",
+        text: "Anyone with your QR code or link can open the card, so only add details you're happy to hand to a stranger at a conference. EndureQR card pages are hidden from search engines, so your card doesn't turn up in Google results for your name. If you stop using it, pause the card from your dashboard, or delete it and the details are deleted with it.",
+      },
+      {
+        type: "tip",
+        text: "Use the same card link everywhere: your email signature, conference badge, slides and social profiles. One link means one place to update and one scan count.",
+      },
+    ],
+    faq: [
+      {
+        q: "Can I make a digital business card for free?",
+        a: "Yes. EndureQR's free plan includes one digital business card with its own page, a Save contact button, a QR code, scan counts and print files for the front and back.",
+      },
+      {
+        q: "Do people need an app to open a digital business card?",
+        a: "Not with a hosted card page. It opens in the phone's normal browser after a scan, and the Save contact button adds your details to their address book.",
+      },
+      {
+        q: "Can I change my digital business card after printing the QR code?",
+        a: "Yes, if the code points to a hosted card page. Edit the card in your dashboard and the same printed code shows the new details on the next scan. A vCard QR code can't be changed because the details are stored in the code itself.",
+      },
+      {
+        q: "What size is a business card?",
+        a: "In the US it's 3.5 by 2 inches (88.9 by 50.8 mm). In the UK and most of Europe it's 85 by 55 mm. Print shops usually want 3 mm of bleed on each side.",
+      },
+    ],
+    relatedTools: ["vcard", "linkedin", "whatsapp"],
+    sources: [
+      { label: "Apple Support: use NameDrop on iPhone to share your contact info", url: "https://support.apple.com/en-gb/guide/iphone/iph1b6c664b7/ios" },
+      { label: "IETF RFC 6350: vCard format specification", url: "https://www.rfc-editor.org/rfc/rfc6350" },
+    ],
+  },
+  {
+    slug: "qr-code-luggage-tag",
+    title: "QR code luggage tag: what to put on it, and what not to",
+    h1: "QR code luggage tags: what to put in the code, and how to make it last",
+    description:
+      "A QR code luggage tag lets whoever finds your bag reach you without showing your home address. What to put in the code, how to make it last and what to skip.",
+    category: "How-to",
+    published: "2026-12-28",
+    updated: "2026-12-28",
+    readMinutes: 6,
+    summary:
+      "Put a way to reach you in the code, not your life story: a WhatsApp link or phone number plus an email. Use a code you can change or switch off after the trip, print it large with high error correction, and keep your name and number on the tag in plain text too.",
+    body: [
+      {
+        type: "p",
+        text: "A luggage tag has one job: if your bag goes missing, whoever finds it should be able to reach you fast. A QR code makes that easier, because a finder can scan it and message you in seconds, and it lets you keep details like your home address off the outside of the bag. Here's what to put in the code, which kind of code to use, and how to make it survive baggage handling.",
+      },
+      { type: "h2", id: "official-advice", text: "What the official advice says" },
+      {
+        type: "p",
+        text: "The US Department of Transportation's [baggage tips](https://www.transportation.gov/airconsumer/plane-talk-tips-avoiding-baggage-issues) say to \"put a tag on the outside of your baggage with your name, home address, and home and work phone numbers\", and add that most airlines offer \"privacy tags\" which \"conceal this information from passersby\". They also say to put the same information inside each bag, with an address and phone number where you can be reached at your destination.",
+      },
+      {
+        type: "p",
+        text: "A QR code works like a privacy tag: the details aren't readable at a glance, but anyone holding the bag can scan them. Keep your name and mobile number printed on the tag as well, though. Baggage staff may simply read the tag rather than scan it, and a scratched code shouldn't be your only way back.",
+      },
+      { type: "h2", id: "what-to-put-in-it", text: "What to put in the code" },
+      {
+        type: "table",
+        head: ["Code content", "What the finder gets", "Verdict"],
+        rows: [
+          ["WhatsApp link with a message", "A chat with you, with \"I've found your bag\" already typed", "Best for travel: works over hotel or airport Wi-Fi and across borders"],
+          ["Phone number", "A ready-to-dial call", "Good, but a call abroad may cost the finder money"],
+          ["Email address", "A new email to you", "Good as a backup; slower to get a reply"],
+          ["Contact card (vCard)", "Your name, number and email saved in one go", "Fine, but keep it short and leave out your address"],
+          ["Home address", "Where you live, while you're away", "Leave it out"],
+        ],
+      },
+      {
+        type: "p",
+        text: "WhatsApp's [click-to-chat links](https://faq.whatsapp.com/5913398998672934) can carry a pre-filled message: the format is wa.me/ followed by your full number in international format, then ?text= and the message. Our free [WhatsApp link generator](/whatsapp-link-generator) builds the link and the QR code for you. Write the number with its country code and without the leading zero, or the link won't open for anyone outside your country.",
+      },
+      { type: "h2", id: "static-or-dynamic", text: "Static or dynamic code?" },
+      {
+        type: "p",
+        text: "A static code stores the details in the pattern itself. It never expires and needs no account, but you can't change it: a new phone number means a new tag. A dynamic code holds a short link instead, and you choose where that link goes. For luggage that has two real benefits:",
+      },
+      {
+        type: "ul",
+        items: [
+          "**You can update it per trip.** Point it at your WhatsApp before you fly, then at a note with your hotel's phone number while you're there.",
+          "**You can switch it off.** Between trips, pause the code so a stranger scanning your bag in a hotel lobby gets nothing useful. Turn it back on before the next flight.",
+        ],
+      },
+      {
+        type: "p",
+        text: "EndureQR's free account includes one [dynamic QR code](/dynamic-qr-code-generator) with a scan count, so you also see if anyone has scanned the tag. Our guide to [static vs dynamic QR codes](/guides/static-vs-dynamic-qr-codes) explains the difference in more detail.",
+      },
+      { type: "h2", id: "make-it-last", text: "Making the code survive baggage handling" },
+      {
+        type: "p",
+        text: "Checked bags get dragged across belts, squashed in holds and rained on. In our [QR code damage test](/blog/qr-code-damage-test), a level H code still decoded with a 19% sticker over its middle, but every code failed when one of its three corner squares was covered, and scattered dirt broke codes at about 3% of the squares. So:",
+      },
+      {
+        type: "ul",
+        items: [
+          "**Use error correction level H.** It's the most forgiving level for scuffs and scratches. Our [error correction guide](/guides/qr-code-error-correction) explains the trade-off.",
+          "**Make it at least 2.5 cm (1 in) wide**, plus a blank margin. A finder scans from up close, but a bigger code tolerates more wear. Keep the content short so the squares stay large.",
+          "**Print it dark on a light background** and put it under a clear plastic window or laminate it.",
+          "**Keep the corner squares clear** of the tag's hole, strap and any printed design.",
+          "**Use a tough tag.** Leather or hard plastic tags with a metal or cable loop last longer than paper ones. Remove old airline stickers that might cover the code.",
+        ],
+      },
+      { type: "h2", id: "qr-vs-tracker", text: "QR code tag or Bluetooth tracker?" },
+      {
+        type: "p",
+        text: "They solve different problems. A Bluetooth tracker shows roughly where your bag is. A QR code doesn't track anything; it helps the person who already has your bag contact you. Many travellers use both: a tracker inside the bag and a QR tag outside it.",
+      },
+      { type: "h2", id: "checklist", text: "Checklist before you travel" },
+      {
+        type: "ol",
+        items: [
+          "Code content: WhatsApp link with a short message, or your mobile number, plus an email. No home address.",
+          "Dynamic code if you want to update it between trips or switch it off; static if you never want to touch it again.",
+          "Error correction level H, at least 2.5 cm wide, dark on light, under plastic.",
+          "Name and mobile number printed in plain text on the tag too.",
+          "Full contact details and your destination address on a card inside the bag.",
+          "Scanned once with an iPhone and once with an Android phone, after the tag is attached.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Are QR code luggage tags safe?",
+        a: "Yes, if the code holds only a way to reach you, such as a WhatsApp link or a mobile number, and not your home address. A dynamic code is safer still, because you can switch it off between trips.",
+      },
+      {
+        q: "What should I put on a luggage tag?",
+        a: "Your name and a mobile number with its country code, plus an email if there's space. Keep your home address on a card inside the bag rather than on the outside.",
+      },
+      {
+        q: "Can I make a QR code luggage tag for free?",
+        a: "Yes. Make a WhatsApp, phone or contact QR code with a free generator, download it, and print it onto a tag insert or sticker. EndureQR's free account also includes one dynamic code you can edit or pause later.",
+      },
+      {
+        q: "How big should a QR code be on a luggage tag?",
+        a: "At least 2.5 cm (1 inch) wide, plus a blank margin around it. Use error correction level H so scuffs and scratches don't stop it scanning.",
+      },
+    ],
+    relatedTools: ["whatsapp", "phone", "vcard"],
+    sources: [
+      { label: "US Department of Transportation: tips on avoiding baggage problems", url: "https://www.transportation.gov/airconsumer/plane-talk-tips-avoiding-baggage-issues" },
+      { label: "WhatsApp Help Center: how to use click to chat", url: "https://faq.whatsapp.com/5913398998672934" },
+      { label: "DENSO WAVE: error correction feature", url: "https://www.qrcode.com/en/about/error_correction.html" },
     ],
   },
 ];

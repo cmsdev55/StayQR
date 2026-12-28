@@ -42,7 +42,7 @@ export const GUIDES_USES: Guide[] = [
       },
       {
         type: "p",
-        text: "A link makes more sense when your details change often, or when the page does more to sell you than a contact entry could. A designer might link to a portfolio, a consultant to a booking page. If you take this route, put a clear save-contact option near the top of the page. For a professional profile, the [LinkedIn QR code generator](/qr-code-generator/linkedin) makes a code that opens it directly.",
+        text: "A link makes more sense when your details change often, or when the page does more to sell you than a contact entry could. A designer might link to a portfolio, a consultant to a booking page. If you take this route, put a clear save-contact option near the top of the page. A free [digital business card](/digital-business-card) gives you that page with a Save contact button, and you can edit it after the cards are printed. For a professional profile, the [LinkedIn QR code generator](/qr-code-generator/linkedin) makes a code that opens it directly.",
       },
       { type: "h2", id: "fields-to-include", text: "Which fields should a vCard QR code include?" },
       {

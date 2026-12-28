@@ -9,7 +9,14 @@ export function Block({ b }: { b: GuideBlock }) {
     case "h2":
       return <h2 id={b.id} className="scroll-mt-28 pt-8 font-display text-h3 font-semibold sm:text-[2rem] sm:leading-[1.15] text-fg [text-wrap:balance]">{b.text}</h2>;
     case "h3":
-      return <h3 className="pt-2 font-display text-h4 font-semibold text-fg">{b.text}</h3>;
+      // An h3 with an id opens a topic that has h4 subheadings, so it is set larger.
+      return b.id ? (
+        <h3 id={b.id} className="scroll-mt-28 pt-8 font-display text-h3 font-bold text-fg [text-wrap:balance]">{b.text}</h3>
+      ) : (
+        <h3 className="pt-2 font-display text-h4 font-semibold text-fg">{b.text}</h3>
+      );
+    case "h4":
+      return <h4 id={b.id} className="scroll-mt-28 pt-6 font-display text-[1.125rem] font-bold leading-snug text-fg">{b.text}</h4>;
     case "ul":
     case "ol": {
       const List = b.type;

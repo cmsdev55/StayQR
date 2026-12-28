@@ -6,7 +6,8 @@ import { GUIDES_USES } from "./guides-uses";
 export type GuideBlock =
   | { type: "p"; text: string }
   | { type: "h2"; id: string; text: string }
-  | { type: "h3"; text: string }
+  | { type: "h3"; id?: string; text: string }
+  | { type: "h4"; id?: string; text: string }
   | { type: "ul"; items: string[] }
   | { type: "ol"; items: string[] }
   | { type: "table"; head: string[]; rows: string[][] }

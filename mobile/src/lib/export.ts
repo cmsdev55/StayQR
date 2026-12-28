@@ -21,16 +21,21 @@ function cacheFile(name: string) {
 async function pngFile(raster: Rasteriser, art: Artwork, px: number, stem: string) {
   const b64 = await raster(art, px);
   if (!b64) throw new Error("Couldn't draw the code. Try a smaller size.");
-  const f = cacheFile(`${stem}-${px}.png`);
-  await f.write(b64, { encoding: "base64" });
+  // the file people see (in Photos, Files, a share sheet) is always "<name>-<px>.png"
+  const final = cacheFile(`${stem}-${px}.png`);
+  const drawn = cacheFile(`${stem}-${px}-draw.png`);
+  await drawn.write(b64, { encoding: "base64" });
   // screen scales aren't always whole numbers: land on exactly the size that was asked for
-  const img = await ImageManipulator.manipulate(f.uri).renderAsync();
-  if (img.width === px) return f.uri;
-  const fixed = await ImageManipulator.manipulate(f.uri).resize({ width: px }).renderAsync();
-  const out = await fixed.saveAsync({ format: SaveFormat.PNG });
-  const g = cacheFile(`${stem}-${px}-exact.png`);
-  await new File(out.uri).copy(g);
-  return g.uri;
+  const img = await ImageManipulator.manipulate(drawn.uri).renderAsync();
+  if (img.width === px) {
+    await drawn.copy(final);
+  } else {
+    const fixed = await ImageManipulator.manipulate(drawn.uri).resize({ width: px }).renderAsync();
+    const out = await fixed.saveAsync({ format: SaveFormat.PNG });
+    await new File(out.uri).copy(final);
+  }
+  drawn.delete();
+  return final.uri;
 }
 
 async function jpegFile(raster: Rasteriser, art: Artwork, px: number, stem: string) {
@@ -50,11 +55,12 @@ async function svgFile(art: Artwork, stem: string) {
 }
 
 /** A print page: the code centred on A4/Letter with margins, at a physical size that scans from a metre away. */
+/** 120 mm wide on A4 / Letter; on smaller paper (a 4x6 card, a label) it shrinks to fit the page instead of being cut off. */
 function printHtml(art: Artwork) {
   const svg = toSvg(art).replace(/width="\d+" height="\d+"/, 'width="100%" height="100%"');
   return `<!doctype html><html><head><meta charset="utf-8"><style>
 @page{margin:18mm}html,body{margin:0;height:100%}body{display:flex;align-items:center;justify-content:center}
-.c{width:120mm;aspect-ratio:${art.width}/${art.height}}</style></head><body><div class="c">${svg}</div></body></html>`;
+.c{width:120mm;max-width:100%;max-height:100%;aspect-ratio:${art.width}/${art.height}}</style></head><body><div class="c">${svg}</div></body></html>`;
 }
 
 async function pdfFile(art: Artwork, stem: string) {

@@ -13,6 +13,13 @@ import { addHistory } from "@/lib/history";
 import { describeScan } from "@/lib/scanned";
 import { C, F } from "@/theme";
 
+/**
+ * What the code actually contains. On Android, expo-camera's `data` is ML Kit's display value, a
+ * rewrite for humans (a Wi-Fi code becomes "SSID password", email and events lose their format);
+ * the original is in `raw`. iOS has no `raw` and puts the original in `data`.
+ */
+const codeText = (r: Pick<BarcodeScanningResult, "data" | "raw">) => r.raw || r.data;
+
 const BOX = 272;
 
 export default function Scan() {
@@ -46,7 +53,7 @@ export default function Scan() {
 
   const onScan = useCallback(
     (r: BarcodeScanningResult) => {
-      const data = r.data;
+      const data = codeText(r);
       if (!data) return;
       const now = Date.now();
       if (last.current && last.current.data === data && now - last.current.at < 2500) return;
@@ -63,7 +70,7 @@ export default function Scan() {
       if (pick.canceled || !pick.assets?.[0]) return;
       const res = await scanFromURLAsync(pick.assets[0].uri, ["qr"]);
       if (!res.length) return Alert.alert("No QR code found", "Try a sharper photo where the whole code is visible.");
-      open(res[0].data);
+      open(codeText(res[0]));
     } catch (e) {
       Alert.alert("Couldn't read that photo", (e as Error).message);
     }

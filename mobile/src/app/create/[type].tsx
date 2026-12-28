@@ -44,7 +44,10 @@ export default function Customize() {
   const warn = scanWarning(design.fg, design.bg);
 
   if (!def) return null;
-  const set = (k: string, v: string) => setValues((x) => ({ ...x, [k]: v }));
+  const set = (k: string, v: string) => {
+    setValues((x) => ({ ...x, [k]: v }));
+    setError(null); // an old "add the password" message shouldn't stay up while the user fixes it
+  };
   const setD = (p: Partial<QrDesign>) => setDesign((d) => ({ ...d, ...p }));
 
   const next = async () => {

@@ -10,6 +10,7 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 import { Intro } from "@/components/intro";
 import { AuthProvider, useAuth } from "@/lib/auth";
+import { usePurchasesUser } from "@/lib/purchases";
 import { C } from "@/theme";
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -17,7 +18,8 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 const theme = { ...DarkTheme, colors: { ...DarkTheme.colors, background: C.bg, card: C.raised, text: C.text, border: C.line, primary: C.accent } };
 
 function Root() {
-  const { ready } = useAuth();
+  const { ready, user } = useAuth();
+  usePurchasesUser(ready ? (user?.id ?? null) : undefined);
   const [loaded, fontError] = useFonts({
     ClashDisplay: require("../../assets/fonts/ClashDisplay-600.ttf"),
     Inter_400Regular, Inter_500Medium, Inter_600SemiBold, JetBrainsMono_400Regular, JetBrainsMono_500Medium,
@@ -37,6 +39,7 @@ function Root() {
           <Stack.Screen name="sign-in" options={{ presentation: "modal" }} />
           <Stack.Screen name="sign-up" options={{ presentation: "modal" }} />
           <Stack.Screen name="card-edit" options={{ presentation: "modal" }} />
+          <Stack.Screen name="pro" options={{ presentation: "modal" }} />
           <Stack.Screen name="code/[id]/edit" options={{ presentation: "modal" }} />
         </Stack>
       ) : null}

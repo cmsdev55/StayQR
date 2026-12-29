@@ -8,6 +8,7 @@ import { Button, Field, Header, Muted } from "@/components/ui";
 import { ApiError } from "@/lib/api";
 import { CARD_ACCENTS, CARD_PHOTO_MAX, cardName, cardProblem, cleanCard, EMPTY_CARD, type CardData } from "@/lib/card";
 import { pickImage } from "@/lib/photo";
+import { CAN_BUY } from "@/lib/purchases";
 import { useCode, useCreateCode, useUpdateCode } from "@/lib/queries";
 import { C, F } from "@/theme";
 
@@ -47,7 +48,7 @@ export default function CardEdit() {
       router.back();
     } catch (e) {
       const err = e as ApiError;
-      if (err.code === "upgrade_required" || err.code === "plan_ended") Alert.alert("Pro feature", err.message);
+      if (err.code === "upgrade_required" || err.code === "plan_ended") Alert.alert("Pro feature", err.message, CAN_BUY ? [{ text: "Not now", style: "cancel" }, { text: "Get Pro", onPress: () => router.push("/pro") }] : undefined);
       else setError(err.message);
     }
   };

@@ -59,7 +59,7 @@ Questions? hello@endureqr.com
 - **Privacy policy:** `https://endureqr.com/privacy`
 - **Ads:** No, the app doesn't contain ads.
 - **App access:** "All or some functionality is restricted". Scanning and making static codes work without an account; dynamic codes, business cards and the account screens need sign-in. Give Google a test account: email + password, and the instruction "Tap Account, then Sign in."
-- **Content rating** (IARC questionnaire): category "All other app types" (Utility / Productivity). Answer No to violence, sexual content, language, controlled substances, gambling. "Can users interact or exchange content?": Yes, users can share a public business card page and links. "Does the app share the user's location?": No. "Can users buy digital goods?": No in this version (Yes once in-app purchases are added). Expected rating: Everyone / PEGI 3.
+- **Content rating** (IARC questionnaire): category "All other app types" (Utility / Productivity). Answer No to violence, sexual content, language, controlled substances, gambling. "Can users interact or exchange content?": Yes, users can share a public business card page and links. "Does the app share the user's location?": No. "Can users buy digital goods?": Yes (since 1.1.0: Pro monthly, Pro yearly, Lifetime through Google Play billing). Ratings given (29 Dec 2026): ESRB Everyone, PEGI 3, IARC 3+, USK 16+ and ClassInd 14+ (those two because users interact and the app has no block/report tools), all with "Users Interact" and "In-App Purchases".
 - **Target audience:** 18 and over only (the Privacy Policy says EndureQR is not for children under 16). Not designed for children.
 - **News app:** No. **COVID-19 app:** No. **Government app:** No. **Financial features:** None. **Health:** None.
 - **Data safety:** see below.
@@ -79,12 +79,27 @@ Is all data encrypted in transit? **Yes.** Can users ask for their data to be de
 | App activity > Other user-generated content (codes' links and designs, card details) | Yes | Optional | App functionality |
 | Web browsing (links scanned, sent once for the safety check, not stored) | Yes, processed ephemerally | Optional | App functionality, Fraud prevention / security |
 | App info and performance > Crash logs, Diagnostics | No | | |
-| Location, Contacts, Financial info, Device IDs, Messages, Audio, Health, Calendar | No | | |
+| Financial info > Purchase history (Pro purchases, since 1.1.0) | Yes | Optional | App functionality, Account management |
+| Location, Contacts, other Financial info, Device IDs, Messages, Audio, Health, Calendar | No | | |
 
 Camera frames and photos picked for scanning are read on the phone and never sent: not collected.
 Scan history is stored only on the phone: not collected.
 
-When in-app purchases ship: add **Financial info > Purchase history** (Collected, App functionality).
+## In-app purchases (since 1.1.0)
+
+Google Play billing through RevenueCat (`src/lib/purchases.ts`, paywall `src/app/pro.tsx`). The RevenueCat webhook
+(`/webhooks/revenuecat` on the API) turns purchases into plans; `app_user_id` is our user id.
+
+| Play product | Type | US price | RevenueCat package |
+|---|---|---|---|
+| `endureqr_pro`, base plan `monthly` | Auto-renewing, monthly | $3.99 | `$rc_monthly` |
+| `endureqr_pro`, base plan `yearly` | Auto-renewing, yearly | $28.99 | `$rc_annual` |
+| `endureqr_lifetime`, purchase option `lifetime` | One-time, Buy | $79.99 | `$rc_lifetime` |
+
+Play rounds prices to end in .99, so yearly and lifetime differ by a cent from the website ($29, $79).
+All three products are attached to the RevenueCat entitlement `pro` and sit in the current offering `default`.
+Real-time developer notifications go to the Pub/Sub topic `projects/braided-facet-519114-q0/topics/Play-Store-Notifications`.
+License testers: the "EndureQR testers" email list (their test purchases are not charged).
 
 ## Release
 

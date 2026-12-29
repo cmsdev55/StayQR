@@ -10,6 +10,7 @@ import { ApiError } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { fileStem, setDraft } from "@/lib/draft";
 import { pickImage } from "@/lib/photo";
+import { CAN_BUY } from "@/lib/purchases";
 import { artwork } from "@/lib/qr-art";
 import {
   BG_SWATCHES, CORNER_STYLES, DEFAULT_DESIGN, DOT_STYLES, FG_SWATCHES, FRAME_STYLES, isTransparent, scanWarning,
@@ -80,6 +81,7 @@ export default function Customize() {
           { text: "OK", style: "cancel" },
           // same screen, so what they typed and the design stay
           { text: "Make it static", onPress: () => router.setParams({ mode: "static" }) },
+          ...(CAN_BUY ? [{ text: "Get Pro", onPress: () => router.push("/pro") }] : []),
         ]);
       } else setError(err.message);
     }

@@ -17,7 +17,8 @@ type Auth = {
   signOut: () => Promise<void>;
   /** After deleting the account: forget the session locally without calling the API. */
   forget: () => Promise<void>;
-  refresh: () => Promise<void>;
+  /** Reads the account and plan again (e.g. after a purchase) and returns them. */
+  refresh: () => Promise<{ user: User; plan: Plan }>;
 };
 
 const Ctx = createContext<Auth | null>(null);
@@ -40,6 +41,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const me = await api<{ user: User; plan: Plan }>("/v1/me");
     setUser(me.user);
     setPlan(me.plan);
+    return me;
   }, []);
 
   useEffect(() => {

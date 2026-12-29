@@ -9,6 +9,7 @@ import { Button, Empty, Panel, Row } from "@/components/ui";
 import { api, apiText, type Plan } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { initials, longDate } from "@/lib/format";
+import { CAN_BUY } from "@/lib/purchases";
 import { useHistory } from "@/lib/history";
 import { useConfig } from "@/lib/queries";
 import { SITE_URL } from "@/lib/site";
@@ -118,9 +119,13 @@ export default function Account() {
             </View>
             {plan ? <PlanCard plan={plan} /> : null}
             {plan && !plan.pro ? (
-              <Text style={{ marginTop: 10, fontFamily: F.body, fontSize: 13, lineHeight: 19, color: C.subtle }}>
-                Upgrading to Pro inside the app arrives in the next build. Pro bought on any device works here too.
-              </Text>
+              CAN_BUY ? (
+                <Button style={{ marginTop: 12 }} title={plan.lapsed ? "Resume Pro" : "Get Pro"} onPress={() => router.push("/pro")} />
+              ) : (
+                <Text style={{ marginTop: 10, fontFamily: F.body, fontSize: 13, lineHeight: 19, color: C.subtle }}>
+                  Pro bought on any device works here too.
+                </Text>
+              )
             ) : null}
           </>
         ) : (

@@ -29,6 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/qr-code-size-calculator", "2026-11-26"),
     page("/whatsapp-link-generator", "2026-11-26"),
     page("/embed-qr-code-generator", "2026-12-16"),
+    page("/app", "2026-12-29"),
     ...FEATURE_PAGES.map((p) => page(`/${p.slug}`)),
     ...QR_TYPES.map((t) => page(`/qr-code-generator/${t.slug}`, TYPE_UPDATED[t.slug])),
     page("/qr-code-generator/rick-roll", "2026-12-04"),

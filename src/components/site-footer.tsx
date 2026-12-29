@@ -15,6 +15,7 @@ const COLUMNS = [
       { href: "/digital-business-card", label: "Digital business card" },
       { href: "/app-download-qr-code", label: "App download QR" },
       { href: "/bulk-qr-code-generator", label: "Bulk QR generator" },
+      { href: "/app", label: "Android app" },
       { href: "/pricing", label: "Pricing" },
       { href: "/#compare", label: "Compare" },
       { href: "/guides", label: "Guides" },

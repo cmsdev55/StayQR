@@ -56,10 +56,10 @@ export const PROFILES: { name: string; url: string }[] = [
 /** Sub-processors named in the Privacy Policy. */
 export const PROVIDERS = [
   { name: "Vercel", role: "website hosting and delivery, and cookieless visit statistics (Vercel Web Analytics)" },
-  { name: "Railway", role: "database hosting" },
+  { name: "Railway", role: "database hosting and the server behind the EndureQR app" },
   { name: "Resend", role: "account and customer emails (confirmation, password reset, purchase thank-you, renewal reminders and review requests)" },
   { name: "Polar", role: "checkout, payments, tax and invoices (merchant of record)" },
-  { name: "Google", role: "optional sign-in with a Google account, and AdSense advertising on our public pages (never the dashboard or scan pages)" },
+  { name: "Google", role: "optional sign-in with a Google account, AdSense advertising on our public pages (never the dashboard or scan pages), checks of scanned links against its lists of unsafe sites, and Google Play billing for purchases in the Android app" },
   { name: "Microsoft", role: "usage analytics on public pages (Microsoft Clarity)" },
 ];
 

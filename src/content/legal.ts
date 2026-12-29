@@ -123,14 +123,15 @@ export const PRIVACY: LegalDoc = {
   title: "Privacy Policy",
   description: "Our free generator runs in your browser, so what you type never reaches us. See what scan data dynamic codes record, how long we keep it and your rights.",
   effective: LEGAL_EFFECTIVE,
-  updated: "28 December 2026",
+  updated: "29 December 2026",
   summary: [
     "The free generator runs in your browser. What you type and the logos you upload never reach our servers.",
     "For scans of dynamic codes we record anonymous facts: time, approximate city, device type. We don't build profiles of the people who scan.",
     "The free generator and guide pages show Google ads. Your codes, scan pages and dashboard never do.",
     "On our public pages we use Microsoft Clarity to see how visitors use the site. In the EEA, the UK and Switzerland it runs only if you accept, and what you type into our tools is hidden from it.",
     "We never sell personal data.",
-    `You can export or delete your account data any time by emailing ${email.privacy}.`,
+    "In the EndureQR app, the camera and your photos are read on your phone, and your scan history stays on it.",
+    `You can export or delete your account data any time by emailing ${email.privacy}, or [delete your account](/delete-account) yourself.`,
   ],
   sections: [
     {
@@ -153,6 +154,19 @@ export const PRIVACY: LegalDoc = {
         "**Scan data:** when a dynamic code is scanned, we record the time, the approximate location to city level, device type, operating system and browser. We use the IP address only to work out the approximate location, then discard it; we don't store full IP addresses with scan records.",
         "**Messages:** what you send when you email us.",
         "**Reviews:** if you write a review, its rating and text and the name and role you choose to show. After a check for spam and abuse, we show it on endureqr.com.",
+      ],
+    },
+    {
+      id: "app",
+      title: "The EndureQR app",
+      body: [
+        "**Camera and photos:** the app reads QR codes from the camera, or from a photo you pick, on your phone. Camera images and photos are not sent to us. A logo or photo you add to a code or business card stays on your phone, unless you save that code or card to your account, when it is stored with it like on the website.",
+        "**Links you scan:** when you scan a code that holds a web link, the app sends that link to our server, which follows its redirects and checks it for signs of phishing, and may check it against Google's lists of unsafe sites. We use the link only for that check and don't keep it with your account.",
+        "**Scan history:** the list of codes you scanned is stored only on your phone. Uninstalling the app, or clearing the history in the app, deletes it.",
+        "**Saving codes:** when you save a code to your photos, the app asks to add images to your photo library. It doesn't read your library.",
+        "**Signing in:** your sign-in key is kept in your phone's secure storage (Keychain or Android Keystore). With each sign-in we record the device type (Android or iPhone) and the connection's technical user agent, to keep sign-ins secure, and we store your time zone so your stats follow your own day.",
+        "**Buying in the app:** if you buy Pro in the app, Google Play or Apple handle the payment. We receive the plan, its status and renewal date, never your card details.",
+        "**No ads or tracking:** the app shows no ads and has no advertising or analytics trackers.",
       ],
     },
     {
@@ -203,7 +217,7 @@ export const PRIVACY: LegalDoc = {
       id: "retention",
       title: "How long we keep it",
       body: [
-        "**Account and code data:** while your account is open. When you delete your account, we delete it within 30 days, and it is gone from backups within 90 days, except that a cancelled code's redirect record is kept so the code keeps working (see Terms, section 6).",
+        "**Account and code data:** while your account is open. When you [delete your account](/delete-account), we delete it within 30 days, and it is gone from backups within 90 days, except that a cancelled code's redirect record is kept so the code keeps working (see Terms, section 6).",
         "**Scan analytics:** 12 months on Pro, and for as long as your account exists on Lifetime.",
         "**Order records:** held by Polar and by us for as long as tax law requires, usually up to 7 years.",
         "**Emails with us:** up to 2 years after the conversation ends.",

@@ -6,7 +6,7 @@ import { env } from "./env";
  * Transactional email through Resend (RESEND_API_KEY + EMAIL_FROM). Without a key (local development) the message
  * is printed to the server log so the links can still be followed.
  */
-export async function sendEmail(to: string, subject: string, text: string, html: string, headers?: Record<string, string>) {
+export async function sendEmail(to: string, subject: string, text: string, html: string, headers?: Record<string, string>, replyTo: string = COMPANY.email.hello) {
   if (!env.resendKey) {
     console.log(`\n✉️  [email not sent: RESEND_API_KEY unset] to=${to}\n   ${subject}\n${text.replace(/^/gm, "   ")}\n`);
     return;
@@ -14,7 +14,7 @@ export async function sendEmail(to: string, subject: string, text: string, html:
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${env.resendKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: env.emailFrom, to: [to], subject, text, html, reply_to: COMPANY.email.hello, ...(headers ? { headers } : {}) }),
+    body: JSON.stringify({ from: env.emailFrom, to: [to], subject, text, html, reply_to: replyTo, ...(headers ? { headers } : {}) }),
     signal: AbortSignal.timeout(10000),
   });
   if (!res.ok) throw new Error(`Resend failed: ${res.status} ${(await res.text()).slice(0, 200)}`);

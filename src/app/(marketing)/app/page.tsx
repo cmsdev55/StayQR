@@ -2,15 +2,14 @@ import type { Metadata } from "next";
 import Link from "@/components/link";
 import { Breadcrumbs } from "@/components/content/breadcrumbs";
 import { JsonLd, breadcrumbLd, pageGraph, webPageLd } from "@/components/content/json-ld";
+import { EarlyAccessForm } from "@/components/sections/early-access-form";
 import { Faq } from "@/components/sections/faq";
 import { Badge } from "@/components/ui/badge";
-import { ButtonLink } from "@/components/ui/button";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { COMPANY } from "@/content/company";
 
 /**
  * The EndureQR Android app, before it is public on Google Play. Keep every claim in step with what the app
- * really does (mobile/store/google-play.md). When the Play listing goes live, swap the early-access button
+ * really does (mobile/store/google-play.md). When the Play listing goes live, swap the early-access form
  * for the Play link and drop "coming soon".
  */
 const TITLE = "EndureQR app for Android: QR scanner and maker, coming soon";
@@ -28,10 +27,6 @@ const CRUMBS = [
   { name: "Home", path: "/" },
   { name: "Android app", path: "/app" },
 ];
-
-const EARLY_ACCESS = `mailto:${COMPANY.email.hello}?subject=${encodeURIComponent("EndureQR Android app: early access")}&body=${encodeURIComponent(
-  "Hi, I'd like to try the EndureQR app before launch.\n\nThe Google account (Gmail) on my Android phone is: ",
-)}`;
 
 const SHOTS = [
   { src: "/app/home.webp", alt: "EndureQR app home screen with Scan a code, Create a code and quick create buttons for link, Wi-Fi and contact" },
@@ -75,7 +70,7 @@ const FAQ = [
   },
   {
     q: "Can I try the app before it launches?",
-    a: `Yes. Email ${COMPANY.email.hello} with the Google account (Gmail) you use on your Android phone, and we'll add you to the test group and send you the install link.`,
+    a: "Yes. Enter the Google account email from your Android phone at the top of this page. We'll add you as a tester and email you a Google Play link: open it on your phone, tap Become a tester, then install the app from Google Play.",
   },
   {
     q: "Is there an iPhone version?",
@@ -117,13 +112,14 @@ export default function AppPage() {
             immediate
             className="mt-6"
             title="The EndureQR app, *coming soon to Android.*"
-            intro="Scan QR codes safely and make QR codes that keep working, right from your phone. The app is in testing on Google Play now and opens to everyone soon. Want it early? Send us the Gmail you use on your Android phone."
+            intro="Scan QR codes safely and make QR codes that keep working, right from your phone. The app is in testing on Google Play now and opens to everyone soon. Want it early? Leave the Google account email from your Android phone and we'll send you an invite."
           />
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href={EARLY_ACCESS} size="lg" prefetch={false}>Get early access</ButtonLink>
-            <ButtonLink href="/qr-code-generator" size="lg" variant="secondary">Use it on the web now</ButtonLink>
+          <div className="mt-8">
+            <EarlyAccessForm />
           </div>
-          <p className="mt-4 text-body-sm text-fg-muted">Android only for now. On iPhone, use endureqr.com in Safari.</p>
+          <p className="mt-4 text-body-sm text-fg-muted">
+            Android only for now. On iPhone, or until the app is out, <Link href="/qr-code-generator" className={link}>use endureqr.com in your browser</Link>.
+          </p>
 
           <h2 className="sr-only">Screenshots</h2>
           <ul className="-mx-4 mt-14 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0">

@@ -12,6 +12,8 @@ const BASE = SITE_URL;
 
 /** When the marketing pages' copy last changed. Bump it with the content, not on every deploy (guides carry their own date). */
 const PAGES_UPDATED = "2026-11-23";
+/** Type pages that got new in-depth content after PAGES_UPDATED. */
+const TYPE_UPDATED: Partial<Record<string, string>> = { text: "2026-12-28", vcard: "2026-12-29" };
 /** Terms and Privacy follow their effective date. */
 const LEGAL_UPDATED = "2026-11-19";
 
@@ -28,7 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/whatsapp-link-generator", "2026-11-26"),
     page("/embed-qr-code-generator", "2026-12-16"),
     ...FEATURE_PAGES.map((p) => page(`/${p.slug}`)),
-    ...QR_TYPES.map((t) => page(`/qr-code-generator/${t.slug}`)),
+    ...QR_TYPES.map((t) => page(`/qr-code-generator/${t.slug}`, TYPE_UPDATED[t.slug])),
     page("/qr-code-generator/rick-roll", "2026-12-04"),
     page("/guides", GUIDES.reduce((a, g) => (g.updated > a ? g.updated : a), "")),
     ...GUIDES.map((g) => page(`/guides/${g.slug}`, g.updated)),

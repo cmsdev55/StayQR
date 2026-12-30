@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { AccountNotices } from "@/components/dashboard/account-notices";
 import { AppShell } from "@/components/dashboard/app-shell";
+import { DialogProvider } from "@/components/ui/dialog";
 import { requireUser } from "@/lib/server/auth";
 import { getPlan } from "@/lib/server/plan";
 
@@ -16,10 +17,12 @@ export default async function DashboardLayout({ children }: { children: React.Re
   return (
     // Clarity never loads here; the mask is a backstop in case a tag carried over from a public page.
     <div className="contents" data-clarity-mask="true">
-      <AppShell user={{ name: user.name, email: user.email, timezone: user.timezone }} plan={plan}>
-        <AccountNotices email={user.email} verified={user.verified} />
-        {children}
-      </AppShell>
+      <DialogProvider>
+        <AppShell user={{ name: user.name, email: user.email, timezone: user.timezone }} plan={plan}>
+          <AccountNotices email={user.email} verified={user.verified} />
+          {children}
+        </AppShell>
+      </DialogProvider>
     </div>
   );
 }

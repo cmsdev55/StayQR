@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import type { AdminResult } from "@/app/admin/actions";
 import { Button } from "@/components/ui/button";
+import { useDialog } from "@/components/ui/dialog";
 import { fieldClass } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
@@ -19,6 +20,7 @@ function Feedback({ result }: { result: AdminResult | null }) {
 export function ActionButton({ run, label, confirm, variant = "secondary", danger }: { run: () => Promise<AdminResult>; label: string; confirm?: string; variant?: "primary" | "secondary" | "ghost"; danger?: boolean }) {
   const [pending, start] = useTransition();
   const [result, setResult] = useState<AdminResult | null>(null);
+  const dialog = useDialog();
   return (
     <div>
       <Button
@@ -27,8 +29,8 @@ export function ActionButton({ run, label, confirm, variant = "secondary", dange
         variant={variant}
         disabled={pending}
         className={cn(danger && "text-danger [box-shadow:inset_0_0_0_1px_rgb(var(--danger)/0.45)]")}
-        onClick={() => {
-          if (confirm && !window.confirm(confirm)) return;
+        onClick={async () => {
+          if (confirm && !(await dialog.confirm({ title: "Are you sure?", body: confirm, confirmLabel: label, danger }))) return;
           start(async () => setResult(await run()));
         }}
       >
@@ -44,11 +46,12 @@ export function ReasonForm({ run, label, placeholder, submit, required = true, d
   const [text, setText] = useState("");
   const [pending, start] = useTransition();
   const [result, setResult] = useState<AdminResult | null>(null);
+  const dialog = useDialog();
   return (
     <form
-      onSubmit={(e) => {
+      onSubmit={async (e) => {
         e.preventDefault();
-        if (confirm && !window.confirm(confirm)) return;
+        if (confirm && !(await dialog.confirm({ title: "Are you sure?", body: confirm, confirmLabel: submit, danger }))) return;
         start(async () => {
           const r = await run(text);
           setResult(r);

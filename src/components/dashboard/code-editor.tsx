@@ -13,6 +13,7 @@ import { QrPreview, type QrPreviewHandle } from "@/components/qr/qr-preview";
 import { FramedPreview } from "@/components/sections/generator-app";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { useDialog } from "@/components/ui/dialog";
 import { Input, fieldClass } from "@/components/ui/input";
 import { SegmentedToggle, Toggle } from "@/components/ui/toggle";
 import type { DashCode, Folder, Plan } from "@/lib/dashboard-types";
@@ -56,6 +57,7 @@ const toDraft = (c: DashCode | null): Draft => ({
 /** Create or edit a dynamic code. Calm by design: solid cards, 40px controls, one lime action (Save). */
 export function CodeEditor({ code, folders, plan, shortHost, kind = "code" }: { code: DashCode | null; folders: Folder[]; plan: Plan; shortHost: string; kind?: "code" | "card" }) {
   const router = useRouter();
+  const dialog = useDialog();
   const isNew = !code;
   const isCard = code ? !!code.card : kind === "card";
   const initial = useMemo(() => toDraft(code), [code]);
@@ -133,9 +135,15 @@ export function CodeEditor({ code, folders, plan, shortHost, kind = "code" }: { 
       }
     });
 
-  const remove = () => {
+  const remove = async () => {
     if (!code) return;
-    if (!window.confirm(`Delete "${code.name || "this code"}"? Printed copies will stop working straight away. This can't be undone.`)) return;
+    const ok = await dialog.confirm({
+      title: `Delete "${code.name || "this code"}"?`,
+      body: "Printed copies will stop working straight away. This can't be undone.",
+      confirmLabel: "Delete code",
+      danger: true,
+    });
+    if (!ok) return;
     start(async () => {
       const r = await deleteCodeAction(code.id);
       if (!r.ok) return setError(r.error);

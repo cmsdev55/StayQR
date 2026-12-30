@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DialogProvider } from "@/components/ui/dialog";
 import Link from "@/components/link";
 import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/site-header";
@@ -41,7 +42,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           </div>
         </div>
       </header>
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">{children}</main>
+      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
+        <DialogProvider>{children}</DialogProvider>
+      </main>
     </div>
   );
 }

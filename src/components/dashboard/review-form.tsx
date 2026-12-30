@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { deleteReviewAction, saveReviewAction } from "@/app/dashboard/review/actions";
 import { Button } from "@/components/ui/button";
+import { useDialog } from "@/components/ui/dialog";
 import { fieldClass, Input } from "@/components/ui/input";
 import type { MyReview } from "@/lib/server/reviews";
 import { cn } from "@/lib/utils";
@@ -50,6 +51,7 @@ export function ReviewForm({ initial, defaultName }: { initial: MyReview | null;
   const [saved, setSaved] = useState<MyReview["status"] | null>(initial?.status ?? null);
   const [justSent, setJustSent] = useState(false);
   const [busy, start] = useTransition();
+  const dialog = useDialog();
 
   const submit = () =>
     start(async () => {
@@ -104,11 +106,14 @@ export function ReviewForm({ initial, defaultName }: { initial: MyReview | null;
         <div className="flex flex-wrap items-center gap-2">
           <Button size="sm" disabled={busy || !rating} onClick={submit}>{busy ? "Sending" : initial ? "Save changes" : "Send review"}</Button>
           {initial && (
-            <Button size="sm" variant="ghost" disabled={busy} onClick={() => start(async () => {
-              if (!confirm("Delete your review? It disappears from endureqr.com straight away.")) return;
-              await deleteReviewAction();
-              location.reload();
-            })}>Delete review</Button>
+            <Button size="sm" variant="ghost" disabled={busy} onClick={async () => {
+              const ok = await dialog.confirm({ title: "Delete your review?", body: "It disappears from endureqr.com straight away.", confirmLabel: "Delete review", danger: true });
+              if (!ok) return;
+              start(async () => {
+                await deleteReviewAction();
+                location.reload();
+              });
+            }}>Delete review</Button>
           )}
         </div>
       </div>

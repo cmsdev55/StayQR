@@ -8,6 +8,7 @@ import { QrThumb } from "@/components/dashboard/qr-thumb";
 import { Toast } from "@/components/dashboard/toast";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
+import { useDialog } from "@/components/ui/dialog";
 import { SegmentedToggle } from "@/components/ui/toggle";
 import type { DashCode, Folder, Plan } from "@/lib/dashboard-types";
 import { cn } from "@/lib/utils";
@@ -19,6 +20,7 @@ const compact = (n: number) => (n >= 10000 ? `${(n / 1000).toFixed(1)}K` : n.toL
 
 export function CodesList({ codes, folders, plan, initialQuery = "" }: { codes: DashCode[]; folders: Folder[]; plan: Plan; initialQuery?: string }) {
   const router = useRouter();
+  const dialog = useDialog();
   const [folder, setFolder] = useState<string>("all");
   const [query, setQuery] = useState(initialQuery);
   const [status, setStatus] = useState<Status>("all");
@@ -45,9 +47,17 @@ export function CodesList({ codes, folders, plan, initialQuery = "" }: { codes: 
   const total = shown.reduce((s, c) => s + c.scans30, 0);
   const unfiled = codes.filter((c) => !c.folderId).length;
 
-  const folderAction = (kind: "new" | "rename" | "delete") => {
+  const folderAction = async (kind: "new" | "rename" | "delete") => {
     if (kind === "delete" && current) {
-      if (!window.confirm(`Delete the folder "${current.name}"? Its ${current.count} codes move to "No folder" and keep working.`)) return;
+      const ok = await dialog.confirm({
+        title: `Delete the folder "${current.name}"?`,
+        body: current.count
+          ? `Its ${current.count === 1 ? "code moves" : `${current.count} codes move`} to "No folder" and ${current.count === 1 ? "keeps" : "keep"} working.`
+          : "It's empty, so no codes are affected.",
+        confirmLabel: "Delete folder",
+        danger: true,
+      });
+      if (!ok) return;
       start(async () => {
         const r = await deleteFolderAction(current.id);
         if (r.ok) setFolder("all");
@@ -55,7 +65,11 @@ export function CodesList({ codes, folders, plan, initialQuery = "" }: { codes: 
       });
       return;
     }
-    const name = window.prompt(kind === "new" ? "Folder name" : "Rename folder", kind === "rename" ? current?.name : "")?.trim();
+    const name = await dialog.prompt(
+      kind === "new"
+        ? { title: "New folder", label: "Folder name", placeholder: "e.g. Restaurant menus", confirmLabel: "Create folder", maxLength: 60 }
+        : { title: "Rename folder", label: "Folder name", defaultValue: current?.name, confirmLabel: "Rename", maxLength: 60 },
+    );
     if (!name) return;
     start(async () => {
       const r = kind === "new" ? await createFolderAction(name) : await renameFolderAction(current!.id, name);

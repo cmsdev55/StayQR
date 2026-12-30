@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import Link from "@/components/link";
 import { Breadcrumbs } from "@/components/content/breadcrumbs";
 import { JsonLd, breadcrumbLd, pageGraph, webPageLd } from "@/components/content/json-ld";
+import { AppScreensCarousel, type AppScreen } from "@/components/sections/app-screens-carousel";
 import { EarlyAccessForm } from "@/components/sections/early-access-form";
 import { Faq } from "@/components/sections/faq";
 import { Badge } from "@/components/ui/badge";
+import { ButtonLink } from "@/components/ui/button";
+import { PhoneFrame } from "@/components/ui/phone-frame";
 import { SectionHeading } from "@/components/ui/section-heading";
 
 /**
@@ -28,12 +31,44 @@ const CRUMBS = [
   { name: "Android app", path: "/app" },
 ];
 
-const SHOTS = [
-  { src: "/app/home.webp", alt: "EndureQR app home screen with Scan a code, Create a code and quick create buttons for link, Wi-Fi and contact" },
-  { src: "/app/scan-result.webp", alt: "Scan result in the EndureQR app showing where the code opens, a safety check and an Open link button" },
-  { src: "/app/design.webp", alt: "Designing a QR code in the EndureQR app with colours, a logo and a Scan for the menu frame" },
-  { src: "/app/export.webp", alt: "Saving a QR code from the EndureQR app as PNG, SVG, PDF or JPEG at up to 4096 px, with no watermark" },
-  { src: "/app/types.webp", alt: "The 19 kinds of QR code in the EndureQR app, from link and Wi-Fi to WhatsApp, events and payments" },
+/** Real screens from the app (1.0.0 on a Pixel-size Android phone). */
+const SCREENS: AppScreen[] = [
+  {
+    src: "/app/screens/home.webp",
+    alt: "EndureQR app home screen with Scan a code, Create a code and quick create buttons for link, Wi-Fi and contact",
+    title: "Everything one tap away",
+    body: "Scan a code, make a new one, or jump straight to a link, Wi-Fi or contact code.",
+  },
+  {
+    src: "/app/screens/scan-result.webp",
+    alt: "Scan result in the EndureQR app: no problems found, the code opens endureqr.com over a secure connection, with an Open link button",
+    title: "See where a code leads",
+    body: "Before you open a link, the app shows the real destination and checks it for phishing.",
+  },
+  {
+    src: "/app/screens/types.webp",
+    alt: "The Create a code screen in the EndureQR app listing link, Wi-Fi, contact, WhatsApp, social, message, location, event and payment codes",
+    title: "19 kinds of QR code",
+    body: "Links, Wi-Fi, contacts, WhatsApp, social profiles, events and payments, free and without an account.",
+  },
+  {
+    src: "/app/screens/style.webp",
+    alt: "Styling a QR code in the EndureQR app: code colour, background colour, dot shape and corner options",
+    title: "Make it match your brand",
+    body: "Pick the colours, dot shape and corners, and add your logo in the middle.",
+  },
+  {
+    src: "/app/screens/frame.webp",
+    alt: "Adding a Scan for the menu label frame around a QR code in the EndureQR app",
+    title: "Add a call to action",
+    body: "Put a frame like \u201cScan for the menu\u201d around the code so people know why to scan it.",
+  },
+  {
+    src: "/app/screens/export.webp",
+    alt: "Saving a QR code from the EndureQR app as PNG, SVG, PDF or JPEG at up to 4096 px, with no watermark",
+    title: "Save it in print quality",
+    body: "PNG, SVG, PDF or JPEG at up to 4096 px. Share it or print it from your phone, with no watermark.",
+  },
 ];
 
 const FEATURES = [
@@ -78,7 +113,7 @@ const FAQ = [
   },
   {
     q: "Is the app free?",
-    a: "Yes, it's free to download. Scanning and making static QR codes are free and need no account. A free account adds one dynamic code and one business card, the same as on the website.",
+    a: "Yes, it's free to download. Scanning and making static QR codes are free and need no account. A free account adds one dynamic code and one business card, the same as on the website. For more, you can upgrade to Pro inside the app through Google Play, or on endureqr.com.",
   },
   {
     q: "Can I use my endureqr.com account in the app?",
@@ -101,43 +136,67 @@ export default function AppPage() {
       <section aria-labelledby="app-title" className="noise bg-grid relative isolate overflow-hidden pb-16 pt-28 sm:pt-36 lg:pb-24">
         <div className="mx-auto max-w-container px-4 sm:px-6">
           <Breadcrumbs items={CRUMBS} />
-          <div className="mt-6 flex items-center gap-3">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/app/icon.webp" alt="" width={48} height={48} className="h-12 w-12 rounded-[12px]" />
-            <Badge variant="accent">Coming soon on Google Play</Badge>
-          </div>
-          <SectionHeading
-            as="h1"
-            id="app-title"
-            immediate
-            className="mt-6"
-            title="The EndureQR app, *coming soon to Android.*"
-            intro="Scan QR codes safely and make QR codes that keep working, right from your phone. The app is in testing on Google Play now and opens to everyone soon. Want it early? Leave the Google account email from your Android phone and we'll send you an invite."
-          />
-          <div className="mt-8">
-            <EarlyAccessForm />
-          </div>
-          <p className="mt-4 text-body-sm text-fg-muted">
-            Android only for now. On iPhone, or until the app is out, <Link href="/qr-code-generator" className={link}>use endureqr.com in your browser</Link>.
-          </p>
-
-          <h2 className="sr-only">Screenshots</h2>
-          <ul className="-mx-4 mt-14 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0">
-            {SHOTS.map((s, i) => (
-              <li key={s.src} className="w-[220px] shrink-0 snap-start lg:w-auto" data-reveal="" style={{ ["--stagger" as string]: i }}>
+          <div className="mt-6 grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
+            <div>
+              <div className="flex items-center gap-3">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={s.src}
-                  alt={s.alt}
-                  width={540}
-                  height={960}
-                  loading={i < 2 ? "eager" : "lazy"}
-                  decoding="async"
-                  className="h-auto w-full rounded-lg border border-line"
-                />
-              </li>
-            ))}
-          </ul>
+                <img src="/app/icon.webp" alt="" width={48} height={48} className="h-12 w-12 rounded-[12px]" />
+                <Badge variant="accent">
+                  <span aria-hidden className="size-1.5 rounded-full bg-accent" />
+                  Coming soon on Google Play
+                </Badge>
+              </div>
+              <SectionHeading
+                as="h1"
+                id="app-title"
+                immediate
+                className="mt-6"
+                title="The EndureQR app, *coming soon to Android.*"
+                intro="Scan QR codes safely and make QR codes that keep working, right from your phone. The app is in testing on Google Play now and opens to everyone soon. Want it early? Leave the Google account email from your Android phone and we'll send you an invite."
+              />
+              <div id="early-access" className="mt-8 scroll-mt-28">
+                <EarlyAccessForm />
+              </div>
+              <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 font-mono text-label uppercase text-fg-subtle">
+                {["Free to download", "No ads", "No watermark", "One account with the website"].map((t) => (
+                  <li key={t} className="flex items-center gap-2">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-accent-text" aria-hidden>
+                      <path d="M5 12l5 5L20 7" />
+                    </svg>
+                    {t}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 text-body-sm text-fg-muted">
+                Android only for now. On iPhone, or until the app is out, <Link href="/qr-code-generator" className={link}>use endureqr.com in your browser</Link>.
+              </p>
+            </div>
+
+            {/* the mockup: three real screens, the home screen in front */}
+            <div className="relative mx-auto w-full max-w-[540px]">
+              <div aria-hidden className="absolute inset-x-[18%] bottom-[8%] top-[14%] -z-10 rounded-full bg-accent/25 blur-[90px]" />
+              <div className="flex items-center justify-center">
+                <div className="relative z-0 -mr-[18%] w-[40%] sm:-mr-[13%] sm:w-[37%] translate-y-[9%] -rotate-[9deg]" data-reveal="" style={{ ["--stagger" as string]: 1 }}>
+                  <PhoneFrame src="/app/screens/scan-result.webp" alt="EndureQR scan result: no problems found, the code opens endureqr.com" className="brightness-[0.8]" />
+                </div>
+                <div className="relative z-10 w-[56%] sm:w-[46%]" data-reveal="">
+                  <PhoneFrame src="/app/screens/home.webp" alt="EndureQR app home screen with Scan a code and Create a code" priority />
+                </div>
+                <div className="relative z-0 -ml-[18%] w-[40%] sm:-ml-[13%] sm:w-[37%] translate-y-[9%] rotate-[9deg]" data-reveal="" style={{ ["--stagger" as string]: 2 }}>
+                  <PhoneFrame src="/app/screens/frame.webp" alt="Designing a QR code with a Scan for the menu frame in the EndureQR app" className="brightness-[0.8]" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="screens-title" className="relative overflow-hidden border-t border-line py-20 lg:py-28">
+        <div className="mx-auto max-w-container px-4 sm:px-6">
+          <SectionHeading id="screens-title" eyebrow="Screenshots" title="A closer look, *screen by screen.*" align="center" />
+        </div>
+        <div className="mt-10">
+          <AppScreensCarousel screens={SCREENS} />
         </div>
       </section>
 
@@ -164,6 +223,21 @@ export default function AppPage() {
               <Link href="/qr-code-scanner" className={link}>QR code scanner</Link> work in any phone browser today, and so does the{" "}
               <Link href="/digital-business-card" className={link}>digital business card</Link>.
             </p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="cta-title" className="border-t border-line py-20 lg:py-24">
+        <div className="mx-auto max-w-container px-4 sm:px-6">
+          <div className="glass relative isolate flex flex-col items-start gap-6 overflow-hidden rounded-xl p-8 sm:p-12 lg:flex-row lg:items-center lg:justify-between">
+            <div aria-hidden className="absolute -right-16 -top-24 -z-10 size-72 rounded-full bg-accent/20 blur-[80px]" />
+            <div className="max-w-[46ch]">
+              <h2 id="cta-title" className="font-display text-display-md font-semibold text-fg">Be one of the first to try it.</h2>
+              <p className="mt-3 text-body text-fg-muted">Testers get every new version first and help shape what comes next. It takes one email address.</p>
+            </div>
+            <ButtonLink href="#early-access" size="lg" className="shrink-0">
+              Get early access
+            </ButtonLink>
           </div>
         </div>
       </section>

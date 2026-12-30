@@ -7,7 +7,6 @@ import { EarlyAccessForm } from "@/components/sections/early-access-form";
 import { Faq } from "@/components/sections/faq";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
-import { PhoneFrame } from "@/components/ui/phone-frame";
 import { SectionHeading } from "@/components/ui/section-heading";
 
 /**
@@ -172,20 +171,20 @@ export default function AppPage() {
               </p>
             </div>
 
-            {/* the mockup: three real screens, the home screen in front */}
-            <div className="relative mx-auto w-full max-w-[540px]">
-              <div aria-hidden className="absolute inset-x-[18%] bottom-[8%] top-[14%] -z-10 rounded-full bg-accent/25 blur-[90px]" />
-              <div className="flex items-center justify-center">
-                <div className="relative z-0 -mr-[18%] w-[40%] sm:-mr-[13%] sm:w-[37%] translate-y-[9%] -rotate-[9deg]" data-reveal="" style={{ ["--stagger" as string]: 1 }}>
-                  <PhoneFrame src="/app/screens/scan-result.webp" alt="EndureQR scan result: no problems found, the code opens endureqr.com" className="brightness-[0.8]" />
-                </div>
-                <div className="relative z-10 w-[56%] sm:w-[46%]" data-reveal="">
-                  <PhoneFrame src="/app/screens/home.webp" alt="EndureQR app home screen with Scan a code and Create a code" priority />
-                </div>
-                <div className="relative z-0 -ml-[18%] w-[40%] sm:-ml-[13%] sm:w-[37%] translate-y-[9%] rotate-[9deg]" data-reveal="" style={{ ["--stagger" as string]: 2 }}>
-                  <PhoneFrame src="/app/screens/frame.webp" alt="Designing a QR code with a Scan for the menu frame in the EndureQR app" className="brightness-[0.8]" />
-                </div>
-              </div>
+            {/* the mockup: splash, welcome and home screens of the app */}
+            <div className="relative mx-auto w-full max-w-[640px] lg:-mr-[12%] lg:w-[118%] lg:max-w-none" data-reveal="">
+              <div aria-hidden className="absolute inset-x-[14%] bottom-[12%] top-[16%] -z-10 rounded-full bg-accent/25 blur-[90px]" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/app/hero-phones.webp"
+                alt="Three Android phones showing the EndureQR app: the splash screen, the welcome screen with a glowing QR code and the home screen with dynamic codes and scan counts"
+                width={1200}
+                height={984}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                className="h-auto w-full"
+              />
             </div>
           </div>
         </div>

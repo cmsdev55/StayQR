@@ -191,13 +191,8 @@ export default function AppPage() {
         </div>
       </section>
 
-      <section aria-labelledby="screens-title" className="relative overflow-hidden border-t border-line py-20 lg:py-28">
-        <div className="mx-auto max-w-container px-4 sm:px-6">
-          <SectionHeading id="screens-title" eyebrow="Screenshots" title="A closer look, *screen by screen.*" align="center" />
-        </div>
-        <div className="mt-10">
-          <AppScreensCarousel screens={SCREENS} />
-        </div>
+      <section aria-labelledby="screens-title" className="relative border-t border-line">
+        <AppScreensCarousel screens={SCREENS} id="screens-title" eyebrow="Screenshots" title="A closer look," accent="screen by screen." />
       </section>
 
       <section aria-labelledby="features-title" className="border-t border-line py-20 lg:py-28">

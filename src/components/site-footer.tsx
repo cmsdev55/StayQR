@@ -123,6 +123,12 @@ export function SiteFooter() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="https://shipscroll.com/badge/endureqr?theme=light" alt="EndureQR on ShipScroll" width={250} height={54} className="hidden h-10 w-auto [[data-theme=light]_&]:block" />
               </a>
+              <a href="https://www.betterlaunch.co/">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="https://www.betterlaunch.co/badge-live-dark.svg" alt="Launching on Better Launch" width={200} height={56} className="h-10 w-auto [[data-theme=light]_&]:hidden" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="https://www.betterlaunch.co/badge-live-light.svg" alt="Launching on Better Launch" width={200} height={56} className="hidden h-10 w-auto [[data-theme=light]_&]:block" />
+              </a>
               <a href="https://toastlaunch.com/products/endureqr" data-toastlaunch="endureqr" target="_blank" rel="noopener">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="https://toastlaunch.com/badges/live/endureqr/dark.svg" alt="Featured on ToastLaunch" width={220} height={54} className="h-10 w-auto [[data-theme=light]_&]:hidden" />

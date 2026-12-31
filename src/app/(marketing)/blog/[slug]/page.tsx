@@ -48,7 +48,9 @@ export default async function BlogPostPage({ params }: Props) {
     { name: "Blog", path: "/blog" },
     { name: p.h1, path: `/blog/${p.slug}` },
   ];
-  const toc = p.body.filter((b): b is Extract<GuideBlock, { type: "h2" }> => b.type === "h2");
+  // Posts written as one H3 topic with H4 subtopics have no H2s: list the H4s instead.
+  const h2s = p.body.filter((b): b is Extract<GuideBlock, { type: "h2" }> => b.type === "h2");
+  const toc: (Extract<GuideBlock, { type: "h2" | "h4" }> & { id: string })[] = h2s.length ? h2s : p.body.filter((b): b is Extract<GuideBlock, { type: "h4" }> & { id: string } => b.type === "h4" && !!b.id);
   const adAfter = toc[2] ? p.body.indexOf(toc[2]) : -1;
   const more = BLOG_POSTS.filter((o) => o.slug !== p.slug).slice(0, 3);
 
@@ -88,7 +90,7 @@ export default async function BlogPostPage({ params }: Props) {
         </header>
 
         <div className="mx-auto mt-14 grid max-w-container grid-cols-1 gap-12 border-t border-line px-4 pt-14 sm:px-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,8fr)] lg:gap-16">
-          <nav aria-label="On this page" className="lg:sticky lg:top-28 lg:self-start">
+          <nav aria-label="On this page" className="lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:self-start lg:overflow-y-auto">
             <p className="eyebrow">On this page</p>
             <ol className="mt-4 flex flex-col gap-2.5 border-l border-line pl-4">
               {toc.map((h) => (

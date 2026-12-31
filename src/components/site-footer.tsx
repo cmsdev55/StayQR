@@ -32,6 +32,7 @@ const COLUMNS = [
       { href: "/qr-code-templates", label: "Printable QR templates" },
       { href: "/qr-code-size-calculator", label: "QR size calculator" },
       { href: "/whatsapp-link-generator", label: "WhatsApp link generator" },
+      { href: "/barcode-generator", label: "Barcode generator" },
       { href: "/sample-qr-codes", label: "Sample QR codes" },
       { href: "/embed-qr-code-generator", label: "Embed on your site" },
     ],

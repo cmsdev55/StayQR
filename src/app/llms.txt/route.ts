@@ -29,6 +29,7 @@ Pricing: free static codes and one free dynamic code; Pro $${PRO.monthly}/month 
 - [Printable QR code templates](${SITE_URL}/qr-code-templates): free print-ready signs made in the browser: WiFi sign, folding table tent for menus, review cards (4 per sheet), scan-to-pay sign; A4 or US Letter, print/PDF or SVG
 - [QR code size calculator](${SITE_URL}/qr-code-size-calculator): minimum print size from the real module count of your content and the scanning distance (10:1 rule; 0.8 mm modules everyday, 0.4 mm professional), with margin and 300 DPI pixels
 - [WhatsApp link generator](${SITE_URL}/whatsapp-link-generator): makes a wa.me click-to-chat link (number in international format, optional prefilled message, or a no-number share link) with copy, test and a QR code
+- [Barcode generator](${SITE_URL}/barcode-generator): free EAN-13, UPC-A, EAN-8, UPC-E, ISBN (with price add-on), Code 128, Code 39 (optional mod 43), ITF-14, PDF417 and Data Matrix barcodes, check digit added, PNG or SVG download, in the browser; per-type pages for [ISBN](${SITE_URL}/barcode-generator/isbn), [PDF417](${SITE_URL}/barcode-generator/pdf417) and [Code 39](${SITE_URL}/barcode-generator/code-39)
 ${QR_TYPE_PAGES.map((p) => `- [${p.h1}](${SITE_URL}/qr-code-generator/${p.slug}): ${p.description}`).join("\n")}
 
 ## Dynamic codes and features

@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 
 /** The free tools that aren't QR types, linked from the home page and the generator hub so each gets in-content links. */
 export const MORE_TOOLS: { href: string; name: string; blurb: string }[] = [
+  { href: "/barcode-generator", name: "Barcode generator", blurb: "EAN, UPC, ISBN, Code 128 as PNG or SVG." },
   { href: "/qr-code-scanner", name: "QR code scanner", blurb: "Read a code from an image or screenshot." },
   { href: "/qr-code-templates", name: "Printable templates", blurb: "WiFi signs, table tents, review cards." },
   { href: "/qr-code-size-calculator", name: "Size calculator", blurb: "How big to print your code." },

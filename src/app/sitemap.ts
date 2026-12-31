@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { COMPETITORS } from "@/content/competitors";
 import { FEATURE_PAGES } from "@/content/feature-pages";
 import { BLOG_POSTS } from "@/content/blog";
+import { BARCODE_HUB, BARCODE_PAGES } from "@/content/barcodes";
 import { GUIDES } from "@/content/guides";
 import { INDUSTRIES } from "@/content/industries";
 import { QR_TYPES } from "@/lib/qr-types";
@@ -30,6 +31,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/whatsapp-link-generator", "2026-11-26"),
     page("/embed-qr-code-generator", "2026-12-16"),
     page("/app", "2026-12-29"),
+    page("/barcode-generator", BARCODE_HUB.updated),
+    ...BARCODE_PAGES.map((p) => page(`/barcode-generator/${p.slug}`, p.updated)),
     ...FEATURE_PAGES.map((p) => page(`/${p.slug}`)),
     ...QR_TYPES.map((t) => page(`/qr-code-generator/${t.slug}`, TYPE_UPDATED[t.slug])),
     page("/qr-code-generator/rick-roll", "2026-12-04"),

@@ -19,7 +19,11 @@ export function BarcodePageView({ page }: { page: BarcodePage }) {
     ...(page.slug ? [{ name: BARCODE_HUB.crumb, path: "/barcode-generator" }] : []),
     { name: page.crumb, path },
   ];
-  const toc = page.body.filter((b): b is Extract<GuideBlock, { type: "h2" }> => b.type === "h2");
+  // H2 sections, plus the in-depth H3 topic and its H4 subtopics (indented) when a page has them.
+  const toc = page.body.filter(
+    (b): b is Extract<GuideBlock, { type: "h2" | "h3" | "h4" }> & { id: string } =>
+      (b.type === "h2" || b.type === "h3" || b.type === "h4") && !!b.id,
+  );
   const others = [BARCODE_HUB, ...BARCODE_PAGES].filter((p) => p.slug !== page.slug);
   return (
     <main>
@@ -39,11 +43,13 @@ export function BarcodePageView({ page }: { page: BarcodePage }) {
 
       <section aria-label="In depth" className="border-t border-line py-20 lg:py-28">
         <div className="mx-auto grid max-w-container grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,8fr)] lg:gap-16">
-          <nav aria-label="On this page" className="lg:sticky lg:top-28 lg:self-start">
+          <nav aria-label="On this page" className="lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:self-start lg:overflow-y-auto">
             <p className="eyebrow">On this page</p>
             <ol className="mt-4 flex flex-col gap-2.5 border-l border-line pl-4">
               {toc.map((h) => (
-                <li key={h.id}><a href={`#${h.id}`} className="text-body-sm text-fg-muted transition-colors hover:text-fg">{h.text}</a></li>
+                <li key={h.id} className={h.type === "h4" ? "hidden pl-3 lg:block" : undefined}>
+                  <a href={`#${h.id}`} className={`text-body-sm transition-colors hover:text-fg ${h.type === "h4" ? "text-fg-subtle" : "text-fg-muted"}`}>{h.text}</a>
+                </li>
               ))}
             </ol>
             <p className="eyebrow mt-10">More barcode tools</p>

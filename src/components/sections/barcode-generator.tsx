@@ -117,6 +117,9 @@ export function BarcodeGenerator({ initial = "ean13", only }: { initial?: Symbol
         o.guardwhitespace = showText; // the < > quiet-zone marks printed on retail and book barcodes
         o.paddingwidth = showText ? 2 : 11;
         o.paddingheight = 2;
+        // GS1 allows a 7-12 module gap before an add-on; bwip-js defaults to 12, which zxing-cpp
+        // (used by many scanner apps) failed to read in our 1 Jan 2027 test. 9 read at every scale.
+        if (sym === "isbn" && addon.trim()) o.addongap = 9;
       } else if (sym !== "itf14") {
         o.paddingwidth = 10;
         o.paddingheight = 2;
